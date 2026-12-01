@@ -31,7 +31,7 @@ Seeds: <starting sources>
 
 Only the question and an identifiable target repo are essential. Reuse supplied answers and project context. Ask only for missing information that changes the decision or permitted work. Use the research depth requested by the user. Otherwise use Standard.
 
-Default to one worker each for Claude, Codex, Grok, Muse, and Gemini when available. Use Antigravity CLI (`agy`) with `gemini-4-argon-high` for the Gemini worker. Verify that exact model with `agy models` on the worker host. Do not infer Argon access from the presence of the separate `gemini` CLI. The user can choose another roster. A worker can use the same model family as the lead because it starts a separate, independent research run. Do not count the lead as another independent research opinion. Record unavailable models and actual coverage. Do not install a CLI, change accounts, select a paid upgrade, or substitute a model silently.
+Default to one worker each for Claude, Codex, Grok, Muse, and Gemini when available. Use Antigravity CLI (`agy`) for the Gemini worker. Use `gemini-4-neon-high` when `agy models` on the worker host lists it. Otherwise use `gemini-4-carbon-high`. Record which model ran. If the listing shows neither model, record Gemini as unavailable. Do not infer Antigravity model access from the presence of the separate `gemini` CLI. The user can choose another roster. A worker can use the same model family as the lead because it starts a separate, independent research run. Do not count the lead as another independent research opinion. Record unavailable models and actual coverage. Do not install a CLI, change accounts, select a paid upgrade, or substitute a model silently.
 
 ## 1. Resolve the target and the common brief
 

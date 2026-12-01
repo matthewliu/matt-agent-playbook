@@ -69,7 +69,7 @@ herdr <verified-server-selector> pane process-info --pane <new-pane-id>
 herdr <verified-server-selector> agent start <unique-name> --kind <kind> --pane <new-pane-id> -- <verified-native-arguments>
 ```
 
-Kinds commonly used here are `claude`, `codex`, `grok`, `muse`, and `agy`. Use Herdr kind `agy` for the Gemini Argon worker. Kind `gemini` launches a separate CLI and does not establish Argon access. Herdr agent names must be unique and fit its installed limit. In 0.9.5 they match `[a-z][a-z0-9_-]{0,31}`. Shorten names without losing the recorded target mapping. Display labels can keep the full feature name.
+Kinds commonly used here are `claude`, `codex`, `grok`, `muse`, and `agy`. Use Herdr kind `agy` for the Gemini worker. Kind `gemini` launches a separate CLI and does not establish Antigravity model access. Herdr agent names must be unique and fit its installed limit. In 0.9.5 they match `[a-z][a-z0-9_-]{0,31}`. Shorten names without losing the recorded target mapping. Display labels can keep the full feature name.
 
 Pass model arguments only when verified by the installed CLI. An explicit requested model must not silently fall back to a default. Confirm the worker's actual runtime identity before naming its report. Prefer `codex --no-daemon` for a new Codex worker when supported. It keeps the worker's inherited Herdr context out of Codex's shared daemon. This does not authorize restarting the lead or an existing Codex daemon.
 
@@ -83,7 +83,7 @@ Repo trust, tool approval, and sandboxing are separate controls. The flags below
 
 ### Provider arguments for explicit unattended opt-in
 
-The following bypass arguments are not startup defaults. Keep native guarded permissions unless the current owner opted in. The table records when each provider was checked. Claude, Codex, Grok, and Muse arguments were checked on 2026-10-27. Gemini arguments were checked on 2026-11-04. Recheck the worker host's help before launch. Pass the arguments after `herdr agent start ... --`; they are provider arguments, not Herdr options.
+The following bypass arguments are not startup defaults. Keep native guarded permissions unless the current owner opted in. The table records when each provider was checked. Claude, Codex, Grok, and Muse arguments were checked on 2026-10-27. Gemini arguments and models were checked with Antigravity 1.5.20 on 2026-12-01. Recheck the worker host's help before launch. Pass the arguments after `herdr agent start ... --`; they are provider arguments, not Herdr options.
 
 | Worker | Native arguments | Checked CLI | Effect |
 | --- | --- | --- | --- |
@@ -91,7 +91,7 @@ The following bypass arguments are not startup defaults. Keep native guarded per
 | Codex | `--dangerously-bypass-approvals-and-sandbox --search` | 0.165.0 | Disables tool approvals and the provider sandbox; enables native web search. Also pass `--no-daemon` when supported. |
 | Grok | `--always-approve` | 1.0.70 | Auto-approves tool calls. Deny rules and hooks still apply. Does not itself disable the sandbox. |
 | Muse | `--yolo --workspace <absolute-checkout>` | 1.4.14 | Disables approvals and the provider shell sandbox, and trusts this workspace for this run. |
-| Gemini through Antigravity | `--model gemini-4-argon-high --dangerously-skip-permissions` | Installed `agy --help` and `agy models`, checked 2026-11-04 | Selects Argon High and auto-approves tool permission requests. This does not establish sandbox confinement. |
+| Gemini through Antigravity | `--model gemini-4-neon-high --dangerously-skip-permissions` | Installed `agy --help` and `agy models`, checked 2026-12-01 | Selects Neon High and auto-approves tool permission requests. Use `gemini-4-carbon-high` when the host does not list Neon High. This does not establish sandbox confinement. |
 
 Append verified model arguments without replacing these permission arguments. For unattended launches, do not substitute edit-only approval or a mode that can still ask the user for routine tool approval. If a version lacks the listed option, use an equivalent established by its installed help. If no supported equivalent exists, record the worker as blocked rather than silently launching it with manual approvals.
 
@@ -102,12 +102,12 @@ herdr <verified-server-selector> agent start <unique-name> --kind claude --pane 
 herdr <verified-server-selector> agent start <unique-name> --kind codex --pane <new-pane-id> -- --no-daemon --dangerously-bypass-approvals-and-sandbox --search
 herdr <verified-server-selector> agent start <unique-name> --kind grok --pane <new-pane-id> -- --always-approve
 herdr <verified-server-selector> agent start <unique-name> --kind muse --pane <new-pane-id> -- --yolo --workspace <absolute-checkout>
-herdr <verified-server-selector> agent start <unique-name> --kind agy --pane <new-pane-id> -- --model gemini-4-argon-high --dangerously-skip-permissions
+herdr <verified-server-selector> agent start <unique-name> --kind agy --pane <new-pane-id> -- --model gemini-4-neon-high --dangerously-skip-permissions
 ```
 
-### Gemini Argon selection and skill access
+### Gemini model selection and skill access
 
-Before launch, run `agy --help` and `agy models` on the selected host. The default Gemini worker requires the exact model identifier `gemini-4-argon-high`. A model listing confirms that the service advertises the model. It does not confirm a successful model call. Confirm the model in the live worker before accepting its report. Record an authentication, quota, or model-access failure as a coverage gap. Do not replace Argon with Flash, Claude, or a configured default without the user's approval.
+Before launch, run `agy --help` and `agy models` on the selected host. Select the Gemini worker model in this order: `gemini-4-neon-high`, then `gemini-4-carbon-high`. Use the first model that the listing shows. In the example above, replace `gemini-4-neon-high` with `gemini-4-carbon-high` when Carbon is the selected model. Do not select `gemini-4-argon-high`. On 2026-12-01, Antigravity 1.5.20 no longer listed it on the tested account, and a test call failed. A model listing confirms that the service advertises the model. It does not confirm a successful model call. Confirm the model in the live worker before accepting its report. If the first model fails at call time, the lead can relaunch the worker with the next model in the order. Record which model ran and any switch. Record an authentication, quota, or model-access failure as a coverage gap. Do not replace these models with Flash, Claude, or a configured default without the user's approval.
 
 Launch one Gemini worker through `agy`. Do not also launch the separate `gemini` CLI as another default worker. Use `gemini` in the terminal's worker label, but record `agy` as its harness. Record the requested identifier, observed runtime identity, and any unresolved backend version separately. A paid account does not prove which model handled a turn.
 
