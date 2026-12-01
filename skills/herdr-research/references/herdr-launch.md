@@ -75,25 +75,27 @@ Pass model arguments only when verified by the installed CLI. An explicit reques
 
 ## Unattended permissions and repo trust
 
-Use guarded permissions for new workers by default. This public library does not transfer its author's personal permission grants to a new owner. Use unattended mode only when the current owner explicitly chooses it after the lead explains its authority. Then the lead may accept the selected mode's startup confirmation for the assigned checkout. Apply this to research and review workers. Preserve that decision for the current task rather than asking again for the same grant.
+Launch new workers in unattended mode by default. The user authorizes the lead to accept folder trust and the selected mode's startup confirmation for each assigned checkout. An explicit request for restricted permissions takes precedence. Apply this to both research and review workers. Do not ask the user to approve the same launch again.
 
 Set each new pane's working directory to the exact assigned checkout. Resolve symlinks before matching a trust prompt. Trust only that checkout and any explicitly assigned worker worktree. Do not trust a home directory, filesystem root, or unrelated parent folder.
 
 Repo trust, tool approval, and sandboxing are separate controls. The flags below apply to the child session. Some disable the provider's sandbox and permit commands outside the checkout. Folder trust and a read-only research assignment do not confine that authority. Keep the existing task limits in every brief. Do not describe prompt instructions as an OS security boundary.
 
-### Provider arguments for explicit unattended opt-in
+### Provider arguments
 
-The following bypass arguments are not startup defaults. Keep native guarded permissions unless the current owner opted in. The table records when each provider was checked. Claude, Codex, Grok, and Muse arguments were checked on 2026-10-27. Gemini arguments and models were checked with Antigravity 1.5.20 on 2026-12-01. Recheck the worker host's help before launch. Pass the arguments after `herdr agent start ... --`; they are provider arguments, not Herdr options.
+The table records when each provider was checked. Muse 1.4.25 help was checked on the Mac and coding VPS on 2026-11-27. Antigravity 1.5.20 help and model listings were checked on the Mac and coding VPS on 2026-12-01. Recheck the worker host's help before launch. Pass the arguments after `herdr agent start ... --`; they are provider arguments, not Herdr options.
 
 | Worker | Native arguments | Checked CLI | Effect |
 | --- | --- | --- | --- |
 | Claude | `--dangerously-skip-permissions` | 2.1.312 | Bypasses tool permission checks. Folder trust or a startup confirmation can still need a response. |
 | Codex | `--dangerously-bypass-approvals-and-sandbox --search` | 0.165.0 | Disables tool approvals and the provider sandbox; enables native web search. Also pass `--no-daemon` when supported. |
 | Grok | `--always-approve` | 1.0.70 | Auto-approves tool calls. Deny rules and hooks still apply. Does not itself disable the sandbox. |
-| Muse | `--yolo --workspace <absolute-checkout>` | 1.4.14 | Disables approvals and the provider shell sandbox, and trusts this workspace for this run. |
-| Gemini through Antigravity | `--model gemini-4-neon-high --dangerously-skip-permissions` | Installed `agy --help` and `agy models`, checked 2026-12-01 | Selects Neon High and auto-approves tool permission requests. Use `gemini-4-carbon-high` when the host does not list Neon High. This does not establish sandbox confinement. |
+| Muse | `--yolo --workspace <absolute-checkout>` | 1.4.25 on Mac and VPS | Disables approvals and the provider shell sandbox, and trusts this workspace for this run. |
+| Gemini through Antigravity | `--model gemini-4-neon-high --dangerously-skip-permissions` | 1.5.20 on Mac and VPS | Selects Neon High and auto-approves tool permission requests. Use `gemini-4-carbon-high` when the host does not list Neon High. Do not treat this as sandbox confinement. |
 
 Append verified model arguments without replacing these permission arguments. For unattended launches, do not substitute edit-only approval or a mode that can still ask the user for routine tool approval. If a version lacks the listed option, use an equivalent established by its installed help. If no supported equivalent exists, record the worker as blocked rather than silently launching it with manual approvals.
+
+Before sending a task, inspect the new worker's process arguments. Confirm the Muse or Antigravity flags from the table, along with the assigned checkout and model. A tab name and an Auto status line do not show that bypass flags are active. If the host rejects the bypass flags, do not try to evade that check. Use an attended provider mode only while the lead can answer authorized prompts. Muse supports `--trust-workspace --approval-judge on --workspace <checkout>`; Antigravity supports `--mode auto --model <selected-gemini-model>`. Both can still ask about commands. Report this limit and stop a worker that cannot be attended. Do not leave a prompt waiting for the user while calling the panel unattended.
 
 For example:
 
@@ -107,7 +109,7 @@ herdr <verified-server-selector> agent start <unique-name> --kind agy --pane <ne
 
 ### Gemini model selection and skill access
 
-Before launch, run `agy --help` and `agy models` on the selected host. Select the Gemini worker model in this order: `gemini-4-neon-high`, then `gemini-4-carbon-high`. Use the first model that the listing shows. In the example above, replace `gemini-4-neon-high` with `gemini-4-carbon-high` when Carbon is the selected model. Do not select `gemini-4-argon-high`. On 2026-12-01, Antigravity 1.5.20 no longer listed it on the tested account, and a test call failed. A model listing confirms that the service advertises the model. It does not confirm a successful model call. Confirm the model in the live worker before accepting its report. If the first model fails at call time, the lead can relaunch the worker with the next model in the order. Record which model ran and any switch. Record an authentication, quota, or model-access failure as a coverage gap. Do not replace these models with Flash, Claude, or a configured default without the user's approval.
+Before launch, run `agy --help` and `agy models` on the selected host. Select the Gemini worker model in this order: `gemini-4-neon-high`, then `gemini-4-carbon-high`. Use the first model that the listing shows. In the example above, replace `gemini-4-neon-high` with `gemini-4-carbon-high` when Carbon is the selected model. Do not select `gemini-4-argon-high`. On 2026-12-01 the account no longer listed it, and a test call failed. A model listing confirms that the service advertises the model. It does not confirm a successful model call. Confirm the model in the live worker before accepting its report. If the first model fails at call time, the lead can relaunch the worker with the next model in the order. Record which model ran and any switch. Record an authentication, quota, or model-access failure as a coverage gap. Do not replace these models with Flash, Claude, or a configured default without the user's approval.
 
 Launch one Gemini worker through `agy`. Do not also launch the separate `gemini` CLI as another default worker. Use `gemini` in the terminal's worker label, but record `agy` as its harness. Record the requested identifier, observed runtime identity, and any unresolved backend version separately. A paid account does not prove which model handled a turn.
 

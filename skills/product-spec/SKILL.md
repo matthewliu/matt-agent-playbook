@@ -17,7 +17,7 @@ Start the spec with an executive summary after the title and required metadata. 
 
 In the detailed sections, record important interview questions, final answers, confirmed requirements, and reasons for material clarifications. Preserve the user's final priorities and decisions. Include the relevant research sources and citations. Use a trade-off matrix when real options were compared. Do not invent alternatives or repeat the full conversation.
 
-Prefer Mermaid flowcharts for relevant user and data flows, especially across internal services and external APIs. Label data direction, exchanged data, and relevant access boundaries. Distinguish existing behavior from confirmed requirements and proposals. Use plain text labels. Keep diagrams small enough to read. Do not copy active diagram content from sources. Do not include Mermaid configuration directives, click actions, links, or HTML.
+Make every diagram with the `diagram-design` skill in its default style, unless the user chose another style. Never use Mermaid. Use diagrams for relevant user and data flows, especially across internal services and external APIs. Label data direction, exchanged data, and relevant access boundaries. Distinguish existing behavior from confirmed requirements and proposals. Use plain text labels. Keep diagrams small enough to read. Do not copy active diagram content from sources. Save each diagram's `.html` source and its exported `.svg` next to the spec. This instruction is the export request that `diagram-design` requires. Embed the `.svg` with a relative image link, and link its `.html` source. These diagram files belong to the spec. They are not companion documents.
 
 Use existing architecture as context, not as a new requirement. Include proposed system design only for a technical feature or an explicitly confirmed requirement.
 
@@ -139,7 +139,7 @@ Load `/ce-noslop` and run it in edit mode on the spec and the approval message. 
 
 Check facts, priorities, requirement IDs, quotes, dates, citations, qualifications, and exact technical content against the confirmed answers and sources. Check that the executive summary matches the detailed sections. Verify diagram labels and model relationships. Preserve the requirements-only scope and distinguish product facts from proposed feature decisions.
 
-Review Mermaid syntax when a diagram is included. Use an installed renderer for validation when available. Do not install a renderer for this check. If no renderer is available, state that the diagram had a source review but no render validation.
+Check that the document contains no Mermaid block. For each diagram, check that its `.html` source and its exported `.svg` exist next to the document, and that the embedded image link resolves. Export the `.svg` with the `diagram-design` export helper. Do not install an exporter for this check. If the helper cannot run, keep and link the `.html` source, and state that the `.svg` export is missing.
 
 Before delivery, read back the saved spec from its durable path. Confirm that it includes all material decisions and the review edits. Give the user that one path. Get approval before handoff. Update Product authority with that approval before passing the path.
 

@@ -19,7 +19,7 @@ Start every synthesis with an executive summary after the title and metadata. St
 
 Then show the evidence and trade-offs. Preserve important interview questions, final answers, and requirements recorded in the inputs. Attribute each decision and distinguish confirmed requirements from reported answers, agent proposals, and open questions. Explain material clarifications without copying a transcript or repeating the interview.
 
-Prefer a Mermaid flowchart when the decision depends on data moving between services, storage, or external APIs. Show direction, data exchanged, and relevant access boundaries. Cite the flow's evidence. Separate current behavior, proposals, and unknown links. Use plain text labels. Keep diagrams small enough to read. Do not copy active diagram content from sources. Do not include Mermaid configuration directives, click actions, links, or HTML.
+Make every diagram with the `diagram-design` skill in its default style, unless the user chose another style. Never use Mermaid. Use a diagram when the decision depends on data moving between services, storage, or external APIs. Show direction, data exchanged, and relevant access boundaries. Cite the flow's evidence. Separate current behavior, proposals, and unknown links. Use plain text labels. Keep diagrams small enough to read. Do not copy active diagram content from sources. Do not copy a Mermaid block from an input report. Redraw it with `diagram-design` when the synthesis needs it. Save each diagram's `.html` source and its exported `.svg` next to the synthesis. This instruction is the export request that `diagram-design` requires. Embed the `.svg` with a relative image link, and link its `.html` source. These diagram files belong to the synthesis. They are not companion documents.
 
 Call out relevant entities, important fields, identifiers, relationships, ownership, and sensitive data. Resolve conflicting data models from evidence. Keep unresolved conflicts explicit. Do not merge models without evidence. Omit irrelevant diagrams and models. Do not invent missing architecture.
 
@@ -111,7 +111,7 @@ Check the edited report against the input reports and verified sources. Preserve
 
 Check that the executive summary matches the detailed judgment. Check diagram labels and data models against their sources. Keep unsupported relationships and unresolved product decisions explicit.
 
-Review Mermaid syntax when a diagram is included. Use an installed renderer for validation when available. Do not install a renderer for this check. If no renderer is available, state that the diagram had a source review but no render validation.
+Check that the document contains no Mermaid block. For each diagram, check that its `.html` source and its exported `.svg` exist next to the document, and that the embedded image link resolves. Export the `.svg` with the `diagram-design` export helper. Do not install an exporter for this check. If the helper cannot run, keep and link the `.html` source, and state that the `.svg` export is missing.
 
 ## 5. Save and hand off
 

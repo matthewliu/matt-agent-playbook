@@ -50,7 +50,9 @@ that cite the same source as independent evidence.>
 
 ## Data flows and integrations
 
-<Prefer a Mermaid flowchart for relevant service, storage, and external API flows.
+<Make each diagram with diagram-design. Never use Mermaid. Embed the exported .svg
+with a relative image link and link its .html source. Cover relevant service,
+storage, and external API flows.
 Label exchanged data and relevant access boundaries. Distinguish current behavior,
 proposals, and unknown links. Cite the evidence behind the flow.>
 

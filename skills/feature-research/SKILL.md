@@ -17,7 +17,7 @@ Start every report with an executive summary after the title and metadata. State
 
 Then explain the findings. Record important interview questions, final answers, confirmed requirements, and reasons for material changes after clarification. Keep research conclusions separate from user-approved requirements. A confirmed research scope does not approve feature requirements. Include external sources and citations, relevant trade-off matrices, and remaining gaps. Do not reproduce the conversation transcript.
 
-Prefer a Mermaid flowchart when data crosses services, storage, or external APIs. Show direction, data exchanged, and relevant access boundaries. Label current behavior, proposals, and unknown links separately. Cite the source of the flow. Use plain text labels. Keep diagrams small enough to read. Do not copy active diagram content from sources. Do not include Mermaid configuration directives, click actions, links, or HTML.
+Make every diagram with the `diagram-design` skill in its default style, unless the user chose another style. Never use Mermaid. Use a diagram when data crosses services, storage, or external APIs. Show direction, data exchanged, and relevant access boundaries. Label current behavior, proposals, and unknown links separately. Cite the source of the flow. Use plain text labels. Keep diagrams small enough to read. Do not copy active diagram content from sources. Save each diagram's `.html` source and its exported `.svg` next to the report. This instruction is the export request that `diagram-design` requires. Embed the `.svg` in the report with a relative image link, and link its `.html` source. These diagram files belong to the report. They are not companion documents.
 
 Call out relevant data models: entities, important fields, identifiers, relationships, ownership, and sensitive data. Mark unknowns. Do not invent a service, interface, or schema to fill the diagram. For a nontechnical topic, omit diagrams and models that do not apply.
 
@@ -154,7 +154,7 @@ Check the edited report and summary against the research findings. Preserve fact
 
 Check that the executive summary matches the detailed findings. Check diagram labels and data models against their sources. Distinguish observed behavior, user-confirmed requirements, and proposals throughout.
 
-Review Mermaid syntax when a diagram is included. Use an installed renderer for validation when available. Do not install a renderer for this check. If no renderer is available, state that the diagram had a source review but no render validation.
+Check that the document contains no Mermaid block. For each diagram, check that its `.html` source and its exported `.svg` exist next to the document, and that the embedded image link resolves. Export the `.svg` with the `diagram-design` export helper. Do not install an exporter for this check. If the helper cannot run, keep and link the `.html` source, and state that the `.svg` export is missing.
 
 After review, create the destination folder and save the edited report at the final path. Apply the rule against overwriting earlier reports. Only reviewed reports belong in `docs/work/<feature-slug>/research/`.
 

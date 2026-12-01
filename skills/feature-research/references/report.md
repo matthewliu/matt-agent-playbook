@@ -41,7 +41,9 @@ Keep decisions, models, diagrams, evidence, and handoff details in this one repo
 
 ## Data flows and integrations
 
-<Prefer a Mermaid flowchart for relevant service, storage, and external API flows.
+<Make each diagram with diagram-design. Never use Mermaid. Embed the exported .svg
+with a relative image link and link its .html source. Cover relevant service,
+storage, and external API flows.
 Label arrows with the data exchanged. Distinguish current and proposed behavior.
 Name relevant access boundaries and cite evidence. Mark unknown links.>
 
