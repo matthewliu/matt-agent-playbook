@@ -18,20 +18,32 @@ Name each worker tab `<feature-slug>-<actual-model-slug>-research` or `<feature-
 
 Read the provider arguments, repo trust, and Gemini selection sections in [the shared reference](herdr-launch.md). Those task and permission limits still apply. Recheck the provider help on the selected host. Use Antigravity `agy`, not the separate `gemini` CLI, for the default Gemini worker. Codex must use `--no-daemon`. Do not change existing agents or enable unreviewed repo hooks.
 
-Use one interactive core terminal per worker. Do not use print-only provider modes. Keep workers after the lead ends with `--outlive-parent`. Set the exact checkout. Set `--name` to the full label if it fits. Core names allow 1-32 characters from `a-z`, `0-9`, `-`, and `_`. If needed, shorten the feature part while keeping the model and role readable. Use a numeric suffix for a collision. Record the full display label separately when it needs shortening.
+Use one interactive core terminal per worker. Do not use print-only provider modes. Set the exact checkout. For a headless `hc run` launch, use `--outlive-parent` so the worker survives the lead. Set `--name` to the full label if it fits. Core names allow 1-32 characters from `a-z`, `0-9`, `-`, and `_`. If needed, shorten the feature part while keeping the model and role readable. Use a numeric suffix for a collision. Record the full display label separately when it needs shortening.
 
-When the verified workspace exists in the open desktop, pass `--label herdr.space=<space-id>`. Omit `herdr.tab` so the app creates a separate tab. Without the space label a core worker can remain hidden. Find the new tab in `herdr-app ls` by its returned terminal address. Rename that exact tab with `herdr-app do tab.rename --id <tab-id> --name <full-label>`. Read `herdr-app ls` again and confirm the name, tab ID, terminal address, and space. Do this before sending the brief. Do not use the focused space or tab as a fallback. If the desktop is unavailable, keep `task=<full-label>` and `role=<research-or-review>` as core labels and report that no visible tab name was verified.
-
-The examples below include bypass flags. Use them only after the current owner explicitly opts into unattended mode. For guarded launches, omit those bypass flags and keep `--no-daemon` for Codex. Example argument shape, with placeholders:
+When the verified workspace exists in the open desktop, create the worker through `herdr-app do tab.new` with its full name. Pass the verified space ID, the checkout on that space's machine, the provider argument array, and `--focus false`. The app creates the visible tab and its terminal together. Do not omit `--name`: an unnamed tab appears as a number. Do not infer the space from the focused tab. For example, with placeholders:
 
 ```text
-hc run --bg --outlive-parent --cwd <checkout> --name <unique-name> --label herdr.space=<verified-space-id> --label task=<full-label> --label role=<research-or-review> codex --no-daemon --dangerously-bypass-approvals-and-sandbox --search
-hc run --bg --outlive-parent --on <verified-machine> --cwd <remote-checkout> --name <unique-name> --label herdr.space=<verified-remote-space-id> --label task=<full-label> --label role=<research-or-review> claude --dangerously-skip-permissions
+herdr-app do tab.new --space <verified-space-id> --name <full-label> --folder <checkout-on-that-machine> --argv '["codex","--no-daemon","--dangerously-bypass-approvals-and-sandbox","--search"]' --focus false
+```
+
+Read the returned tab and terminal IDs. Find that tab in `herdr-app ls` and confirm its name, terminal address, and space. Check the same address with `hc get` and read its startup screen before sending the brief. Restore the user's prior focus if the app moved it. If creation times out or returns an unclear result, inspect `herdr-app ls` before retrying; never make a duplicate panel on a guess.
+
+If the desktop is unavailable, use `hc run` with `--label task=<full-label>` and `--label role=<research-or-review>`. A verified `herdr.space` label can attach it when the window returns, but it does not prove that the visible tab has the right name. Report that limit. If a named app launch is unavailable but a verified core launch succeeds, find the new tab by its terminal address and rename that exact tab with `herdr-app do tab.rename --id <tab-id> --name <full-label>`. Read back the result before sending the brief.
+
+Example argument shape, with placeholders:
+
+```text
+hc run --bg --outlive-parent --cwd <checkout> --name <unique-name> --label task=<full-label> --label role=<research-or-review> codex --no-daemon --dangerously-bypass-approvals-and-sandbox --search
+hc run --bg --outlive-parent --on <verified-machine> --cwd <remote-checkout> --name <unique-name> --label task=<full-label> --label role=<research-or-review> claude --dangerously-skip-permissions
 ```
 
 Use argument arrays through the tool API. Quote each argument if a shell is necessary. Do not insert the research prompt into shell code. Do not create a new SSH connection, workspace, or machine profile without authority. A core on a VPS does not require a desktop there.
 
 Create the team before sending the shared brief. After each launch, record the returned address, creation time, launch arguments, working directory, and foreground identity from `hc get`. Read the exact worker screen with `hc read --lines 0 <address>`. A successful launch reply alone does not prove readiness.
+
+Before the first task, check `hc get --json <address>` and read `foreground.argv`. A Muse worker that needs unattended approval must show `--yolo` and the assigned `--workspace`. An Antigravity worker must show `--dangerously-skip-permissions` and the selected `--model`. Check the running process, not only the requested launch command. If the lead omitted these flags and no approval check rejected them, stop only that new, unassigned worker and launch it once with the verified arguments. Do not interrupt a worker that has begun its task. Monitor its prompts and report that it lacks unattended approval.
+
+An automatic approval check can reject bypass flags. Do not retry the rejected action with renamed flags or a config override. In that case, Muse can use `--trust-workspace --approval-judge on --workspace <checkout>`, and Antigravity can use `--mode auto --model <selected-gemini-model>`. These modes can still ask about commands. The lead must watch the exact worker and handle only the assigned checkout's trust and authorized tool prompts. If no lead can attend, report the worker as blocked instead of leaving prompts for the user. A rejected bypass is not a successful unattended launch.
 
 Handle the assigned checkout's trust prompt and the authorized unattended startup confirmation as described in the shared reference. Use `hc keys <address> <keys...>` only after matching the actual prompt to that worker. Do not use a global Yes loop, approve hooks, or bypass an unrelated permission decision. Stop after two unsuccessful responses and diagnose. Authentication or managed-policy blocks remain blocks.
 

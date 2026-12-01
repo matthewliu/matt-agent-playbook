@@ -82,7 +82,9 @@ confirmed choice, and its reason. Omit when no material alternatives were compar
 
 ### Data Flows and Integrations
 
-<Prefer a Mermaid flowchart for relevant user and data flows. Show known internal
+<Make each diagram with diagram-design. Never use Mermaid. Embed the exported .svg
+with a relative image link and link its .html source. Cover relevant user and
+data flows. Show known internal
 services, external APIs, storage, direction, exchanged data, and access boundaries.
 Use existing architecture as context. Distinguish it from confirmed requirements.
 Include proposed system design only for a technical feature or an explicitly

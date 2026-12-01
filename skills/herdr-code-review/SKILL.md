@@ -9,7 +9,7 @@ Keep the current agent as lead. Start fresh reviewer conversations in separate H
 
 This skill replaces `cloud-agent-pr-review`. It keeps that workflow's review criteria and evidence checks. It uses visible Herdr workers and supports a local implementation before a PR exists. Read [references/review-method.md](references/review-method.md) for the common inputs, criteria, severity rules, and fix checks. Do not start a second review panel.
 
-Use [the Herdr launch reference](../herdr-research/references/herdr-launch.md) for connection recovery, fresh terminals, explicit targets, permissions, submission, and failure handling. It also applies to review workers. Name the lead's own tab `<feature-slug>-<model-slug>-lead` when the tab contains only the lead. Name each reviewer tab `<feature-slug>-<model-slug>-review`. Use the actual model when known; otherwise use the CLI name and update the tab after confirmation. Read back the visible names before sending the review brief. Do not launch a research task through `herdr-research`.
+Use [the Herdr launch reference](../herdr-research/references/herdr-launch.md) for connection recovery, fresh terminals, explicit targets, permissions, submission, and failure handling. It also applies to review workers. Name the lead's own tab `<feature-slug>-<model-slug>-lead` when the tab contains only the lead. When the Herdr desktop is available, create each reviewer tab in the UI with the name `<feature-slug>-<model-slug>-review`. A core terminal name does not set the visible tab name. Use the actual model when known. Otherwise use the CLI name and update the tab after confirmation. Read back each visible name and its exact terminal address before sending the review brief. Do not launch a research task through `herdr-research`.
 
 ## Automatic review after CE work
 
@@ -55,7 +55,8 @@ Give every worker the review criteria from [references/review-method.md](referen
 
 Check the Herdr connection and actual installed models through the shared launch reference. Create one new terminal tab per reviewer. Preserve existing work, agents, and focus. Record each machine, session, tab, pane, terminal identity, CLI, and actual runtime model.
 
-Use guarded provider permissions by default. Use the shared launch reference's unattended arguments only after the current owner explicitly chooses that mode. The lead can accept trust for the assigned checkout and handle already authorized tool prompts. Unattended modes can permit writes beyond the report; the reviewer's implementation-read-only assignment still applies.
+Use the shared launch reference's unattended provider arguments for new reviewers unless the user requests restricted permissions. The lead accepts trust for each assigned checkout and handles authorized startup and tool prompts. These modes can permit writes beyond the report; the reviewer's implementation-read-only assignment still applies.
+For Muse and Antigravity, check the live process arguments before sending the brief. A named tab or a provider's Auto display does not prove that the requested approval bypass is active. If the host rejects the bypass flags, follow the launch reference's attended fallback and report the gap.
 
 Prepare the full team, then send the common brief to all ready workers. Do not wait for one full review before starting the next. Never reuse an implementer's live conversation with a request to forget its history.
 
