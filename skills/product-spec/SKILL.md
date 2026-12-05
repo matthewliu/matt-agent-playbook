@@ -147,7 +147,7 @@ Before delivery, read back the saved spec from its durable path. Confirm that it
 
 Hand the approved spec path to a coding agent on the target repo. Do not build the feature in this skill.
 
-Use this brief:
+When the user chooses `/implement-feature`, pass the approved spec path to that skill. For a direct handoff to a coding agent, use this brief:
 
 > Unattended run. Answer your own skill questions from the approved spec and list every assumption in the PR.
 >
@@ -158,7 +158,7 @@ Use this brief:
 >    - Impeccable: if the `/impeccable` commands are not available, install with `npx impeccable@latest install --providers=cursor --scope=project`. Use `claude` or `codex` instead of `cursor` when that is the host. Then run `npx impeccable@latest detect` and use the `/impeccable ...` commands. Pin a version instead of `@latest` when the repo should stay reproducible.
 >    - If either skill is still not loaded, stop and report which one is missing and what you already tried. Do not improvise the missing skill.
 > 3. Run `/ce-plan <spec path>` so CE enriches the same document in place. Pass the exact path. Do not depend on default plan discovery or change `docs_root`. Preserve approved product requirements, interview decisions, source links, and requirement IDs. Keep approved product flows and models distinct from planning-stage design. Label new technical choices as planning proposals. Refresh the executive summary to reflect the plan while preserving confirmed product direction. Review the enriched document before delivery.
-> 4. UI only: `/impeccable shape <surface>`, then `/impeccable craft <surface>`, using the spec's look-and-feel requirements and build path.
+> 4. UI only: use Impeccable to shape and implement the surface using the spec's look-and-feel requirements and build path.
 > 5. Run `/ce-work <spec path>` with the same explicit path.
 > 6. UI only: `/impeccable audit`, then `/impeccable polish` on the changed surfaces.
 > 7. Run `/ce-code-review` on the current branch. Include the spec path as requirements context. Then apply the fixes.

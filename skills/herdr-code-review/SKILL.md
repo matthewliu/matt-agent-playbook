@@ -9,7 +9,7 @@ Keep the current agent as lead. Start fresh reviewer conversations in separate H
 
 This skill replaces `cloud-agent-pr-review`. It keeps that workflow's review criteria and evidence checks. It uses visible Herdr workers and supports a local implementation before a PR exists. Read [references/review-method.md](references/review-method.md) for the common inputs, criteria, severity rules, and fix checks. Do not start a second review panel.
 
-Use [the Herdr launch reference](../herdr-research/references/herdr-launch.md) for connection recovery, fresh terminals, explicit targets, permissions, submission, and failure handling. It also applies to review workers. Name the lead's own tab `<feature-slug>-<model-slug>-lead` when the tab contains only the lead. When the Herdr desktop is available, create each reviewer tab in the UI with the name `<feature-slug>-<model-slug>-review`. A core terminal name does not set the visible tab name. Use the actual model when known. Otherwise use the CLI name and update the tab after confirmation. Read back each visible name and its exact terminal address before sending the review brief. Do not launch a research task through `herdr-research`.
+Use the [shared Herdr worker procedure](../herdr-research/references/worker-lifecycle.md) for connection verification, naming, permissions, partial rosters, and closeout. Use role `review` for workers. Run research through its own skill.
 
 ## Automatic review after CE work
 
@@ -25,6 +25,7 @@ Repo: <target checkout>
 Target: <PR, branch diff, or current uncommitted implementation>
 Requirements: <spec, plan, or original task>
 Models: Claude, Codex, Grok, Muse, Gemini
+Close workers: <yes or keep>
 ```
 
 Use the implementation context already available. Ask only when the review target, expected behavior, or authority to change code remains unclear. A standalone review request authorizes reviews and report writes. It does not authorize fixes, commits, PR changes, or publication. An existing implementation workflow can retain its already granted fix authority. State which case applies.
@@ -55,12 +56,15 @@ Give every worker the review criteria from [references/review-method.md](referen
 
 Check the Herdr connection and actual installed models through the shared launch reference. Create one new terminal tab per reviewer. Preserve existing work, agents, and focus. Record each machine, session, tab, pane, terminal identity, CLI, and actual runtime model.
 
-Use the shared launch reference's unattended provider arguments for new reviewers unless the user requests restricted permissions. The lead accepts trust for each assigned checkout and handles authorized startup and tool prompts. These modes can permit writes beyond the report; the reviewer's implementation-read-only assignment still applies.
-For Muse and Antigravity, check the live process arguments before sending the brief. A named tab or a provider's Auto display does not prove that the requested approval bypass is active. If the host rejects the bypass flags, follow the launch reference's attended fallback and report the gap.
+Use the highest supported unattended mode unless the user requests restricted permissions. The lead accepts trust for the exact assigned checkout and answers routine authorized prompts. Check the running arguments and effective mode on each provider. Keep the reviewer's implementation-read-only assignment.
 
-Prepare the full team, then send the common brief to all ready workers. Do not wait for one full review before starting the next. Never reuse an implementer's live conversation with a request to forget its history.
+Send the common brief to ready workers. Continue if a CLI is missing, signed out, or has no access to the requested model. Record unavailable workers and actual coverage. Keep each review in a fresh conversation.
+
+If one reviewer completes the pass, report a single-reviewer result. If no Herdr reviewer returns a valid report, use a fresh reviewer through an available project review workflow on the same source state. Keep the fallback within the review's authority. If only the implementer can assess the code, record a self-review and its limits. Run any applicable audit and report any unmet independent review requirement before publication.
 
 Reviewers can read the authorized code and write their assigned reports. They must not edit implementation, install software, change services, run repo hooks, or control other agents. They must not execute candidate code or test commands by default. If validation needs code execution, give a test proposal to the lead. The lead runs it only within existing authorization and repo trust.
+
+Use an isolated source snapshot and restrict writes to the output area where the host supports it. A worktree alone provides no filesystem restriction. Record any lack of enforcement. Compare the reviewed source state before and after the pass before accepting the reports.
 
 Reviewers do not read each other's current reports or the lead's findings before submitting. Shared filesystem access is not strict isolation. Record any accidental exposure and do not count the exposed result as independent corroboration. Do not demand a finding quota. A clean review is valid.
 
@@ -100,4 +104,4 @@ Save the consolidated report at:
 
 Use the same durable storage, exclusive creation, run suffix, prose review, and read-back checks as the worker reports. Start with an executive summary: reviewed change, verdict, key problems, recommended action, and action bullets. Include the reviewed revision or diff identity, worker coverage, accepted and rejected findings, unresolved risks, test evidence, and any fix verification. Link the independent originals. Keep the implementing lead's role explicit.
 
-Deliver the verdict, material findings, test and coverage limits, report paths, and any authorized fixes made. Leave terminals, reports, worktrees, and branches available. A failed reviewer is a coverage gap, not a clean review. Do not install software or publish, commit, merge, or deploy as a side effect of this skill.
+Deliver the verdict, material findings, test and coverage limits, report paths, and authorized fixes. After verification and follow-ups, apply the authorized closeout procedure. Preserve reports, worktrees, and branches. Keep installation and publication decisions with the calling workflow.

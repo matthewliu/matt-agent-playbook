@@ -252,7 +252,7 @@ The new app's control commands are `herdr-app` for the window and `hc` for progr
 
 A workspace is a project area. It can belong to the laptop, a Mac Mini, or a VPS. An agent is a running conversation and its tools. A tab is where you view one or more terminal panes. For the first setup, use one agent per tab so the roles stay clear.
 
-The icon usually identifies the agent's CLI or provider. Use its status label or indicator to tell whether it is working, waiting for you, done, or idle. An icon alone does not prove it is running. Some layouts show helpers beneath a lead rather than in a flat list. Ask the lead to show the project, role, provider, and machine in each name.
+The icon usually identifies the agent's CLI or provider. Use the status indicator to tell whether it is working, waiting for you, done, or idle. Some layouts show helpers beneath a lead. Ask for a visible name with the feature, role, provider, and observed model. Agents use verified terminal addresses for messages.
 
 Matthew has managed roughly 40 agents across several projects. You can manage three, five, or ten projects if you can track the decisions each needs. Do not start with 40 active workers. Memory, model limits, cost, and your attention are real limits. An idle conversation is different from an active build or browser session.
 
@@ -267,7 +267,7 @@ Use the Files and Changes controls in the tab bar or ask the agent to enable the
 You do not need to learn every command. Say:
 
 ```text
-Create a workspace for my calisthenics coach. Keep this agent as the lead. Open a fresh reviewer in its own tab. Name each agent by project, role, and model. Show the machine for each one. Have the reviewer report back here. Preserve my other projects and agents.
+Create a workspace for my calisthenics coach. Keep this agent as the lead. Open a fresh reviewer in its own tab. Name each tab by feature, role, provider, and model. Have the reviewer report back here. Preserve my other projects and agents.
 ```
 
 Agents can exchange messages through the core. Their conversations are still separate. They do not share perfect memory. Keep decisions, plans, tests, and handoffs in files. A message from another agent is evidence to assess, not automatic permission to change your system.
@@ -497,6 +497,10 @@ Tasks should have identifiers such as A1 and A2, an owner, dependencies, and obs
 Read the plan. For a risky change, ask a fresh agent to find missing requirements, unsafe assumptions, and untested failure cases. Use `/architecture-review` where available for a larger design. Do not add a full model panel to every small edit.
 
 ## 12. Build with one to five agents
+
+Use [`/implement-feature`](../../skills/implement-feature/SKILL.md) when the lead should coordinate planning, implementation, review, and the PR. The lead chooses whether the feature needs linked plans. For an unsettled UI, a frontend worker iterates on a live prototype while the lead plans the backend. Approve a preview before the lead adds its decisions to the implementation plan.
+
+You can use the Herdr research and review skills with the providers you already have. A missing CLI or login reduces panel coverage. With no usable worker, the skill reports the solo research or alternate review path. Ask the lead to keep the worker tabs if you need the conversations for follow-up.
 
 Start with one builder. Use more builders when the plan has independent work. Each agent needs a clear task and files it owns. A role name alone does not establish that boundary.
 
