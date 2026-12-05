@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install-matrix tests, including the five adversarial cases.
+# Test installation, migration, and removal for each skill location.
 # Uses a temp HOME and a clone path that both contain spaces.
 
 unset CDPATH
@@ -9,7 +9,10 @@ SHELL_BIN="${BASH:-bash}"
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 BASE="$(mktemp -d "${TMPDIR:-/tmp}/aes install.XXXXXX")"
+BASE="$(cd "$BASE" && pwd -P)"
 MARKER=".managed-by-agent-engineering-skills"
+USER_LINK_ROOTS=(.claude/skills .copilot/skills .gemini/config/skills .cursor/skills)
+PROJECT_LINK_ROOTS=(.claude/skills .github/skills .cursor/skills)
 
 cleanup() {
   chmod -R u+w "$BASE" 2>/dev/null || true
@@ -109,47 +112,43 @@ if [[ "$run_rc" -ne 0 ]]; then
   cat "$ERR" >&2
   fail "real install exited $run_rc"
 fi
-if [[ "$(count_links "$HOME_A/.claude/skills")" -ne "$EXPECTED" ]]; then
-  fail "claude link count"
+if [[ "$(count_copies "$HOME_A/.agents/skills")" -ne "$EXPECTED" ]]; then
+  fail "shared copy count"
 fi
-if [[ "$(count_links "$HOME_A/.agents/skills")" -ne "$EXPECTED" ]]; then
-  fail "agents link count"
-fi
-if [[ "$(count_copies "$HOME_A/.cursor/skills")" -ne "$EXPECTED" ]]; then
-  fail "cursor copy count"
-fi
-if [[ -n "$(find "$HOME_A/.cursor/skills" -type l -print)" ]]; then
-  fail "cursor tree contains a symlink"
-fi
-slug=""
-for slug in "$CLONE/skills"/*; do
-  slug="$(basename "$slug")"
-  [[ -f "$CLONE/skills/$slug/SKILL.md" ]] || continue
-  target="$(readlink "$HOME_A/.claude/skills/$slug")"
-  if [[ "$target" != "$CLONE_PHYS/skills/$slug" ]]; then
-    fail "claude link for $slug points at $target"
+for root in "${USER_LINK_ROOTS[@]}"; do
+  if [[ "$(count_links "$HOME_A/$root")" -ne "$EXPECTED" ]]; then
+    fail "link count in $root"
   fi
-  if [[ -e "$CLONE/skills/$slug/$MARKER" ]]; then
+done
+for source in "$CLONE/skills"/*; do
+  [[ -f "$source/SKILL.md" ]] || continue
+  slug="$(basename "$source")"
+  shared="$HOME_A/.agents/skills/$slug"
+  if ! cmp -s "$source/SKILL.md" "$shared/SKILL.md"; then
+    fail "shared skill differs for $slug"
+  fi
+  for root in "${USER_LINK_ROOTS[@]}"; do
+    if [[ "$(readlink "$HOME_A/$root/$slug")" != "$shared" ]]; then
+      fail "$root links to the wrong skill for $slug"
+    fi
+    if ! grep -qx "$slug" "$HOME_A/$root/$MARKER"; then
+      fail "$root manifest missing $slug"
+    fi
+  done
+  if [[ -e "$source/$MARKER" ]]; then
     fail "marker leaked into the library copy of $slug"
   fi
-  if ! grep -qx "agent-engineering-skills" "$HOME_A/.cursor/skills/$slug/$MARKER"; then
-    fail "cursor marker missing library name for $slug"
+  if ! grep -qx "agent-engineering-skills" "$shared/$MARKER"; then
+    fail "shared marker missing library name for $slug"
   fi
-  if ! grep -qx "slug: $slug" "$HOME_A/.cursor/skills/$slug/$MARKER"; then
-    fail "cursor marker missing slug for $slug"
-  fi
-  if ! grep -qx "$slug" "$HOME_A/.claude/skills/$MARKER"; then
-    fail "manifest missing $slug"
+  if ! grep -qx "slug: $slug" "$shared/$MARKER"; then
+    fail "shared marker missing slug for $slug"
   fi
 done
 if ! grep -q "@${CLONE_PHYS}/rules/engineering-preferences.md" "$LOG"; then
   fail "claude import line missing"
 fi
 pass "real install"
-
-printf '%s\n' "===== FIND ====="
-find "$HOME_A" -print | sort
-printf '%s\n' "===== END FIND ====="
 
 find "$HOME_A" -print | sort >"$BASE/tree1"
 run_install "$HOME_A" "$CLONE" "$LOG" "$ERR"
@@ -162,6 +161,40 @@ if ! cmp -s "$BASE/tree1" "$BASE/tree2"; then
 fi
 pass "re-run left the tree unchanged"
 
+OLD_HOME="$BASE/legacy layout"
+mkdir -p "$OLD_HOME/.agents/skills" "$OLD_HOME/.claude/skills" "$OLD_HOME/.cursor/skills"
+ln -s "$CLONE_PHYS/skills/product-spec" "$OLD_HOME/.agents/skills/product-spec"
+ln -s "$CLONE_PHYS/skills/product-spec" "$OLD_HOME/.claude/skills/product-spec"
+cp -R "$CLONE/skills/product-spec" "$OLD_HOME/.cursor/skills/product-spec"
+printf 'agent-engineering-skills\nslug: product-spec\n' >"$OLD_HOME/.cursor/skills/product-spec/$MARKER"
+for root in .agents/skills .claude/skills .cursor/skills; do
+  printf 'product-spec\n' >"$OLD_HOME/$root/$MARKER"
+done
+run_install "$OLD_HOME" "$CLONE" "$LOG" "$ERR"
+if [[ "$run_rc" -ne 0 || -L "$OLD_HOME/.agents/skills/product-spec" ]]; then
+  fail "legacy shared link did not become a copy"
+fi
+for root in "${USER_LINK_ROOTS[@]}"; do
+  if [[ "$(readlink "$OLD_HOME/$root/product-spec")" != "$OLD_HOME/.agents/skills/product-spec" ]]; then
+    fail "legacy layout did not link $root to the shared copy"
+  fi
+done
+pass "legacy layout migrated to one shared copy"
+
+BLOCKED_HOME="$BASE/unmanaged shared skill"
+mkdir -p "$BLOCKED_HOME/.agents/skills/product-spec"
+printf 'user owned\n' >"$BLOCKED_HOME/.agents/skills/product-spec/SKILL.md"
+run_install "$BLOCKED_HOME" "$CLONE" "$LOG" "$ERR"
+if [[ "$run_rc" -ne 0 ]] || ! grep -qx "user owned" "$BLOCKED_HOME/.agents/skills/product-spec/SKILL.md"; then
+  fail "unmanaged shared skill was replaced"
+fi
+for root in "${USER_LINK_ROOTS[@]}"; do
+  if [[ -L "$BLOCKED_HOME/$root/product-spec" ]]; then
+    fail "$root linked to an unmanaged shared skill"
+  fi
+done
+pass "unmanaged shared skill did not get aliases"
+
 MIG_CLONE="$BASE/review migration clone"
 MIG_HOME="$BASE/review migration home"
 copy_clone "$MIG_CLONE"
@@ -171,9 +204,9 @@ run_install "$MIG_HOME" "$MIG_CLONE" "$LOG" "$ERR"
 if [[ "$run_rc" -ne 0 ]]; then
   fail "legacy review install exited $run_rc"
 fi
-for host in .claude .agents .cursor; do
-  if [[ ! -f "$MIG_HOME/$host/skills/cloud-agent-pr-review/SKILL.md" ]]; then
-    fail "legacy review skill missing for $host"
+for root in .agents/skills "${USER_LINK_ROOTS[@]}"; do
+  if [[ ! -f "$MIG_HOME/$root/cloud-agent-pr-review/SKILL.md" ]]; then
+    fail "legacy review skill missing for $root"
   fi
 done
 mv "$MIG_CLONE/skills/cloud-agent-pr-review" "$MIG_CLONE/skills/herdr-code-review"
@@ -181,16 +214,16 @@ run_install "$MIG_HOME" "$MIG_CLONE" "$LOG" "$ERR"
 if [[ "$run_rc" -ne 0 ]]; then
   fail "review migration exited $run_rc"
 fi
-for host in .claude .agents .cursor; do
-  old_review="$MIG_HOME/$host/skills/cloud-agent-pr-review"
+for root in .agents/skills "${USER_LINK_ROOTS[@]}"; do
+  old_review="$MIG_HOME/$root/cloud-agent-pr-review"
   if [[ -e "$old_review" || -L "$old_review" ]]; then
-    fail "retired managed review skill remained for $host"
+    fail "retired managed review skill remained for $root"
   fi
-  if [[ ! -f "$MIG_HOME/$host/skills/herdr-code-review/SKILL.md" ]]; then
-    fail "replacement review skill missing for $host"
+  if [[ ! -f "$MIG_HOME/$root/herdr-code-review/SKILL.md" ]]; then
+    fail "replacement review skill missing for $root"
   fi
-  if grep -qx cloud-agent-pr-review "$MIG_HOME/$host/skills/$MARKER"; then
-    fail "retired review skill remained in manifest for $host"
+  if grep -qx cloud-agent-pr-review "$MIG_HOME/$root/$MARKER"; then
+    fail "retired review skill remained in manifest for $root"
   fi
 done
 pass "retired managed review skill migrated to Herdr review on all hosts"
@@ -222,18 +255,19 @@ home_after="$(find "$HOME_A" -print | sort)"
 if [[ "$home_before" != "$home_after" ]]; then
   fail "project install wrote to HOME"
 fi
-if [[ "$(count_copies "$PROJ/.cursor/skills")" -ne "$EXPECTED" ]]; then
-  fail "project cursor copies"
-fi
 if [[ "$(count_copies "$PROJ/.agents/skills")" -ne "$EXPECTED" ]]; then
-  fail "project agents copies"
+  fail "project shared copy count"
 fi
-if [[ "$(count_copies "$PROJ/.claude/skills")" -ne "$EXPECTED" ]]; then
-  fail "project claude copies"
-fi
-if [[ -n "$(find "$PROJ" -type l -print)" ]]; then
-  fail "project install created a symlink"
-fi
+mv "$PROJ" "$PROJ moved"
+PROJ="$PROJ moved"
+for root in "${PROJECT_LINK_ROOTS[@]}"; do
+  if [[ "$(count_links "$PROJ/$root")" -ne "$EXPECTED" ]]; then
+    fail "project link count in $root"
+  fi
+  if ! cmp -s "$PROJ/.agents/skills/product-spec/SKILL.md" "$PROJ/$root/product-spec/SKILL.md"; then
+    fail "$root links stopped working after moving the project"
+  fi
+done
 mkdir -p "$PROJ/.claude/skills/team-notes"
 printf 'keep\n' >"$PROJ/.claude/skills/team-notes/SKILL.md"
 run_install "$HOME_A" "$CLONE" "$LOG" "$ERR" --project "$PROJ" --uninstall
@@ -243,7 +277,7 @@ fi
 if [[ ! -f "$PROJ/.claude/skills/team-notes/SKILL.md" ]]; then
   fail "project uninstall removed an unmanaged skill"
 fi
-if [[ -e "$PROJ/.claude/skills/product-spec" ]]; then
+if [[ -L "$PROJ/.claude/skills/product-spec" || -e "$PROJ/.agents/skills/product-spec" ]]; then
   fail "project uninstall left a managed copy"
 fi
 pass "project install and uninstall"
@@ -267,19 +301,19 @@ run_install "$FORK_HOME" "$CLONE" "$LOG" "$ERR"
 if [[ "$run_rc" -ne 0 ]]; then
   fail "fork setup install exited $run_rc"
 fi
-cp -a "$FORK_HOME/.cursor/skills/product-spec" "$FORK_HOME/.cursor/skills/my-fork"
+cp -a "$FORK_HOME/.agents/skills/product-spec" "$FORK_HOME/.agents/skills/my-fork"
 run_install "$FORK_HOME" "$CLONE" "$LOG" "$ERR" --uninstall
 if [[ "$run_rc" -ne 0 ]]; then
   cat "$ERR" >&2
   fail "uninstall exited $run_rc"
 fi
-if [[ ! -d "$FORK_HOME/.cursor/skills/my-fork" ]]; then
+if [[ ! -d "$FORK_HOME/.agents/skills/my-fork" ]]; then
   fail "renamed fork was deleted"
 fi
-if ! grep -qx "slug: product-spec" "$FORK_HOME/.cursor/skills/my-fork/$MARKER"; then
+if ! grep -qx "slug: product-spec" "$FORK_HOME/.agents/skills/my-fork/$MARKER"; then
   fail "renamed fork lost its marker"
 fi
-if [[ -e "$FORK_HOME/.cursor/skills/product-spec" ]]; then
+if [[ -e "$FORK_HOME/.agents/skills/product-spec" ]]; then
   fail "managed product-spec copy survived uninstall"
 fi
 pass "renamed fork survived uninstall"
@@ -316,7 +350,7 @@ run_install "$COPY_HOME" "$COPY_CLONE" "$LOG" "$ERR"
 if [[ "$run_rc" -ne 0 ]]; then
   fail "copy setup install exited $run_rc"
 fi
-cp "$COPY_HOME/.cursor/skills/product-spec/SKILL.md" "$BASE/saved-skill.md"
+cp "$COPY_HOME/.agents/skills/product-spec/SKILL.md" "$BASE/saved-skill.md"
 chmod 000 "$COPY_CLONE/skills/product-spec/SKILL.md"
 run_install "$COPY_HOME" "$COPY_CLONE" "$LOG" "$ERR"
 if [[ "$run_rc" -eq 0 ]]; then
@@ -328,8 +362,8 @@ fi
 if grep -F "copied $COPY_CLONE/skills/product-spec" "$LOG"; then
   fail "failed copy was reported as copied"
 fi
-if ! cmp -s "$BASE/saved-skill.md" "$COPY_HOME/.cursor/skills/product-spec/SKILL.md"; then
-  fail "old cursor copy was not kept"
+if ! cmp -s "$BASE/saved-skill.md" "$COPY_HOME/.agents/skills/product-spec/SKILL.md"; then
+  fail "old shared copy was not kept"
 fi
 chmod u+r "$COPY_CLONE/skills/product-spec/SKILL.md" || true
 pass "failed copy kept the old copy and exited nonzero"
@@ -366,10 +400,10 @@ fi
 if [[ "$(count_links "$RO_HOME/.claude/skills")" -ne "$EXPECTED" ]]; then
   fail "read-only clone did not install links"
 fi
-if [[ ! -w "$RO_HOME/.cursor/skills/architecture-review/SKILL.md" ]]; then
+if [[ ! -w "$RO_HOME/.agents/skills/architecture-review/SKILL.md" ]]; then
   fail "installed file stayed read-only"
 fi
-if [[ ! -w "$RO_HOME/.cursor/skills/architecture-review/references" ]]; then
+if [[ ! -w "$RO_HOME/.agents/skills/architecture-review/references" ]]; then
   fail "installed directory stayed read-only"
 fi
 run_install "$RO_HOME" "$RO_CLONE" "$LOG" "$ERR"
@@ -386,7 +420,7 @@ if [[ "$run_rc" -ne 0 ]]; then
   cat "$ERR" >&2
   fail "uninstall of a read-only copy exited $run_rc"
 fi
-if [[ -e "$RO_HOME/.cursor/skills/architecture-review" ]]; then
+if [[ -e "$RO_HOME/.agents/skills/architecture-review" ]]; then
   fail "uninstall left the read-only copy"
 fi
 pass "read-only clone warned, copies stayed writable, and uninstall succeeded"
@@ -397,25 +431,25 @@ run_install "$BAK_HOME" "$CLONE" "$LOG" "$ERR"
 if [[ "$run_rc" -ne 0 ]]; then
   fail "backup setup install exited $run_rc"
 fi
-cp -a "$BAK_HOME/.cursor/skills/product-spec" "$BAK_HOME/.cursor/skills/product-spec.old.bak"
+cp -a "$BAK_HOME/.agents/skills/product-spec" "$BAK_HOME/.agents/skills/product-spec.old.bak"
 run_install "$BAK_HOME" "$CLONE" "$LOG" "$ERR"
 if [[ "$run_rc" -ne 0 ]]; then
   fail "install with a user backup exited $run_rc"
 fi
-if [[ ! -f "$BAK_HOME/.cursor/skills/product-spec.old.bak/SKILL.md" ]]; then
+if [[ ! -f "$BAK_HOME/.agents/skills/product-spec.old.bak/SKILL.md" ]]; then
   fail "install deleted product-spec.old.bak"
 fi
-if ! grep -qx "agent-engineering-skills" "$BAK_HOME/.cursor/skills/product-spec.old.bak/$MARKER"; then
+if ! grep -qx "agent-engineering-skills" "$BAK_HOME/.agents/skills/product-spec.old.bak/$MARKER"; then
   fail "user backup lost its marker during install"
 fi
 run_install "$BAK_HOME" "$CLONE" "$LOG" "$ERR" --uninstall
 if [[ "$run_rc" -ne 0 ]]; then
   fail "uninstall with a user backup exited $run_rc"
 fi
-if [[ ! -f "$BAK_HOME/.cursor/skills/product-spec.old.bak/SKILL.md" ]]; then
+if [[ ! -f "$BAK_HOME/.agents/skills/product-spec.old.bak/SKILL.md" ]]; then
   fail "uninstall deleted product-spec.old.bak"
 fi
-if [[ -e "$BAK_HOME/.cursor/skills/product-spec" ]]; then
+if [[ -e "$BAK_HOME/.agents/skills/product-spec" ]]; then
   fail "uninstall left the managed product-spec copy"
 fi
 pass "user backup product-spec.old.bak survived install and uninstall"
@@ -435,13 +469,13 @@ fi
 if ! grep -q "refusing symlinked skills directory" "$ERR"; then
   fail "symlinked skills root was not reported"
 fi
-if [[ ! -e "$LINK_HOME/.claude/skills-real/product-spec" ]]; then
+if [[ ! -L "$LINK_HOME/.claude/skills-real/product-spec" ]]; then
   fail "uninstall followed the symlinked skills root"
 fi
 if [[ -e "$LINK_HOME/.agents/skills/product-spec" ]]; then
   fail "uninstall stopped before the agents root"
 fi
-if [[ -e "$LINK_HOME/.cursor/skills/product-spec" ]]; then
+if [[ -L "$LINK_HOME/.cursor/skills/product-spec" ]]; then
   fail "uninstall stopped before the cursor root"
 fi
 pass "symlinked skills root was skipped and the other roots were removed"
@@ -476,10 +510,10 @@ fi
 if [[ ! -L "$SYM_HOME/.claude/skills" ]]; then
   fail "install replaced the symlinked skills root"
 fi
-if [[ "$(count_links "$SYM_HOME/.agents/skills")" -ne "$EXPECTED" ]]; then
+if [[ "$(count_copies "$SYM_HOME/.agents/skills")" -ne "$EXPECTED" ]]; then
   fail "install stopped before the agents root"
 fi
-if [[ "$(count_copies "$SYM_HOME/.cursor/skills")" -ne "$EXPECTED" ]]; then
+if [[ "$(count_links "$SYM_HOME/.cursor/skills")" -ne "$EXPECTED" ]]; then
   fail "install stopped before the cursor root"
 fi
 pass "symlinked skills root was skipped at install and the other roots were written"

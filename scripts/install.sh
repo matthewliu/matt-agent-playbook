@@ -18,30 +18,32 @@ BOUNDARY=""
 STAGING=""
 OLD_ASIDE=""
 DEST_PATH=""
+SHARED_ROOT=""
+SHARED_INSTALLED=""
 
 usage() {
   cat <<'EOF'
 Usage: install.sh [--dry-run] [--uninstall] [--project <path>]
 
 With no flags, install every skill in this repo for the current user:
-  symlink  ~/.claude/skills/<slug>     (Claude Code)
-  symlink  ~/.agents/skills/<slug>     (Codex and local Cursor)
-  copy     ~/.cursor/skills/<slug>     (Cursor cloud-agent sync)
+  copy     ~/.agents/skills/<slug>         (Codex, Grok Build, Muse Code)
+  symlink  ~/.claude/skills/<slug>         (Claude Code)
+  symlink  ~/.copilot/skills/<slug>        (VS Code Copilot)
+  symlink  ~/.gemini/config/skills/<slug>  (Antigravity app and CLI)
+  symlink  ~/.cursor/skills/<slug>         (Cursor)
 
---project <path> installs copies into that repo instead of the home
-directory:
-  <path>/.cursor/skills/<slug>
-  <path>/.agents/skills/<slug>
-  <path>/.claude/skills/<slug>
+--project <path> installs into that repo instead of the home directory.
+It writes copies to .agents/skills and relative links in .claude/skills,
+.github/skills, and .cursor/skills.
 
 The path is required, must not be empty, and must not start with "-".
 Copies are real files. A re-run replaces managed copies, so local edits
 inside those copies are overwritten.
 
 Managed copies contain .managed-by-agent-engineering-skills, and that
-file names the slug. Symlinks are managed only when they point at
-skills/<slug> in this clone. A manifest lists those slugs. Invalid
-manifest lines are refused. This script does not delete other files.
+file names the slug. Managed links point at the shared copy or, for
+older installs, at skills/<slug> in this clone. A manifest lists the
+managed slugs. Invalid manifest lines are refused.
 Interrupted copies are removed only when the directory name starts with
 .aes-staging. or .aes-old. A user backup such as product-spec.old.bak
 is left alone.
@@ -54,12 +56,13 @@ sweep every directory that happens to contain a marker.
 --dry-run prints the same actions and changes nothing.
 
 Claude Code: the script prints an @ import line for the rule file.
-Codex and Cursor still get the full text to paste. Nothing is edited.
+It also prints the full rule text for other tools. Nothing is edited.
 EOF
 }
 
 cleanup() {
-  if [[ -n "$OLD_ASIDE" && -n "$DEST_PATH" && ! -e "$DEST_PATH" && -e "$OLD_ASIDE" ]]; then
+  if [[ -n "$OLD_ASIDE" && -n "$DEST_PATH" && ! -e "$DEST_PATH" && ! -L "$DEST_PATH" &&
+        ( -e "$OLD_ASIDE" || -L "$OLD_ASIDE" ) ]]; then
     mv "$OLD_ASIDE" "$DEST_PATH" 2>/dev/null || true
   fi
   if [[ -n "$STAGING" && -d "$STAGING" ]]; then
@@ -206,11 +209,23 @@ marker_names_slug() {
   grep -qx "slug: $slug" "$file" || return 1
 }
 
-link_points_at_library() {
+shared_link_target() {
+  local slug="$1"
+  if [[ -n "$PROJECT" ]]; then
+    printf '../../.agents/skills/%s\n' "$slug"
+  else
+    printf '%s/%s\n' "$SHARED_ROOT" "$slug"
+  fi
+}
+
+managed_link() {
   local link="$1"
   local slug="$2"
   local target stored
   stored="$(readlink "$link")" || return 1
+  if [[ "$(dirname "$link")" != "$SHARED_ROOT" && "$stored" == "$(shared_link_target "$slug")" ]]; then
+    return 0
+  fi
   case "$stored" in
     /*) target="$stored" ;;
     *) target="$(dirname "$link")/$stored" ;;
@@ -270,12 +285,9 @@ ensure_skills_root() {
     fi
   fi
   anchor="$dir"
-  if [[ ! -d "$anchor" ]]; then
-    anchor="$(dirname "$dir")"
-  fi
-  if [[ ! -d "$anchor" ]]; then
+  while [[ ! -d "$anchor" ]]; do
     anchor="$(dirname "$anchor")"
-  fi
+  done
   anchor_phys="$(phys_dir "$anchor")" || exit 1
   if ! path_is_inside "$BOUNDARY" "$anchor_phys"; then
     echo "error: $dir is outside the install boundary ($anchor_phys)" >&2
@@ -324,7 +336,7 @@ copy_skill() {
   local src="$2"
   local dest="$3"
   local slug="$4"
-  local tmp old links
+  local tmp links
   links="$(find "$src" -type l)"
   if [[ -n "$links" ]]; then
     echo "error: source skill contains symlinks: $src" >&2
@@ -350,41 +362,51 @@ copy_skill() {
     STAGING=""
     return 2
   fi
-  old=""
+  replace_skill "$parent" "$tmp" "$dest" || return 2
+  STAGING=""
+}
+
+replace_skill() {
+  local parent="$1"
+  local staged="$2"
+  local dest="$3"
+  local old=""
   if [[ -e "$dest" || -L "$dest" ]]; then
     old="$(mktemp -d "$parent/.aes-old.XXXXXX")" || return 2
-    if ! rmdir "$old"; then
-      rm -rf -- "$tmp"
-      STAGING=""
-      return 2
-    fi
+    rmdir "$old" || return 2
     OLD_ASIDE="$old"
     DEST_PATH="$dest"
     if ! mv "$dest" "$old"; then
-      echo "error: could not move the existing copy aside: $dest" >&2
-      rm -rf -- "$tmp"
-      STAGING=""
-      OLD_ASIDE=""
+      echo "error: could not move the existing skill aside: $dest" >&2
       return 2
     fi
   fi
-  if ! mv "$tmp" "$dest"; then
-    echo "error: could not move the staged copy into place: $dest" >&2
-    STAGING=""
-    if [[ -n "$old" && ! -e "$dest" ]]; then
-      mv "$old" "$dest" || echo "error: failed to restore $dest" >&2
-    fi
-    OLD_ASIDE=""
-    rm -rf -- "$tmp"
+  if ! mv "$staged" "$dest"; then
+    echo "error: could not move the staged skill into place: $dest" >&2
     return 2
   fi
-  STAGING=""
   OLD_ASIDE=""
   DEST_PATH=""
   if [[ -n "$old" ]]; then
-    rm -rf -- "$old"
+    rm -rf -- "$old" || return 2
   fi
-  return 0
+}
+
+link_skill() {
+  local parent="$1"
+  local dest="$2"
+  local target="$3"
+  local tmp
+  if [[ -L "$dest" && "$(readlink "$dest")" == "$target" ]]; then
+    return 0
+  fi
+  tmp="$(mktemp -d "$parent/.aes-staging.XXXXXX")" || return 2
+  STAGING="$tmp"
+  printf 'agent-engineering-skills\n' >"$tmp/$MARKER" || return 2
+  ln -s "$target" "$tmp/skill" || return 2
+  replace_skill "$parent" "$tmp/skill" "$dest" || return 2
+  rm -rf -- "$tmp" || return 2
+  STAGING=""
 }
 
 install_entry() {
@@ -400,7 +422,7 @@ install_entry() {
   if [[ ! -e "$dest" && ! -L "$dest" ]]; then
     owned=1
   elif [[ -L "$dest" ]]; then
-    if link_points_at_library "$dest" "$slug"; then
+    if managed_link "$dest" "$slug"; then
       owned=1
     else
       reason="unmanaged symlink"
@@ -417,22 +439,14 @@ install_entry() {
   fi
 
   if [[ "$mode" == "link" ]]; then
-    if [[ -e "$dest" && ! -L "$dest" ]]; then
-      remove_contained "$parent" "$slug" || return 2
-    fi
+    src="$(shared_link_target "$slug")"
     if [[ "$DRY_RUN" -eq 1 ]]; then
       say "would symlink $dest -> $src"
     else
-      if ! ln -sfn "$src" "$dest"; then
-        echo "error: could not symlink $dest" >&2
-        return 2
-      fi
+      link_skill "$parent" "$dest" "$src" || return 2
       say "symlinked $dest -> $src"
     fi
   else
-    if [[ -L "$dest" ]]; then
-      remove_contained "$parent" "$slug" || return 2
-    fi
     if [[ "$DRY_RUN" -eq 1 ]]; then
       say "would copy $src -> $dest"
     else
@@ -454,7 +468,7 @@ prune_stale() {
     fi
     path="$parent/$slug"
     if [[ -L "$path" ]]; then
-      if link_points_at_library "$path" "$slug"; then
+      if managed_link "$path" "$slug"; then
         remove_contained "$parent" "$slug"
       else
         say "leaving unmanaged symlink: $path"
@@ -524,6 +538,13 @@ process_root() {
   fi
   current=""
   for slug in "${skill_slugs[@]}"; do
+    if [[ "$mode" == "link" ]] && ! grep -Fxq "$slug" <<< "$SHARED_INSTALLED"; then
+      say "skip $parent/$slug (shared skill not installed)"
+      if grep -Fxq "$slug" <<< "$old"; then
+        current="${current}${slug}"$'\n'
+      fi
+      continue
+    fi
     src="$ROOT/skills/$slug"
     set +e
     install_entry "$parent" "$mode" "$slug" "$src"
@@ -539,6 +560,9 @@ process_root() {
   done
   prune_stale "$parent" "$old"
   write_manifest "$parent" "$current"
+  if [[ "$mode" == "copy" ]]; then
+    SHARED_INSTALLED="$current"
+  fi
 }
 
 uninstall_root() {
@@ -562,7 +586,7 @@ uninstall_root() {
     [[ -z "$slug" ]] && continue
     path="$parent/$slug"
     if [[ -L "$path" ]]; then
-      if link_points_at_library "$path" "$slug"; then
+      if managed_link "$path" "$slug"; then
         remove_contained "$parent" "$slug"
       else
         say "leaving unmanaged symlink: $path"
@@ -643,16 +667,14 @@ refresh_rule() {
 }
 
 print_rule_block() {
-  local claude_file codex_file cursor_note import_line
+  local claude_file codex_file import_line
   import_line="@${ROOT}/rules/engineering-preferences.md"
   if [[ -n "$PROJECT" ]]; then
     claude_file="$PROJECT/CLAUDE.md"
     codex_file="$PROJECT/AGENTS.md"
-    cursor_note="Cursor project rules for $PROJECT"
   else
     claude_file="${HOME}/.claude/CLAUDE.md"
     codex_file="${HOME}/.codex/AGENTS.md"
-    cursor_note="Cursor User Rules"
   fi
   if [[ "$UNINSTALL" -eq 1 ]]; then
     cat <<EOF
@@ -661,7 +683,7 @@ The installer does not edit instruction files. If you added engineering
 preferences earlier, remove that import or pasted block yourself from:
   $claude_file
   $codex_file
-  $cursor_note
+  Any other tool instructions where you pasted it
 EOF
     return 0
   fi
@@ -673,9 +695,8 @@ $import_line
 
 Claude Code imports that file. Do not paste a second copy there.
 
-Paste the text below into $codex_file and into $cursor_note.
-Cursor does not load the rule file automatically. User rules are pasted by hand.
-The installer does not edit any of these files.
+To use the rule in Codex, paste the text below into $codex_file.
+The installer does not edit instruction files.
 
 skills/engineering-preferences/SKILL.md is canonical. rules/engineering-preferences.md is that file with the frontmatter removed.
 
@@ -685,32 +706,27 @@ EOF
   printf '%s\n' "--- end engineering-preferences ---"
 }
 
-run_user_roots() {
-  local path mode
-  while IFS= read -r path; do
-    mode="${path##*|}"
-    path="${path%%|*}"
-    if [[ "$UNINSTALL" -eq 1 ]]; then
+run_roots() {
+  local path
+  if [[ "$UNINSTALL" -eq 1 ]]; then
+    for path in "$@"; do
       uninstall_root "$path" || UNINSTALL_FAILED=1
-    else
-      process_root "$path" "$mode" || INSTALL_FAILED=1
-    fi
-  done <<EOF
-${HOME}/.claude/skills|link
-${HOME}/.agents/skills|link
-${HOME}/.cursor/skills|copy
-EOF
+    done
+    uninstall_root "$SHARED_ROOT" || UNINSTALL_FAILED=1
+  else
+    process_root "$SHARED_ROOT" copy || INSTALL_FAILED=1
+    for path in "$@"; do
+      process_root "$path" link || INSTALL_FAILED=1
+    done
+  fi
 }
 
-run_project_roots() {
-  local path
-  for path in "$PROJECT/.cursor/skills" "$PROJECT/.agents/skills" "$PROJECT/.claude/skills"; do
-    if [[ "$UNINSTALL" -eq 1 ]]; then
-      uninstall_root "$path" || UNINSTALL_FAILED=1
-    else
-      process_root "$path" "copy" || INSTALL_FAILED=1
-    fi
-  done
+run_selected_roots() {
+  if [[ -n "$PROJECT" ]]; then
+    run_roots "$PROJECT/.claude/skills" "$PROJECT/.github/skills" "$PROJECT/.cursor/skills"
+  else
+    run_roots "$HOME/.claude/skills" "$HOME/.copilot/skills" "$HOME/.gemini/config/skills" "$HOME/.cursor/skills"
+  fi
 }
 
 if [[ -n "$PROJECT" ]]; then
@@ -729,12 +745,10 @@ else
   BOUNDARY="$HOME"
 fi
 
+SHARED_ROOT="$BOUNDARY/.agents/skills"
+
 if [[ "$UNINSTALL" -eq 1 ]]; then
-  if [[ -n "$PROJECT" ]]; then
-    run_project_roots
-  else
-    run_user_roots
-  fi
+  run_selected_roots
   print_rule_block
   if [[ "$UNINSTALL_FAILED" -ne 0 ]]; then
     exit 1
@@ -744,11 +758,7 @@ fi
 
 collect_skills
 refresh_rule
-if [[ -n "$PROJECT" ]]; then
-  run_project_roots
-else
-  run_user_roots
-fi
+run_selected_roots
 print_rule_block
 if [[ "$INSTALL_FAILED" -ne 0 ]]; then
   exit 1
