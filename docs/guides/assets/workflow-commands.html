@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commands for building your first app</title>
+  <style>
+    :root {
+      --paper: #f5f5f5;
+      --ink: #2d3142;
+      --muted: #4f5d75;
+      --accent: #2e5aa8;
+      --accent-tint: #e7edf7;
+    }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    .frame { max-width: 960px; margin: auto; overflow-x: auto; }
+    svg { display: block; width: 100%; min-width: 960px; }
+    .paper { fill: var(--paper); }
+    .step { fill: var(--paper); stroke: var(--muted); }
+    .primary { fill: var(--accent-tint); stroke: var(--accent); stroke-width: 2; }
+    .line { fill: none; stroke: var(--muted); stroke-width: 2; }
+    .title { fill: var(--ink); font: 30px Georgia, serif; }
+    .name { fill: var(--ink); font: 700 18px Arial, sans-serif; }
+    .detail { fill: var(--muted); font: 14px Arial, sans-serif; }
+    .command { fill: var(--ink); font: 600 14px ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <svg xmlns="http://www.w3.org/2000/svg" width="960" height="820" viewBox="0 0 960 820" role="img" aria-labelledby="workflow-commands-title workflow-commands-desc">
+      <title id="workflow-commands-title">Commands for building your first app</title>
+      <desc id="workflow-commands-desc">Set up a project, research the idea, approve the scope, run Implement Feature for planning and building, review and open a pull request, then approve the release.</desc>
+      <defs>
+        <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 0L10 5L0 10Z" fill="#4f5d75"/>
+        </marker>
+      </defs>
+      <rect width="960" height="820" class="paper"/>
+      <text x="32" y="42" class="title">Commands for building your first app</text>
+      <text x="32" y="68" class="detail">Use the tools you need for each step.</text>
+      <g aria-hidden="true">
+        <path class="line" d="M120 172V188" marker-end="url(#next)"/>
+        <path class="line" d="M120 296V312" marker-end="url(#next)"/>
+        <path class="line" d="M120 392V408" marker-end="url(#next)"/>
+        <path class="line" d="M120 544V560" marker-end="url(#next)"/>
+        <path class="line" d="M120 696V712" marker-end="url(#next)"/>
+      </g>
+      <g>
+        <rect x="32" y="92" width="896" height="80" rx="6" class="step"/>
+        <text x="48" y="124" class="name">Set up</text>
+        <text x="260" y="124" class="command">Herdr</text>
+        <text x="570" y="124" class="detail">Open a workspace and choose the lead agent.</text>
+        <text x="260" y="152" class="command">Agentic App Bootstrap</text>
+        <text x="570" y="152" class="detail">Optional starter files for your new web app.</text>
+      </g>
+      <g>
+        <rect x="32" y="188" width="896" height="108" rx="6" class="step"/>
+        <text x="48" y="220" class="name">Research</text>
+        <text x="260" y="220" class="command">/herdr-research &lt;feature&gt;</text>
+        <text x="570" y="220" class="detail">Available models research the same question.</text>
+        <text x="260" y="248" class="command">/feature-research</text>
+        <text x="570" y="248" class="detail">One agent writes a cited report.</text>
+        <text x="260" y="276" class="command">/research-synthesis</text>
+        <text x="570" y="276" class="detail">The lead compares research reports.</text>
+      </g>
+      <g>
+        <rect x="32" y="312" width="896" height="80" rx="6" class="step"/>
+        <text x="48" y="344" class="name">Agree on the scope</text>
+        <text x="260" y="344" class="command">/product-spec</text>
+        <text x="570" y="344" class="detail">Use it if the requirements still need work.</text>
+        <text x="260" y="372" class="command">You approve</text>
+        <text x="570" y="372" class="detail">Confirm the research or product spec before building.</text>
+      </g>
+      <g>
+        <rect x="32" y="408" width="896" height="136" rx="6" class="step primary"/>
+        <text x="48" y="440" class="name">Plan and build</text>
+        <text x="260" y="440" class="command">/implement-feature</text>
+        <text x="570" y="440" class="detail">Give the lead the approved requirements.</text>
+        <text x="260" y="468" class="command">/ce-plan and /ce-work</text>
+        <text x="570" y="468" class="detail">Plan, build, and test the change.</text>
+        <text x="260" y="496" class="command">/impeccable shape</text>
+        <text x="570" y="496" class="detail">If the UI needs design, approve a live preview.</text>
+        <text x="260" y="524" class="command">Setup helper</text>
+        <text x="570" y="524" class="detail">Ask for help with accounts and hosting if needed.</text>
+      </g>
+      <g>
+        <rect x="32" y="560" width="896" height="136" rx="6" class="step"/>
+        <text x="48" y="592" class="name">Review and open a PR</text>
+        <text x="260" y="592" class="command">/herdr-code-review</text>
+        <text x="570" y="592" class="detail">Fresh reviewers check the same change.</text>
+        <text x="260" y="620" class="command">/security-audit</text>
+        <text x="570" y="620" class="detail">Check security and verify fixes.</text>
+        <text x="260" y="648" class="command">/impeccable audit, polish, delight</text>
+        <text x="570" y="648" class="detail">Check and refine the interface as needed.</text>
+        <text x="260" y="676" class="command">GitHub pull request</text>
+        <text x="570" y="676" class="detail">Open it after review and checks pass.</text>
+      </g>
+      <g>
+        <rect x="32" y="712" width="896" height="80" rx="6" class="step"/>
+        <text x="48" y="744" class="name">Release</text>
+        <text x="260" y="744" class="command">You approve</text>
+        <text x="570" y="744" class="detail">Try the preview and review the proposed changes.</text>
+        <text x="260" y="772" class="command">Deploy from main</text>
+        <text x="570" y="772" class="detail">Release the merged version when you are ready.</text>
+      </g>
+    </svg>
+  </main>
+</body>
+</html>
