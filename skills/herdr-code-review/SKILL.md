@@ -102,6 +102,6 @@ Save the consolidated report at:
 
 `<output-root>/docs/work/<feature-slug>/reviews/<feature-slug>-code-review.md`
 
-Use the same durable storage, exclusive creation, run suffix, prose review, and read-back checks as the worker reports. Start with an executive summary: reviewed change, verdict, key problems, recommended action, and action bullets. Include the reviewed revision or diff identity, worker coverage, accepted and rejected findings, unresolved risks, test evidence, and any fix verification. Link the independent originals. Keep the implementing lead's role explicit.
+Use the same durable storage, exclusive creation, run suffix, prose review, and read-back checks as the worker reports. Start with an executive summary: reviewed change, verdict, key problems, recommended action, and action bullets. Include the reviewed revision or diff identity, worker coverage, accepted and rejected findings, unresolved risks, test evidence, and any fix verification. Include the result of each security check in the review method, or the reason it did not run. Link the independent originals. Keep the implementing lead's role explicit.
 
 Deliver the verdict, material findings, test and coverage limits, report paths, and authorized fixes. After verification and follow-ups, apply the authorized closeout procedure. Preserve reports, worktrees, and branches. Keep installation and publication decisions with the calling workflow.

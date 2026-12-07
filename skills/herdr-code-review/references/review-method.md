@@ -25,7 +25,14 @@ Every worker checks these areas against the same requirements:
 - Project rules and maintainability: relevant conventions, unnecessary coupling, and changes whose cost or failure risk can be shown.
 - UI changes: confirmed design requirements, shared design tokens, responsive behavior, accessibility, and relevant Impeccable findings when available.
 
-Use `architecture-review` for a large structural change, such as a new module boundary, migration, or data model. Use `security-audit` in quick mode for a security-sensitive diff. The lead owns these additional checks. They supplement the common review; they do not replace one model's full assignment with a specialist task. Run a full security audit only when the scope requires it. Report unavailable tools and checks not run. Do not invent CVE or scanner results.
+Use `architecture-review` for a large structural change, such as a new module boundary, migration, or data model.
+
+The lead runs two security checks on every review target:
+
+- `security-audit` in quick mode. It runs the secret and dependency scanners and checks the diff.
+- Cloudflare's security audit skill, installed as `cloudflare-security-audit`, in its guidance mode. Ask it for a focused review of the complete change. Check each trust boundary the change touches: authentication, authorization, data access, input handling, secrets, and dependencies. Follow its execution safety rules. Do not run target code without the sandbox that the skill requires.
+
+Run the full workflow of either skill only when the user asks for a full audit or the scope requires a repo-wide audit. Reuse a completed check only for the exact same source state, such as a check that `implement-feature` ran. The lead owns these additional checks. They supplement the common review; they do not replace one model's full assignment with a specialist task. If a check is unavailable, record it as not run and tell the user. Do not use one check as a substitute for the other. Do not invent CVE or scanner results.
 
 Do not require a finding count. An adequate implementation can receive no findings. Optional preferences are not defects. Do not propose a rewrite unless the evidence shows a failure or a material maintenance cost.
 

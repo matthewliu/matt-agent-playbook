@@ -322,7 +322,7 @@ The [skill libraries at a glance](#skill-libraries-at-a-glance) table near the t
 
 The setup agent should follow each pack's current installation instructions for the selected host. The Compound Engineering README has separate instructions for Claude Code, Codex, and Cursor. Do not copy a Claude-only plugin install into Codex and assume it worked.
 
-Cloudflare's upstream skill is named `security-audit`. Matthew also has a skill with that name. Preserve both. In Matthew's setup, the Cloudflare skill has the distinct name `cloudflare-security-audit`. Ask the agent to create or verify that non-conflicting installation, including its metadata and references. Invoke that name explicitly for a Cloudflare review.
+Cloudflare's upstream skill is named `security-audit`. Matthew also has a skill with that name. Preserve both. In Matthew's setup, the Cloudflare skill has the distinct name `cloudflare-security-audit`. Ask the agent to create or verify that non-conflicting installation, including its metadata and references. Herdr Code Review and Implement Feature call the skill by that name on every review. If the skill is missing, the review report records that the check did not run.
 
 For Cloudflare Skills, give the setup agent Cloudflare's setup prompt: `https://developers.cloudflare.com/agent-setup/prompt.md`. It installs the skills, the Cloudflare MCP server, and the optional `cf` CLI. One `cf auth login` on each machine gives every agent on that machine access through `cf`.
 
