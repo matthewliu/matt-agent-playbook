@@ -39,6 +39,7 @@ A **skill** is a reusable set of instructions for an agent. These libraries give
 | [Matthew's public skills](https://github.com/matthewliu/matt-agent-playbook) | `/herdr-research`, `/herdr-code-review`, `/feature-research`, `/research-synthesis`, `/product-spec`, `/architecture-review`, `/security-audit`, and his engineering preferences. No invitation is needed. | Research, scope, review |
 | [Diagram Design](https://github.com/cathrynlavery/diagram-design) | System diagrams, data flows, data models, and charts. | Plan, documentation |
 | [Cloudflare security audit](https://github.com/cloudflare/security-audit-skill) | Source and dependency security review. It does not certify the result as safe. | Review |
+| [Cloudflare Skills](https://github.com/cloudflare/skills#installing) | Build and deploy on Cloudflare Workers, the Agents SDK, and the wider Cloudflare platform. Its plugin also adds the Cloudflare MCP server. | Build, deploy |
 | [Agentic Bootstrap](https://github.com/matthewliu/matt-agentic-app-bootstrap) | Not a skill. Matthew's starter scaffold for a new app with his stack. It saves about 30 minutes of setup if you want the same starting foundation. | Build |
 | [Herdr](https://herdr.dev/) | Not a skill. A desktop app and background service that shows and runs many agents across projects and machines. | Every step |
 
@@ -252,7 +253,7 @@ The new app's control commands are `herdr-app` for the window and `hc` for progr
 
 A workspace is a project area. It can belong to the laptop, a Mac Mini, or a VPS. An agent is a running conversation and its tools. A tab is where you view one or more terminal panes. For the first setup, use one agent per tab so the roles stay clear.
 
-The icon usually identifies the agent's CLI or provider. Use its status label or indicator to tell whether it is working, waiting for you, done, or idle. An icon alone does not prove it is running. Some layouts show helpers beneath a lead rather than in a flat list. Ask the lead to show the project, role, provider, and machine in each name.
+The icon usually identifies the agent's CLI or provider. Use the status indicator to tell whether it is working, waiting for you, done, or idle. Some layouts show helpers beneath a lead. Ask for a visible name with the feature, role, provider, and observed model. Agents use verified terminal addresses for messages.
 
 Matthew has managed roughly 40 agents across several projects. You can manage three, five, or ten projects if you can track the decisions each needs. Do not start with 40 active workers. Memory, model limits, cost, and your attention are real limits. An idle conversation is different from an active build or browser session.
 
@@ -267,7 +268,7 @@ Use the Files and Changes controls in the tab bar or ask the agent to enable the
 You do not need to learn every command. Say:
 
 ```text
-Create a workspace for my calisthenics coach. Keep this agent as the lead. Open a fresh reviewer in its own tab. Name each agent by project, role, and model. Show the machine for each one. Have the reviewer report back here. Preserve my other projects and agents.
+Create a workspace for my calisthenics coach. Keep this agent as the lead. Open a fresh reviewer in its own tab. Name each tab by feature, role, provider, and model. Have the reviewer report back here. Preserve my other projects and agents.
 ```
 
 Agents can exchange messages through the core. Their conversations are still separate. They do not share perfect memory. Keep decisions, plans, tests, and handoffs in files. A message from another agent is evidence to assess, not automatic permission to change your system.
@@ -322,6 +323,8 @@ The [skill libraries at a glance](#skill-libraries-at-a-glance) table near the t
 The setup agent should follow each pack's current installation instructions for the selected host. The Compound Engineering README has separate instructions for Claude Code, Codex, and Cursor. Do not copy a Claude-only plugin install into Codex and assume it worked.
 
 Cloudflare's upstream skill is named `security-audit`. Matthew also has a skill with that name. Preserve both. In Matthew's setup, the Cloudflare skill has the distinct name `cloudflare-security-audit`. Ask the agent to create or verify that non-conflicting installation, including its metadata and references. Invoke that name explicitly for a Cloudflare review.
+
+For Cloudflare Skills, give the setup agent Cloudflare's setup prompt: `https://developers.cloudflare.com/agent-setup/prompt.md`. It installs the skills, the Cloudflare MCP server, and the optional `cf` CLI. One `cf auth login` on each machine gives every agent on that machine access through `cf`.
 
 Install skills on each host that runs agents. Check discovery from inside every selected CLI. If a CLI cannot discover a skill, give its worker the verified readable skill path. Record the limitation. Installing on one machine does not synchronize it to another.
 
@@ -497,6 +500,10 @@ Tasks should have identifiers such as A1 and A2, an owner, dependencies, and obs
 Read the plan. For a risky change, ask a fresh agent to find missing requirements, unsafe assumptions, and untested failure cases. Use `/architecture-review` where available for a larger design. Do not add a full model panel to every small edit.
 
 ## 12. Build with one to five agents
+
+Use [`/implement-feature`](../../skills/implement-feature/SKILL.md) when the lead should coordinate planning, implementation, review, and the PR. The lead chooses whether the feature needs linked plans. For an unsettled UI, a frontend worker iterates on a live prototype while the lead plans the backend. Approve a preview before the lead adds its decisions to the implementation plan.
+
+You can use the Herdr research and review skills with the providers you already have. A missing CLI or login reduces panel coverage. With no usable worker, the skill reports the solo research or alternate review path. Ask the lead to keep the worker tabs if you need the conversations for follow-up.
 
 Start with one builder. Use more builders when the plan has independent work. Each agent needs a clear task and files it owns. A role name alone does not establish that boundary.
 

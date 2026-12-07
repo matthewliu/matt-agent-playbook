@@ -27,6 +27,7 @@ Depth: Deep
 Models: Claude, Codex, Grok, Muse, Gemini
 Constraints: <limits and required checks>
 Seeds: <starting sources>
+Close workers: <yes or keep>
 ```
 
 Only the question and an identifiable target repo are essential. Reuse supplied answers and project context. Ask only for missing information that changes the decision or permitted work. Use the research depth requested by the user. Otherwise use Standard.
@@ -47,18 +48,15 @@ Use the template in [references/worker-prompt.md](references/worker-prompt.md). 
 
 ## 2. Check Herdr and prepare the team
 
-Read [references/herdr-launch.md](references/herdr-launch.md) before creating terminals. Discover the current daemon and caller context. Missing pane environment variables do not prove that Herdr is unavailable. Recover context from verified metadata. Do not guess from the focused pane. If several caller targets remain possible, ask before sending input or changing layout.
+Read the [shared worker procedure](references/worker-lifecycle.md) and its launch reference before creating terminals. Verify the current daemon and lead, regardless of harness. Use the fallback below if the lead cannot verify a target.
 
 Use the existing daemon. Do not restart, replace, update, or stop it. A remote machine is a separate target. Do not move the research to it unless authorized.
 
 Check the installed CLIs and their supported model choices without starting a model session. Honor explicit model choices. Otherwise use each CLI's configured default and ask the worker to report its runtime model identity. Do not invent a model version from the CLI name. Record aliases and unresolved identity separately.
 
-Before creating worker terminals, name the lead's visible tab `<feature-slug>-<model-slug>-lead` when that tab contains only the lead. Use the lead's actual model identity and the model slug rules in `feature-research`. Follow the launch reference for the current Herdr core or legacy daemon. If the model identity is unresolved, use the known CLI name for a provisional label and record that limit. A naming failure must not restart the lead or stop otherwise safe research. Report the failure.
+Use the shared format for the dedicated lead tab and each worker tab. Use role `research` for workers. Record run ownership and verify the live terminal identity before sending input.
 
-Use the shared launch reference's unattended provider arguments for new workers unless the user requests restricted permissions. The lead accepts trust for each assigned checkout and handles authorized startup and tool prompts. Keep the worker's research-only task limits.
-For Muse and Antigravity, check the live process arguments before sending the brief. A named tab or a provider's Auto display does not prove that the requested approval bypass is active. If the host rejects the bypass flags, follow the launch reference's attended fallback and report the gap.
-
-Create one new terminal tab per worker. Name it `<feature-slug>-<model-slug>-research`. When the Herdr desktop is available, create the tab with that name in the UI. A core terminal name does not set the visible tab name. Use the actual model when known. Otherwise use the CLI name and update the tab after the model is confirmed. Give the core terminal or legacy agent a short unique name that fits its limit. Read back each visible tab name and its exact terminal address before sending the brief. Preserve user focus. Keep the returned machine, session, workspace, tab, pane, and terminal identifiers.
+Use the highest supported unattended mode unless the user requests restricted permissions. The lead accepts trust for the exact assigned checkout and answers routine authorized prompts. Check the running arguments and effective mode on each provider. Continue with available workers if a CLI, login, model, or mode is unavailable. Keep research-only task limits.
 
 Start fresh conversations. Do not reuse agents from earlier research or implementation. Open the team terminals before distributing research. A failed launch must not prevent ready workers from starting once the team status is known. Check state before retrying a failed launch. Do not create duplicate agents after an ambiguous timeout.
 
@@ -104,6 +102,6 @@ Make and defend a technical decision against the user's criteria. The lead can c
 
 Targeted follow-ups can resolve a gap after the independent pass. Label them as follow-ups. Do not describe a revised answer that used another report as an independent first-pass result.
 
-If a model fails or cannot save a valid report, identify that gap. Continue with the valid reports unless the missing coverage can change the decision. In that case, give a conditional result or ask for the missing access. Never replace a failed worker by silently doing its research yourself.
+If a model fails or cannot save a valid report, identify the gap. With one verified report, synthesize it as a single-worker assessment. If no worker produces a valid report, run `feature-research` in the lead session using the same scope. Save and deliver the reviewed solo report. Explain why there was no panel.
 
-Save the lead's synthesis under `research-synthesis` rules. Deliver the recommendation, deciding evidence, disagreements, review limits, original report paths, and synthesis path. Keep the summary short. Leave the terminals, worktrees, and branches available. Do not close agents automatically. Do not start implementation or another workflow without authorization.
+Save the lead's synthesis under `research-synthesis` rules when there are worker reports. Deliver the recommendation, deciding evidence, disagreements, review limits, and report paths. After verification and follow-ups, apply the authorized closeout procedure. Preserve reports, worktrees, and branches. Start another workflow only with authorization.

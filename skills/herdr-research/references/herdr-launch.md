@@ -15,7 +15,7 @@ herdr session list --json
 
 Use the installed Herdr UI status command when available. Read the live pane and agent metadata in the verified session. Match caller metadata or process identity to its terminal. A matching checkout path alone is insufficient when several agents share it. Do not use the focused pane to identify the caller. Never create fake environment markers.
 
-If recovery cannot identify one caller, ask which session and pane belong to this conversation. Missing environment markers alone are not a reason to restart anything. Outside Herdr, report that this launch workflow is unavailable. Offer ordinary `feature-research`; do not replace visible multi-model workers with hidden same-model subagents.
+If recovery cannot identify one caller, use the calling skill's fallback before changing layout or sending input. Missing environment markers alone are not a reason to restart anything. Report whether the result used Herdr, a different review path, or a solo pass.
 
 Read `herdr --skill` for the installed control guidance. The user's explicit terminal layout, output destinations, and verified context recovery take precedence over generic defaults in that guidance. In particular, this workflow requests separate terminal tabs and durable report files from the first assignment.
 
@@ -41,26 +41,24 @@ Do not combine `--machine` with `--session`. Do not reuse local pane identifiers
 
 Use the verified caller's pane, tab, and terminal identity. Recheck `agent get` and `tab get` before renaming. Do not rename the focused tab unless it is the verified caller's tab.
 
-Form `<feature-slug>-<lead-model-slug>-lead` from the agreed feature and the lead's actual model identity. Use the `feature-research` model slug rules. If only the CLI name is known, use it for a provisional label. Record the unresolved model identity and update the label when the identity is known. Use the same pattern for code review leads.
+Use the visible label from the [shared worker procedure](worker-lifecycle.md). Give the core or legacy agent a short unique name. Herdr 0.9.5 agent names must match `[a-z][a-z0-9_-]{0,31}`.
 
 ```text
-herdr <verified-server-selector> tab rename <caller-tab-id> <feature-model-lead>
+herdr <verified-server-selector> tab rename <caller-tab-id> <visible-name>
 herdr <verified-server-selector> agent rename <caller-pane-id> <unique-lead-name>
 ```
 
-Keep the full name in the visible tab label. Herdr 0.9.5 agent names must match `[a-z][a-z0-9_-]{0,31}` and be unique among live agents. For the agent name, replace disallowed characters with hyphens. Add a `lead-` prefix if needed to start with a letter. Shorten the feature or model part when needed. Keep the `-lead` suffix. Add a short collision suffix before `-lead` if needed. Record the full label and shortened name with the caller's identifiers.
-
-If the tab contains other agents, keep its shared label and rename only the lead agent. Read back the changed label and name. Preserve focus and the current conversation. If naming is unsupported or fails, report the limit and continue when the research targets are verified. Never restart an agent or daemon to set a name.
+Leave a shared tab's title in place. Verify every changed title through the installed UI or daemon. Preserve focus and the current conversation.
 
 ## Create and start each worker
 
 Inspect `herdr tab create --help`, `herdr agent start --help`, and the provider CLI's help. Use argument arrays when the host tool supports them. When a shell is required, quote each argument with proper shell quoting. Do not interpolate a prompt, path, model label, or source text into shell code.
 
 ```text
-herdr <verified-server-selector> tab create --workspace <workspace-id> --cwd <checkout> --label <feature-model-role> --no-focus
+herdr <verified-server-selector> tab create --workspace <workspace-id> --cwd <checkout> --label <visible-name> --no-focus
 ```
 
-Use `research` or `review` for `<role>`. Use the actual model slug when known, or the CLI name until the model is confirmed. Read `.result.tab.tab_id` and `.result.root_pane.pane_id` from the returned JSON. Record the returned terminal identity from the pane metadata. Read back the tab label and agent name before sending the brief. Do not derive identifiers from sidebar order or a naming pattern.
+Use the shared format for the visible title and use role `research` or `review`. Read `.result.tab.tab_id` and `.result.root_pane.pane_id` from the returned JSON. Record the returned terminal identity from the pane metadata. Read back the tab label and agent name before sending the brief. Do not derive identifiers from sidebar order or a naming pattern.
 
 Confirm that the new pane contains an interactive shell before launch:
 
@@ -75,7 +73,7 @@ Pass model arguments only when verified by the installed CLI. An explicit reques
 
 ## Unattended permissions and repo trust
 
-Launch new workers in unattended mode by default. The user authorizes the lead to accept folder trust and the selected mode's startup confirmation for each assigned checkout. An explicit request for restricted permissions takes precedence. Apply this to both research and review workers. Do not ask the user to approve the same launch again.
+Launch new research and review workers in the highest supported unattended approval mode. The user authorizes the lead to accept folder trust and the selected mode's startup confirmation for each assigned checkout. An explicit request for restricted permissions takes precedence. Use the permissions of the assigned role for other workers.
 
 Set each new pane's working directory to the exact assigned checkout. Resolve symlinks before matching a trust prompt. Trust only that checkout and any explicitly assigned worker worktree. Do not trust a home directory, filesystem root, or unrelated parent folder.
 
@@ -95,7 +93,7 @@ The table records when each provider was checked. Muse 1.4.25 help was checked o
 
 Append verified model arguments without replacing these permission arguments. For unattended launches, do not substitute edit-only approval or a mode that can still ask the user for routine tool approval. If a version lacks the listed option, use an equivalent established by its installed help. If no supported equivalent exists, record the worker as blocked rather than silently launching it with manual approvals.
 
-Before sending a task, inspect the new worker's process arguments. Confirm the Muse or Antigravity flags from the table, along with the assigned checkout and model. A tab name and an Auto status line do not show that bypass flags are active. If the host rejects the bypass flags, do not try to evade that check. Use an attended provider mode only while the lead can answer authorized prompts. Muse supports `--trust-workspace --approval-judge on --workspace <checkout>`; Antigravity supports `--mode auto --model <selected-gemini-model>`. Both can still ask about commands. Report this limit and stop a worker that cannot be attended. Do not leave a prompt waiting for the user while calling the panel unattended.
+Before sending a task, inspect the new worker's process arguments and effective mode for every provider. Confirm the Muse or Antigravity flags from the table, along with the assigned checkout and model. A tab name and an Auto status line do not show that bypass flags are active. If the host rejects the bypass flags, do not try to evade that check. Use an attended provider mode only while the lead can answer authorized prompts. Muse supports `--trust-workspace --approval-judge on --workspace <checkout>`; Antigravity supports `--mode auto --model <selected-gemini-model>`. Both can still ask about commands. Report this limit and stop a worker that cannot be attended. Do not leave a prompt waiting for the user while calling the panel unattended.
 
 For example:
 
@@ -145,4 +143,4 @@ Use `agent get`, `pane get`, and a bounded `agent read` to investigate a blocked
 
 Never blindly resend after `timeout`, `agent_prompt_stalled`, or a lost connection. Check whether the prompt was received and whether a report was saved. An exact authorized prompt may still need an interactive response; read the screen before sending keys. Do not approve a command merely because Herdr calls the agent idle.
 
-If the lead loses context, recover its recorded targets with read-only commands. Do not restart the daemon or adopt another agent's pane. Preserve all terminals at handoff, including workers that failed or await a response.
+If the lead loses context, recover its recorded targets with read-only commands. Do not restart the daemon or adopt another agent's pane. Keep failed or pending workers available for recovery. Apply the shared closeout procedure once verified work and follow-ups are complete.
