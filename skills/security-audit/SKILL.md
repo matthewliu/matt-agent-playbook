@@ -32,7 +32,7 @@ Still flag a string that matches a real credential shape, a hardcoded connection
 
 Use this on the branch diff and the uncommitted working tree before opening a PR.
 
-The diff base is `git merge-base HEAD origin/<default-branch>`. Include untracked files from `git status --porcelain`. Do not scan all of git history in this mode.
+Audit the exact candidate against the intended PR base when supplied. Verify the target ref and use its merge base with the candidate for the diff. Otherwise use `git merge-base HEAD origin/<default-branch>`. Record the intended base, comparison commit, and reviewed head. Include untracked implementation files from `git status --porcelain`. This mode scans the change and working tree.
 
 1. Secrets. Search the diff and the working tree for private keys, tokens, connection strings, and tracked env files. Use the patterns in the reference.
 2. Dependencies. Detect the ecosystem and run its audit tool. Examples: `npm audit`, `pnpm audit`, `yarn audit` for Yarn 1, `pip-audit -r requirements.txt` (or the project venv), `cargo audit`, `govulncheck`, `bundle audit`. If those are missing, run `osv-scanner -r .`. If no scanner is installed, say so. Do not guess CVEs from memory.
