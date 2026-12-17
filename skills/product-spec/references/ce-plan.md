@@ -55,7 +55,7 @@ product vision documents unless the user explicitly requested that work.>
 **<Concern group>**
 - R1. <intent> (P0)
 **Look and feel**
-- R7. <surface, context of use, taste, styles to avoid, build path> (P1)
+- R7. <surface, context of use, taste, styles to avoid, build path, what the prototypes should help decide> (P1)
 
 ### Actors / Key Flows      (A1., F1.; include when material)
 

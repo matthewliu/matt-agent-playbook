@@ -14,7 +14,7 @@ Start with one agent. [Herdr](https://herdr.dev/) is optional. It gives you one 
 
 ![Open Herdr and choose a lead. Research the feature, confirm the requirements, implement with optional helpers, then review the change and open a GitHub pull request.](docs/guides/assets/idea-to-release.svg)
 
-A pull request shows you the proposed changes before they go into the main version of your app. [Follow the workflow in the guide](docs/guides/build-with-agents.md#11-use-this-development-sequence).
+A pull request shows you the proposed changes before they go into the main version of your app. For UI work, try clickable options, give feedback, and approve one version. The team compares the finished flow with that version after it connects to the real API. [Follow the workflow in the guide](docs/guides/build-with-agents.md#11-use-this-development-sequence).
 
 ## Install
 
@@ -40,7 +40,8 @@ This changes the current account's global `AGENTS.md` and `CLAUDE.md`, with back
 
 ## Included skills
 
-- `implement-feature`: plan, build, audit, and review a feature, then open a pull request.
+- [`implement-feature`](skills/implement-feature/SKILL.md) plans, builds, and reviews an approved feature. [See the clickable prototype workflow](skills/implement-feature/references/frontend.md).
+- [`ship-feature`](skills/ship-feature/SKILL.md) opens the reviewed pull request, waits for checks, and handles an authorized merge, archive, and cleanup.
 - `herdr-research`: fresh models research the same question; the lead verifies and synthesizes.
 - `herdr-code-review`: fresh models review the same completed change; the lead verifies findings.
 - `feature-research`: cited research for a decision.

@@ -104,4 +104,6 @@ Targeted follow-ups can resolve a gap after the independent pass. Label them as 
 
 If a model fails or cannot save a valid report, identify the gap. With one verified report, synthesize it as a single-worker assessment. If no worker produces a valid report, run `feature-research` in the lead session using the same scope. Save and deliver the reviewed solo report. Explain why there was no panel.
 
-Save the lead's synthesis under `research-synthesis` rules when there are worker reports. Deliver the recommendation, deciding evidence, disagreements, review limits, and report paths. After verification and follow-ups, apply the authorized closeout procedure. Preserve reports, worktrees, and branches. Start another workflow only with authorization.
+Save the lead's synthesis under `research-synthesis` rules when there are worker reports. Deliver the recommendation, deciding evidence, disagreements, review limits, and report paths. After verification and follow-ups, apply the authorized closeout procedure. Preserve reports, worktrees, and branches.
+
+If the user accepts the research decision and authorizes implementation, invoke `/implement-feature` with the exact synthesis path and the confirmed scope. Use the verified solo report path if there was no synthesis. Include the relevant original report paths. If material product decisions are still open, use `product-spec` to settle them before the build handoff.

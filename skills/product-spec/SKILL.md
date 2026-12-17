@@ -25,13 +25,13 @@ Call out logical data models: entities, important fields, identifiers, relations
 
 ## How to ask
 
-Ask the user directly, one question at a time. If the host has an option picker, use it for single choice or multi-select. Otherwise ask in prose. Never send a form or a numbered questionnaire.
+Ask one question at a time. Use Loop for design decisions and approvals. For other interview questions, use the host option picker when available or ask in prose. Never send a form or a numbered questionnaire.
 
 Offer two to four concrete options built from context, plus free text. Mark a detected default with "(Detected)" so the user can confirm it quickly.
 
 Use answers from the request, approved project documents, and prior research to avoid repeat questions. Research answers are context until their product requirement, priority, and acceptance criteria are confirmed in this interview. Say what you already know. Confirm only material gaps or uncertain authority.
 
-The interview scales to the work. There is no fixed question count. Ask as many questions as the scope needs. Keep going until every requirement, priority, constraint, and look-and-feel point is unambiguous. Be comprehensive and correct rather than brief. If an answer opens a new question, ask it. Do not pad with questions that do not apply.
+The interview scales to the work. There is no fixed question count. Ask as many questions as the scope needs. Confirm the requirements, priorities, and constraints. Record any journey or visual decision that the user wants to settle through prototype review. Be comprehensive and correct rather than brief. If an answer opens a new question, ask it. Do not pad with questions that do not apply.
 
 Do not use finance, banking, or email tools. Do not ask for or record secret values. Do not include personal sample data or credential contents in diagrams or models. Describe access boundaries only at the level permitted for the target repo's audience.
 
@@ -103,6 +103,8 @@ Use three design inputs. Ask for specifics, not vibes.
 2. Context of use: who, when, on which device, and what decision they are making.
 3. Constraints and taste: tone, required layout patterns, and color semantics. Offer "Match existing app" when `DESIGN.md` or the UI already exists.
 
+If the interface has a material choice to make, ask through Loop, "Should the clickable prototypes compare user journeys, visual treatments, or both?" For a journey, confirm which task and steps to compare. For visual treatment, confirm which parts of the journey should stay fixed. If both matter, confirm which decision comes first. Record the answer, any requested reviewers, and any requested variant count in the Product Contract. Mark an undecided direction as pending prototype approval. The user can approve the spec for planning while that choice is open. Skip the question when the brief already answers it.
+
 Then ask:
 
 - Styles to avoid (multi-select): generic AI look (Inter, purple gradients, three icon cards), corporate blue-gray, nested cards, or "specify".
@@ -117,7 +119,7 @@ Find every gray area in scope, behavior, edge cases, UX, data, or integration. S
 
 Propose testable acceptance examples tied to requirements (Given / When / Then, covering requirement ids). Confirm them.
 
-Play the requirements, priorities, constraints, and look and feel back in a short summary. Ask whether anything is missing or wrong, or whether you should dig deeper somewhere. Repeat until the user confirms nothing is left open.
+Play the requirements, priorities, constraints, and look and feel back in a short summary. Ask whether anything is missing or wrong, or whether you should dig deeper somewhere. Repeat until the user confirms the spec. Identify any decisions reserved for prototype review.
 
 ## One output document
 
@@ -145,26 +147,11 @@ Before delivery, read back the saved spec from its durable path. Confirm that it
 
 ## Handoff (after the user approves)
 
-Hand the approved spec path to a coding agent on the target repo. Do not build the feature in this skill.
+Give the user the saved spec path. If they authorize implementation, invoke `/implement-feature` in the target checkout with that exact path. The user can authorize the handoff in the same reply that approves the spec, or in advance with an instruction to build after approval. If the user approves the requirements only, stop at the approved spec.
 
-When the user chooses `/implement-feature`, pass the approved spec path to that skill. For a direct handoff to a coding agent, use this brief:
+Preserve the Product Contract and requirement IDs. The implementation lead passes the same file to `/ce-plan` for engineering detail. If the spec already contains a usable CE plan, the lead reuses it. Use [the CE plan format](references/ce-plan.md). The lead owns worker assignments, verification, and publication decisions.
 
-> Unattended run. Answer your own skill questions from the approved spec and list every assumption in the PR.
->
-> 1. Read the approved feature spec. Stop if Product authority is still pending. Use its exact path under `docs/work/<slug>/specs/`. Read `PRODUCT.md` and `STRATEGY.md` as context when they exist. Treat them as read-only unless the user explicitly authorized a product-vision update for this run. Keep feature decisions in the spec. Do not create a second spec or move it to `docs/plans/`. If a downstream skill requires a missing product vision document, report that dependency and request separate work. Do not generate it from the feature spec.
-> 2. Use Compound Engineering and Impeccable. Do not invent substitutes.
->    - Cursor: install Compound Engineering with `/add-plugin compound-engineering`, then use `/ce-plan`, `/ce-work`, and `/ce-code-review`. Related commands, when they are already installed, are `/ce-brainstorm`, `/ce-debug`, `/ce-worktree`, and `/ce-commit-push-pr`.
->    - Claude Code and Codex: install Compound Engineering from the official README at https://github.com/EveryInc/compound-engineering-plugin#install and then use those same commands. Do not invent an install command.
->    - Impeccable: if the `/impeccable` commands are not available, install with `npx impeccable@latest install --providers=cursor --scope=project`. Use `claude` or `codex` instead of `cursor` when that is the host. Then run `npx impeccable@latest detect` and use the `/impeccable ...` commands. Pin a version instead of `@latest` when the repo should stay reproducible.
->    - If either skill is still not loaded, stop and report which one is missing and what you already tried. Do not improvise the missing skill.
-> 3. Run `/ce-plan <spec path>` so CE enriches the same document in place. Pass the exact path. Do not depend on default plan discovery or change `docs_root`. Preserve approved product requirements, interview decisions, source links, and requirement IDs. Keep approved product flows and models distinct from planning-stage design. Label new technical choices as planning proposals. Refresh the executive summary to reflect the plan while preserving confirmed product direction. Review the enriched document before delivery.
-> 4. UI only: use Impeccable to shape and implement the surface using the spec's look-and-feel requirements and build path.
-> 5. Run `/ce-work <spec path>` with the same explicit path.
-> 6. UI only: `/impeccable audit`, then `/impeccable polish` on the changed surfaces.
-> 7. Run `/ce-code-review` on the current branch. Include the spec path as requirements context. Then apply the fixes.
-> 8. Open a PR with a summary, screenshots, the assumptions, and the leftovers. Never merge. Never deploy. Never commit secrets or keys. Do not add AI attribution, co-author trailers, or the Compound Engineering branding block that `/ce-commit-push-pr` appends to PR bodies.
-
-When the agent finishes, give the user the PR link, the open assumptions, and any blocked steps.
+If `implement-feature` is unavailable, give the coding agent the path and ask it to load the skill before it starts. If the user explicitly chose a different build workflow, give that workflow the same approved spec. Apply the user's scope and publication grants.
 
 ## Done when
 
