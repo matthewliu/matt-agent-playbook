@@ -4,11 +4,30 @@ Build your first app with a coding agent. The playbook shows you what to ask the
 
 ## Start here
 
-1. Pick one coding agent you can run on your computer. Claude Code, Codex, and Google Antigravity are options. If you choose Antigravity, follow [Google's setup guide](https://antigravity.google/docs/getting-started/).
-2. Give your agent the [step-by-step guide](docs/guides/build-with-agents.md) and its [setup prompt](docs/guides/build-with-agents.md#1-give-this-prompt-to-your-setup-agent). Ask it to explain each step and help you choose a small first project.
+1. Pick one supported coding tool below. Open a session with access to your project.
+2. Give your agent the [setup prompt below](#setup-prompt-for-your-agent). Use the [step-by-step guide](docs/guides/build-with-agents.md) to choose a small first project and set it up.
 3. If you want a ready-made starting point for a new web app, use the public [Agentic App Bootstrap](https://github.com/matthewliu/matt-agentic-app-bootstrap). It creates a React web app and a Python server. It also gives agents an API, a way to use the app from code. Follow its [beginner guide](https://github.com/matthewliu/matt-agentic-app-bootstrap/blob/main/docs/beginner-guide.md). Use test data and try the app on your computer before you set up hosting.
 
-Start with one agent. [Herdr](https://herdr.dev/) is optional. It gives you one workspace for a lead agent and additional agents that can research or review the same work independently. The Herdr workflow uses the Google Antigravity terminal command, `agy`, for Gemini. Check [Google's model and plan list](https://antigravity.google/pricing/) to see which Gemini 4 models you can use.
+Start with one agent. [Herdr](https://herdr.dev/) is optional. It gives the lead and independent research or review agents one workspace.
+
+## Supported coding tools
+
+A coding tool, also called a harness, gives the model access to your project and tools. Pick the model your account and tool support.
+
+| Coding tool | Model family | Skill folder for a user install |
+| --- | --- | --- |
+| Claude Code | Claude | `~/.claude/skills/` |
+| Codex | GPT | `~/.agents/skills/` |
+| Grok Build CLI (`grok`) | Grok | `~/.agents/skills/` |
+| Muse Code (`muse`) | Muse | `~/.agents/skills/` |
+| Google Antigravity (`agy` in Herdr) | Gemini | `~/.gemini/config/skills/` |
+| Cursor or Grok Build desktop | The models available in the app | `~/.cursor/skills/` |
+
+Check the vendor's current model and plan list for your tool. [Grok Build skills](https://docs.grok.com/build/agents-window/skills) · [Muse Code skills](https://dev.meta.ai/docs/muse-code/extending) · [Antigravity skills](https://antigravity.google/docs/skills/) · [Gemini plans](https://antigravity.google/pricing/)
+
+For [Grok Bot](https://docs.grok.com/grok-bot/overview), give the Bot the playbook URL and the skill you want it to use. For a private project, connect only the repository it needs. Ask it to read the skill and its linked files. If setup needs local commands, check which computer will run them and approve that access in the Bot. [Grok Bot skills](https://docs.grok.com/grok-bot/skills-routines-and-automations) · [Grok Bot computer access](https://docs.grok.com/grok-bot/approvals-security-and-privacy)
+
+For another compatible tool, use its documented skill location or give the agent the readable `SKILL.md` path with its references. Install on the machine that runs the agent. Check discovery in that session because local, remote, and hosted sessions can use different files.
 
 ## Typical Herdr workflow
 
@@ -27,7 +46,7 @@ bash scripts/install.sh --dry-run
 bash scripts/install.sh
 ```
 
-The installer manages Claude Code, Codex-compatible, and Cursor skill locations. It does not authenticate models, install upstream skill packs, or modify global instruction files automatically. Read the output and check each intended tool can discover the skills. Preserve existing unmanaged skills.
+The installer sets up this playbook's skills and preserves unmanaged skills. To limit the install to one repository, run `bash scripts/install.sh --project /path/to/project`. Sign in through your coding tool. Have the agent verify skill discovery from the target project.
 
 For optional personal defaults that run Herdr review after CE work and ask once about multi-model research:
 
@@ -51,10 +70,16 @@ This changes the current account's global `AGENTS.md` and `CLAUDE.md`, with back
 - `security-audit`: review security findings and report coverage limits.
 - `engineering-preferences`: plain English, readable PRs, scope, tests, and approval boundaries.
 
-## Install these from their own sources
+## Install the companion skills
 
-- [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin)
-- [Impeccable](https://github.com/pbakaus/impeccable)
+Ask your coding agent to follow the current instructions for its tool. Start with [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin#install) for planning, implementation, and review. Add [Impeccable Design](https://github.com/pbakaus/impeccable#installation) for UI work. Use the tool-specific install when the publisher provides one. For skills that support a file-based install, follow your tool's import instructions and include the whole skill folder. For example, Muse Code accepts `muse skills install <skill-folder>`. Use a supported coding tool for any steps that require a missing plugin or hook.
+
+### Setup prompt for your agent
+
+> Check this project and which coding tool and machine this session uses. Install the playbook skills here. Follow the official instructions above to install Compound Engineering and Impeccable Design for this tool. Keep my existing skills. Ask me to complete any sign-in or hook approval. Reload skills as needed. Show where you found `implement-feature`, `ce-plan`, and `impeccable`. Try a read-only planning or design task to verify the relevant skills load. Tell me which step needs a different tool if any pack is unavailable.
+
+### Other sources
+
 - [Diagram Design](https://github.com/cathrynlavery/diagram-design)
 - [Cloudflare security audit](https://github.com/cloudflare/security-audit-skill)
 - [Herdr](https://herdr.dev/)
