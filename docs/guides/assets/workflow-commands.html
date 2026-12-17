@@ -4,38 +4,46 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Commands for building your first app</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&amp;family=IBM+Plex+Mono&amp;display=swap">
   <style>
     :root {
-      --paper: #f5f5f5;
-      --ink: #2d3142;
-      --muted: #4f5d75;
-      --accent: #2e5aa8;
-      --accent-tint: #e7edf7;
+      --paper: #ffffff;
+      --paper-2: #edf2f8;
+      --ink: #111d31;
+      --muted: #46566d;
+      --accent: #0759b8;
+      --accent-tint: #e5effe;
     }
     body { margin: 0; background: var(--paper); color: var(--ink); }
     .frame { max-width: 960px; margin: auto; overflow-x: auto; }
-    svg { display: block; width: 100%; min-width: 960px; }
+    .frame:focus-visible { outline: 2px solid #0759b8; outline-offset: -2px; }
+    svg { display: block; width: 100%; min-width: 840px; height: auto; }
     .paper { fill: var(--paper); }
     .step { fill: var(--paper); stroke: var(--muted); }
+    .included { fill: var(--paper-2); }
     .primary { fill: var(--accent-tint); stroke: var(--accent); stroke-width: 2; }
     .line { fill: none; stroke: var(--muted); stroke-width: 2; }
-    .title { fill: var(--ink); font: 30px Georgia, serif; }
-    .name { fill: var(--ink); font: 700 18px Arial, sans-serif; }
-    .detail { fill: var(--muted); font: 14px Arial, sans-serif; }
-    .command { fill: var(--ink); font: 600 14px ui-monospace, monospace; }
+    .title { fill: var(--ink); font: 600 30px "Archivo", Arial, sans-serif; }
+    .name { fill: var(--ink); font: 700 18px "Archivo", Arial, sans-serif; }
+    .detail { fill: var(--muted); font: 14px "Archivo", Arial, sans-serif; }
+    .command { fill: var(--ink); font: 14px "IBM Plex Mono", ui-monospace, monospace; }
   </style>
 </head>
 <body>
-  <main class="frame">
+  <main class="frame" tabindex="0" aria-label="Diagram. Scroll sideways on a small screen.">
     <svg xmlns="http://www.w3.org/2000/svg" width="960" height="820" viewBox="0 0 960 820" role="img" aria-labelledby="workflow-commands-title workflow-commands-desc">
       <title id="workflow-commands-title">Commands for building your first app</title>
-      <desc id="workflow-commands-desc">Set up a project, research the idea, approve the scope, run Implement Feature for planning and building, review and open a pull request, then approve the release.</desc>
+      <desc id="workflow-commands-desc">Set up model and GitHub accounts and install the CLIs. Run Herdr Research once. Workers use Feature Research and the lead uses Research Synthesis. Approve the scope, run Implement Feature, then review. Use Ship Feature to merge with approval and clean up. Deploy separately.</desc>
       <defs>
+        <pattern id="workflow-commands-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="0.75" fill="#e0e7f1"/>
+        </pattern>
         <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0 0L10 5L0 10Z" fill="#4f5d75"/>
+          <path d="M0 0L10 5L0 10Z" fill="#46566d"/>
         </marker>
       </defs>
-      <rect width="960" height="820" class="paper"/>
+      <rect width="960" height="820" fill="#f6f8fc"/>
+      <rect width="960" height="820" fill="url(#workflow-commands-grid)" aria-hidden="true"/>
       <text x="32" y="42" class="title">Commands for building your first app</text>
       <text x="32" y="68" class="detail">Use the tools you need for each step.</text>
       <g aria-hidden="true">
@@ -48,20 +56,23 @@
       <g>
         <rect x="32" y="92" width="896" height="80" rx="6" class="step"/>
         <text x="48" y="124" class="name">Set up</text>
-        <text x="260" y="124" class="command">Herdr</text>
-        <text x="570" y="124" class="detail">Open a workspace and choose the lead agent.</text>
-        <text x="260" y="152" class="command">Agentic App Bootstrap</text>
-        <text x="570" y="152" class="detail">Optional starter files for your new web app.</text>
+        <text x="260" y="124" class="command">Accounts</text>
+        <text x="570" y="124" class="detail">Sign up for your chosen models and GitHub.</text>
+        <text x="260" y="152" class="command">Command-line tools</text>
+        <text x="570" y="152" class="detail">Install your coding CLI, Git, and the GitHub CLI.</text>
       </g>
       <g>
         <rect x="32" y="188" width="896" height="108" rx="6" class="step"/>
         <text x="48" y="220" class="name">Research</text>
         <text x="260" y="220" class="command">/herdr-research &lt;feature&gt;</text>
-        <text x="570" y="220" class="detail">Available models research the same question.</text>
-        <text x="260" y="248" class="command">/feature-research</text>
-        <text x="570" y="248" class="detail">One agent writes a cited report.</text>
-        <text x="260" y="276" class="command">/research-synthesis</text>
-        <text x="570" y="276" class="detail">The lead compares research reports.</text>
+        <text x="570" y="220" class="detail">Run this once. It runs both steps below.</text>
+        <g aria-label="Steps that Herdr Research runs">
+          <rect x="252" y="228" width="660" height="56" rx="4" class="included"/>
+          <text x="268" y="250" class="command">/feature-research</text>
+          <text x="570" y="250" class="detail">Each worker writes a cited report.</text>
+          <text x="268" y="272" class="command">/research-synthesis</text>
+          <text x="570" y="272" class="detail">The lead compares the reports.</text>
+        </g>
       </g>
       <g>
         <rect x="32" y="312" width="896" height="80" rx="6" class="step"/>
@@ -98,8 +109,8 @@
       <g>
         <rect x="32" y="712" width="896" height="80" rx="6" class="step"/>
         <text x="48" y="744" class="name">Release</text>
-        <text x="260" y="744" class="command">You approve</text>
-        <text x="570" y="744" class="detail">Try the preview and review the proposed changes.</text>
+        <text x="260" y="744" class="command">/ship-feature</text>
+        <text x="570" y="744" class="detail">Merge with approval. Archive docs and clean up.</text>
         <text x="260" y="772" class="command">Deploy from main</text>
         <text x="570" y="772" class="detail">Release the merged version when you are ready.</text>
       </g>
