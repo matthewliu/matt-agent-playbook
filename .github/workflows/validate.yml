@@ -19,6 +19,8 @@ jobs:
         run: bash scripts/validate.sh
       - name: Check Herdr closeout
         run: python3 scripts/test-herdr-closeout.py
+      - name: Check feature worktree closeout
+        run: python3 scripts/test-ship-closeout.py
 
   install:
     runs-on: ubuntu-latest

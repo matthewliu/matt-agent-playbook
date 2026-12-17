@@ -1,6 +1,6 @@
 # External setup
 
-Queue ops only when the plan names external manual work. This can include account setup, permissions, provider credentials, hosting variables, or an authorized manual deployment. Keep the user and lead informed about the exact step that blocks work.
+Queue ops only when the plan names external manual work. This can include account setup, permissions, provider credentials, hosting variables, or an authorized manual deployment. Put the owner, provider environment, dependency, and safe verification in the CE plan. Keep the user and lead informed about the step that blocks work.
 
 1. **Prepare.** Verify the provider hostname and current workflow. Record the account or project, environment, resource, intended action, expected effect or cost, verification, and rollback. Prepare variable names and safe placeholders. Verify existing state before creating resources.
 2. **Co-drive when available.** Use the browser or provider integration the user authorizes. Test the actual browser session on a harmless interaction first. Claude in Chrome and supported Codex browser sessions are candidates. A CLI or remote worker does not prove browser access. If no suitable browser is connected, give numbered steps with the exact page, controls, and verification result.

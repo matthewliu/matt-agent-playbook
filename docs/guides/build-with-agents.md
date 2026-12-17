@@ -83,6 +83,8 @@ You can pass this whole file to your setup agent. You do not need to complete ev
 
 - [Start here: setup prompt](#1-give-this-prompt-to-your-setup-agent)
 - [Local tools and browser access](#4-install-and-authenticate-the-local-tools)
+- [Computer permissions](#permissions-for-browser-files-and-desktop-control)
+- [Screenshot and video feedback](#give-feedback-with-a-screenshot-or-recording)
 - [Herdr, layouts, and skills](#6-install-herdr-and-open-a-test-project)
 - [Research, scope, planning, and building](#11-use-this-development-sequence)
 - [Code review and PRs](#15-review-test-and-write-a-readable-pr)
@@ -219,13 +221,43 @@ For each UI review:
 
 1. Ask the agent to start the development server and report its URL.
 2. Open that URL in the supported browser. `localhost` means the machine where the browser runs. A server on the VPS may need an approved private port forward.
-3. Ask for two or three visual directions using the same content. Choose one before detailed implementation.
+3. For a new interface, ask for three or four clickable directions on a dev server. Decide whether to compare the journey, the visual treatment, or both. Comment on the options and approve a revision before detailed implementation.
 4. Have the browser agent click controls, fill forms with dummy data, reload, and verify the saved result.
-5. Test phone and desktop widths, keyboard access, errors, empty pages, and loading states.
-6. Leave specific feedback: which element, what is wrong, and the behavior or look you want. Use page annotations if the verified browser supports them; otherwise send a screenshot or plain notes.
-7. Ask the agent to revise and show the changed result. Confirm that the new page, not a stale screenshot, is being tested.
+5. Test desktop and phone layouts at 1440 px and 390 px. Check keyboard access, errors, empty pages, and loading states.
+6. Identify the element, the problem, and the change you want. Send a page annotation, a written note, or [a screenshot or recording](#give-feedback-with-a-screenshot-or-recording).
+7. Ask the agent to revise the page. Have it test the new build and show the result.
 
 Do not claim browser control is working until an agent has actually clicked and verified a harmless test. Current Chrome extensions and their native bridges can have broad account access. Grant the intended development profile and sites only.
+
+### Permissions for browser, files, and desktop control
+
+| Task | Access to grant |
+| --- | --- |
+| Control a local browser tab | Connect the official extension to the agent that supports it. Approve the required sites in a development profile. Use Playwright with its own browser session for repeatable tests. |
+| Read or edit project files | Give the agent's session access to the checkout and the specific files it needs. Use the agent's workspace setting and the operating system's folder permissions. |
+| Drive a desktop app on Mac | Enable Computer Use in the desktop agent that will act. In **System Settings > Privacy & Security**, grant **Screen & System Audio Recording** for screen capture and **Accessibility** for clicks and typing when the tool requests them. Use **Files & Folders** for a specific protected folder. Leave **Full Disk Access** off for ordinary project work. |
+| Drive a desktop app on Windows | Enable **Computer Use** in a supported native desktop client and approve the target app. For ChatGPT or Codex, keep the interactive desktop unlocked and the target app visible. Run the agent as your normal user. Handle **User Account Control (UAC)** prompts yourself. For a file access prompt, check **Settings > Privacy & security > File system** if your app appears there. |
+
+Browser site access, project read or write access, and desktop control are separate grants. In the core-based Herdr app, Herdr Core runs terminal commands. On Mac, grant terminal permissions to **Herdr Core.app** when macOS names it in the prompt. Run `hc --skill` to check the behavior of your installed version. A remote terminal uses that machine's tools and file permissions.
+
+For a harmless desktop test, open a blank document in a local text editor. Ask the agent to type a short test sentence and read it back. Save it to the test project only if you also want to check file access. [ChatGPT Computer Use](https://learn.chatgpt.com/docs/computer-use), [Apple folder permissions](https://support.apple.com/en-us/149699), [Windows file access](https://support.microsoft.com/en-us/windows/privacy/windows-file-system-access-and-privacy), [Windows UAC](https://learn.microsoft.com/en-us/windows/security/identity-protection/user-account-control/how-user-account-control-works).
+
+### Give feedback with a screenshot or recording
+
+- **Screenshot.** Drag the PNG from Finder or File Explorer into the Herdr pane for the agent you want to help. Check that the pane added the attachment or file path before you send the message. If the client cannot accept the drop, attach it in a supported chat or give the agent a path it can read. For a remote pane, confirm that the remote host can read the file before sending feedback.
+- **Recording.** On Mac, press **Shift+Command+5** to open Screenshot. On Windows 11, press **Windows+Shift+R** to start a video snip. Record a short clip with test data. Crop out credentials and personal data before sharing. Attach the clip to a session that can inspect video, or give it a file path it can read. Export to MP4 or WebM if your session requires that format. Ask the agent to describe what happens at specific timestamps. If it cannot inspect video, share screenshots from those moments and describe the steps. [Mac Screenshot](https://support.apple.com/en-euro/guide/mac-help/mh26782/mac) · [Windows Snipping Tool](https://support.microsoft.com/en-us/windows/apps/use-snipping-tool-to-capture-screenshots)
+
+> In the attached screenshot at 390 px, the Save button is below the visible area. Keep it reachable by keyboard. In the clip, check what happens just after 0:08. The form should close after the save finishes. Reproduce the issue and show me the same state after the fix.
+
+### Capture evidence from each platform
+
+| Where the app runs | What to try |
+| --- | --- |
+| Web browser | Open the preview in Chrome and use the DevTools screenshot command, or run the flow with Playwright and save a screenshot at each review width. Ask the agent to report the browser, viewport, and result of the action. [Chrome DevTools](https://developer.chrome.com/docs/devtools/command-menu#capture_area_screenshots) · [Playwright screenshots](https://playwright.dev/docs/screenshots) |
+| iOS app | On a Mac with Xcode, run the app in a named Simulator. Test the main flow with the project's UI tests or an approved desktop tool. Use `xcrun simctl list devices booted` to find its ID, then `xcrun simctl io SIMULATOR_ID screenshot ios.png` to save the screen. Replace `SIMULATOR_ID` with the listed ID. [Run an app in Simulator](https://developer.apple.com/documentation/Xcode/running-your-app-on-simulated-or-physical-devices) |
+| Android app | Start a test device in Android Emulator. Run the main flow with the project's UI tests or an approved desktop tool. Use `adb devices -l` to find the emulator serial. Replace `EMULATOR_SERIAL` in `adb -s EMULATOR_SERIAL shell screencap -p /sdcard/Download/android.png`, then copy that file with `adb -s EMULATOR_SERIAL pull /sdcard/Download/android.png android.png`. [Android Debug Bridge](https://developer.android.com/tools/adb) |
+
+Record the app revision, route or screen, device or browser size, and what happened after you tried the main action. A phone-sized browser window verifies the web layout. Use the actual iOS or Android build to verify native behavior.
 
 ### Other agents and the VPS
 
@@ -400,7 +432,7 @@ For repo instructions, add the real build, test, and lint commands. Explain the 
 
 ![Open Herdr, create a workspace and repository, and choose a lead. Approve the research or product spec. Implement Feature uses optional helpers, then runs review and checks before a GitHub pull request.](assets/idea-to-release.svg)
 
-Use `/implement-feature` when it is available in your installed skills. Give the lead the approved research or product spec. You can also run `/ce-plan`, `/ce-work`, and review as separate steps.
+When you approve a research decision or product spec, tell the lead if it can begin the build. It passes the exact approved file to `/implement-feature`. You can say, "I approve this spec. Start implementation and open the PR for manual merge."
 
 | Stage | Question it answers | Output you should inspect |
 | --- | --- | --- |
@@ -409,7 +441,7 @@ Use `/implement-feature` when it is available in your installed skills. Give the
 | CE plan | How will we build and verify the chosen scope? | Ordered tasks, interfaces, dependencies, migrations, risks, and checks. |
 | Implementation | Can we make the agreed behavior work? | Code, tests, and a runnable demo. |
 | Independent review | What did the builders miss? | Verified findings about the exact change. |
-| PR and release | Is this ready to combine and publish? | A readable PR, passing checks, a release decision, and a rollback plan. |
+| PR and release | Is this ready to combine and publish? | The reviewed PR, passing checks, and the merge and closeout status. |
 
 Research identifies possible ingredients. The product spec selects the meal. The engineering plan gives the cooking steps and their order. You still choose what you want to serve.
 
@@ -495,7 +527,7 @@ You can also use Claude's current design product if your account has it. Verify 
 
 ### Plan before building
 
-Ask `/ce-plan` to turn the approved requirements into an implementation plan. The research report is background, not an automatic commitment to every idea in it.
+`/implement-feature` calls `/ce-plan` when it needs a plan. With a unified product spec, CE adds the implementation details to the approved file. The lead reuses a complete plan.
 
 Tasks should have identifiers such as A1 and A2, an owner, dependencies, and observable acceptance checks. Lettering is a useful convention, not a guaranteed output format from every CE version. API contracts and data ownership should be clear before several agents build against them.
 
@@ -503,19 +535,19 @@ Read the plan. For a risky change, ask a fresh agent to find missing requirement
 
 ## 12. Build with one to five agents
 
-Use [`/implement-feature`](../../skills/implement-feature/SKILL.md) when the lead should coordinate planning, implementation, review, and the PR. The lead chooses whether the feature needs linked plans. For an unsettled UI, a frontend worker iterates on a live prototype while the lead plans the backend. Approve a preview before the lead adds its decisions to the implementation plan.
+Use [`/implement-feature`](../../skills/implement-feature/SKILL.md) for coordinated planning, implementation, and review. The lead uses one CE plan for work that ships together. For an unsettled interface, the frontend worker hosts clickable alternatives while the lead plans the backend. Try the options, give feedback by variant and step, and approve one revised version. The lead links that version and its checks in the plan. After integration, run the same journey against the real API and compare it with the approved version.
 
 You can use the Herdr research and review skills with the providers you already have. A missing CLI or login reduces panel coverage. With no usable worker, the skill reports the solo research or alternate review path. Ask the lead to keep the worker tabs if you need the conversations for follow-up.
 
-Start with one builder. Use more builders when the plan has independent work. Each agent needs a clear task and files it owns. A role name alone does not establish that boundary.
+Start with one builder. Add a worker when it can finish an independent unit faster than the lead can do it in sequence. Include time to hand off, review, and integrate the work. Give each worker a unit, files it owns, and a check the lead can run.
 
 For a new app, a small team might be:
 
 | Role | Responsibility |
 | --- | --- |
-| Lead or CTO | Own the technical plan, interfaces, integration, and final judgment. |
-| Backend engineer | Build the API, database rules, and server tests. |
-| Product designer and frontend engineer | Explore the visual direction with you, then build the chosen interface. |
+| Lead | Own the technical plan, API, database rules, server tests, and integration. |
+| Frontend worker | Build and verify the approved interface in the browser or simulator. |
+| Ops worker | Prepare account and provider setup. Guide you through approvals and secret entry. Verify the resulting setup. |
 | Product manager | Clarify priorities and write human acceptance checks with you. |
 | Fresh reviewer | Review the completed change without the builder's conversation history. |
 
@@ -690,7 +722,7 @@ People can also review a PR. Add Matthew or a friend as a reviewer on GitHub. Th
 7. Watch for regressions. Use the prepared rollback if a critical check fails. Handle database migrations separately from code rollback.
 8. Update `PROJECT-STATUS.md` with the release, verified behavior, known limits, and next decision.
 
-Agents can prepare the PR and release steps. You decide whether to grant standing approval or approve each release. The first setup should ask before a public deployment.
+Use [`/ship-feature`](../../skills/ship-feature/SKILL.md) after review. The lead checks whether the work produced a lesson worth keeping with `/ce-compound`. It also lists completed research and specs that can go into `docs/archive/` and the worktrees this run can remove. After the approved PR merges, it verifies the archive copy before cleanup. Keep private archives out of public sync. You can approve each merge or grant permission to merge when the agreed checks pass. Approve any deployment separately.
 
 
 ## 16. Keep secrets out of chat and source code
