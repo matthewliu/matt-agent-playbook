@@ -6,9 +6,9 @@
   <title>How GitHub, branches, worktrees, and pull requests fit together</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&amp;family=IBM+Plex+Mono&amp;display=swap">
   <style>
-    body { margin: 0; background: #f6f8fc; }
+    body { margin: 0; color-scheme: dark; background: #0b111d; color: #eff4fb; }
     .frame { max-width: 960px; margin: auto; overflow-x: auto; }
-    .frame:focus-visible { outline: 2px solid #0759b8; outline-offset: -2px; }
+    .frame:focus-visible { outline: 2px solid #69b2ff; outline-offset: -2px; }
     svg { display: block; width: 100%; min-width: 840px; height: auto; }
   </style>
 </head>
@@ -17,10 +17,15 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" role="img" aria-labelledby="github-flow-title github-flow-desc" id="github-flow-root">
 <title id="github-flow-title">How GitHub, branches, worktrees, and pull requests fit together</title><desc id="github-flow-desc">GitHub keeps the online copy of the repo. The main branch is the released line. A builder makes a branch, saves commits in its own worktree folder on a laptop or VPS, and pushes them to GitHub. A pull request asks to merge the branch into main. AI reviewers and team members such as Matthew or a friend comment, request changes, or approve. After approval the owner merges, and the host deploys from main.</desc>
 <defs>
+        <linearGradient id="github-flow-canvas" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#152237"/>
+          <stop offset="57%" stop-color="#0b111d"/>
+          <stop offset="100%" stop-color="#080d16"/>
+        </linearGradient>
         <pattern id="github-flow-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="0.75" fill="#e0e7f1"/>
+          <circle cx="2" cy="2" r="0.75" fill="#293b53"/>
         </pattern>
-      <style>#github-flow-root { --paper:#ffffff;--ink:#111d31;--muted:#46566d;--accent:#0759b8 }
+      <style>#github-flow-root { --paper:#131d2b;--ink:#eff4fb;--muted:#aebcd0;--accent:#69b2ff }
       #github-flow-root { font-family: "Archivo", Arial, sans-serif; }
       #github-flow-root .title { font: 600 30px "Archivo", Arial, sans-serif;fill:var(--ink) }
       #github-flow-root .label { font:600 18px "Archivo", Arial, sans-serif;fill:var(--ink) }
@@ -28,56 +33,56 @@
       #github-flow-root .text { font:14px "Archivo", Arial, sans-serif;fill:var(--muted) }
       #github-flow-root .cmd { font: 13px "IBM Plex Mono", ui-monospace, monospace;fill:var(--accent) }
       #github-flow-root .tag { font:13px "IBM Plex Mono", ui-monospace, monospace;fill:var(--muted) }
-      #github-flow-root .line { stroke:var(--muted);stroke-width:1.5;fill:none }</style><marker id="github-flow-next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#46566d"/></marker></defs>
-<rect width="960" height="760" fill="#f6f8fc"/>
+      #github-flow-root .line { stroke: #8197b5;stroke-width:1.5;fill:none }</style><marker id="github-flow-next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#8197b5"/></marker></defs>
+<rect width="960" height="760" fill="url(#github-flow-canvas)"/>
       <rect width="960" height="760" fill="url(#github-flow-grid)" aria-hidden="true"/>
 <text x="40" y="48" class="title">From a branch to a merged pull request</text>
 <text x="40" y="78" class="text">Agents do the typing. People review the pull request before anything reaches main.</text>
-<rect x="30" y="100" width="900" height="300" rx="8" fill="#edf2f8" stroke="#46566d"/>
+<rect x="30" y="100" width="900" height="300" rx="8" fill="#101927" stroke="#586d88"/>
 <text x="46" y="124" class="tag">GITHUB: THE SHARED ONLINE COPY</text>
-<path d="M80 330H910" stroke="#111d31" stroke-width="4" fill="none"/>
+<path d="M80 330H910" stroke="#eff4fb" stroke-width="4" fill="none"/>
 <text x="46" y="335" class="cmd">main</text>
-<circle cx="110" cy="330" r="9" fill="#ffffff" stroke="#111d31" stroke-width="3"/>
-<circle cx="190" cy="330" r="9" fill="#ffffff" stroke="#111d31" stroke-width="3"/>
-<circle cx="300" cy="330" r="9" fill="#ffffff" stroke="#111d31" stroke-width="3"/>
-<circle cx="880" cy="330" r="9" fill="#ffffff" stroke="#111d31" stroke-width="3"/>
+<circle cx="110" cy="330" r="9" fill="#131d2b" stroke="#eff4fb" stroke-width="3"/>
+<circle cx="190" cy="330" r="9" fill="#131d2b" stroke="#eff4fb" stroke-width="3"/>
+<circle cx="300" cy="330" r="9" fill="#131d2b" stroke="#eff4fb" stroke-width="3"/>
+<circle cx="880" cy="330" r="9" fill="#131d2b" stroke="#eff4fb" stroke-width="3"/>
 <text x="300" y="360" class="tag" text-anchor="middle">a teammate&#x27;s merged work</text>
-<path d="M190 330C220 330 220 262 260 262H730C780 262 790 330 820 330" stroke="#46566d" stroke-width="3" fill="none"/>
-<circle cx="300" cy="262" r="8" fill="#ffffff" stroke="#46566d" stroke-width="3"/>
-<text x="300" y="250" class="tag" text-anchor="middle">log a habit</text>
-<circle cx="420" cy="262" r="8" fill="#ffffff" stroke="#46566d" stroke-width="3"/>
-<text x="420" y="250" class="tag" text-anchor="middle">show streak</text>
-<circle cx="540" cy="262" r="8" fill="#ffffff" stroke="#46566d" stroke-width="3"/>
+<path d="M190 330C220 330 220 262 260 262H730C780 262 790 330 820 330" stroke="#8197b5" stroke-width="3" fill="none"/>
+<circle cx="300" cy="262" r="8" fill="#131d2b" stroke="#586d88" stroke-width="3"/>
+<text x="300" y="250" class="tag" text-anchor="middle">save an alert</text>
+<circle cx="420" cy="262" r="8" fill="#131d2b" stroke="#586d88" stroke-width="3"/>
+<text x="420" y="250" class="tag" text-anchor="middle">list alerts</text>
+<circle cx="540" cy="262" r="8" fill="#131d2b" stroke="#586d88" stroke-width="3"/>
 <text x="540" y="250" class="tag" text-anchor="middle">add tests</text>
-<circle cx="660" cy="262" r="8" fill="#ffffff" stroke="#46566d" stroke-width="3"/>
+<circle cx="660" cy="262" r="8" fill="#131d2b" stroke="#586d88" stroke-width="3"/>
 <text x="660" y="250" class="tag" text-anchor="middle">fix review note</text>
-<circle cx="820" cy="330" r="11" fill="#0759b8"/>
+<circle cx="820" cy="330" r="11" fill="#69b2ff"/>
 <text x="820" y="360" class="cmd" text-anchor="middle">merge</text>
 <text x="880" y="360" class="tag" text-anchor="middle">deploy</text>
-<rect x="250" y="136" width="560" height="96" rx="6" fill="#ffffff" stroke="#0759b8" stroke-width="2"/>
-<text x="266" y="160" class="tag">PULL REQUEST #12: feature/streaks INTO main</text>
+<rect x="250" y="136" width="560" height="96" rx="6" fill="#131d2b" stroke="#69b2ff" stroke-width="2"/>
+<text x="266" y="160" class="tag">PULL REQUEST #12: feature/alerts INTO main</text>
 <text x="266" y="192" class="name">5 fresh AI reviewers</text>
 <text x="266" y="214" class="text">findings verified</text>
 <text x="446" y="192" class="name">Matthew (teammate)</text>
 <text x="446" y="214" class="text">requested a change</text>
 <text x="626" y="192" class="name">A friend (teammate)</text>
 <text x="626" y="214" class="text">approved</text>
-<rect x="30" y="430" width="900" height="200" rx="8" fill="#edf2f8" stroke="#46566d"/>
+<rect x="30" y="430" width="900" height="200" rx="8" fill="#101927" stroke="#586d88"/>
 <text x="566" y="454" class="tag">LAPTOP OR VPS: ONE CLONE, SEVERAL WORKTREES</text>
-<rect x="50" y="474" width="276" height="136" rx="6" fill="#ffffff" stroke="#46566d"/>
+<rect x="50" y="474" width="276" height="136" rx="6" fill="#131d2b" stroke="#586d88"/>
 <text x="64" y="498" class="tag">WORKTREE 1</text>
-<text x="64" y="526" class="name">habits-tracker/</text>
+<text x="64" y="526" class="name">shop-alerts/</text>
 <text x="64" y="554" class="text">Branch: main.</text>
 <text x="64" y="576" class="text">Pull to stay current.</text>
-<rect x="342" y="474" width="276" height="136" rx="6" fill="#ffffff" stroke="#46566d"/>
+<rect x="342" y="474" width="276" height="136" rx="6" fill="#131d2b" stroke="#586d88"/>
 <text x="356" y="498" class="tag">WORKTREE 2</text>
-<text x="356" y="526" class="name">habits-tracker-streaks/</text>
-<text x="356" y="554" class="text">Branch: feature/streaks.</text>
+<text x="356" y="526" class="name">shop-alerts-feature/</text>
+<text x="356" y="554" class="text">Branch: feature/alerts.</text>
 <text x="356" y="576" class="text">Builder agent A works here.</text>
-<rect x="634" y="474" width="276" height="136" rx="6" fill="#ffffff" stroke="#46566d"/>
+<rect x="634" y="474" width="276" height="136" rx="6" fill="#131d2b" stroke="#586d88"/>
 <text x="648" y="498" class="tag">WORKTREE 3</text>
-<text x="648" y="526" class="name">habits-tracker-reminders/</text>
-<text x="648" y="554" class="text">Branch: feature/reminders.</text>
+<text x="648" y="526" class="name">shop-alerts-filters/</text>
+<text x="648" y="554" class="text">Branch: feature/filters.</text>
 <text x="648" y="576" class="text">Builder agent B. Its own PR.</text>
 <path d="M110 342V472" class="line" marker-end="url(#github-flow-next)"/>
 <text x="122" y="412" class="cmd">pull</text>

@@ -55,7 +55,7 @@ python3 scripts/install-personal-herdr.py --check
 python3 scripts/install-personal-herdr.py
 ```
 
-This changes the current account's global `AGENTS.md` and `CLAUDE.md`, with backups. It does not enable Herdr for teammates. The public starter uses guarded worker permissions. Choose unattended mode only after you understand its authority. Instructions are not an enforced sandbox.
+This updates your account's global `AGENTS.md` and `CLAUDE.md` and saves backups. Teammates choose their own Herdr settings. Ask the agent to walk you through the tools and approval prompts. When you are ready, try Auto mode for a routine task. [Guide to Auto and YOLO modes](docs/guides/build-with-agents.md#go-from-a-walkthrough-to-autonomous-work)
 
 ## Included skills
 

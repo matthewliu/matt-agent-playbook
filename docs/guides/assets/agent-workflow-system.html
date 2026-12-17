@@ -2,19 +2,24 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Where your agents run</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&amp;family=IBM+Plex+Mono&amp;display=swap">
 <style>
-:root{--paper:#ffffff;--paper2:#edf2f8;--ink:#111d31;--muted:#46566d;--soft:#46566d;--accent:#0759b8;--link:#0759b8}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Archivo", Arial, sans-serif}.frame{max-width:960px;margin:auto;overflow-x:auto}.frame:focus-visible{outline:2px solid #0759b8;outline-offset:-2px}svg{display:block;width:100%;min-width:840px;height:auto}.name{font:600 17px "Archivo", Arial, sans-serif;fill:var(--ink)}.detail{font:14px "Archivo", Arial, sans-serif;fill:var(--muted)}.small{font:12px "IBM Plex Mono", ui-monospace, monospace;fill:var(--soft)}.heading{font: 600 30px "Archivo", Arial, sans-serif;fill:var(--ink)}.edge{fill:none;stroke:var(--muted);stroke-width:1.5}.external{fill:none;stroke:var(--link);stroke-width:1.8}
+:root{--paper:#131d2b;--paper2:#101927;--ink:#eff4fb;--muted:#aebcd0;--soft:#aebcd0;--accent:#69b2ff;--link:#69b2ff}body{margin:0; color-scheme: dark;background:var(--paper);color:var(--ink);font-family:"Archivo", Arial, sans-serif}.frame{max-width:960px;margin:auto;overflow-x:auto}.frame:focus-visible{outline:2px solid #69b2ff;outline-offset:-2px}svg{display:block;width:100%;min-width:840px;height:auto}.name{font:600 17px "Archivo", Arial, sans-serif;fill:var(--ink)}.detail{font:14px "Archivo", Arial, sans-serif;fill:var(--muted)}.small{font:12px "IBM Plex Mono", ui-monospace, monospace;fill:var(--soft)}.heading{font: 600 30px "Archivo", Arial, sans-serif;fill:var(--ink)}.edge{fill:none;stroke: #8197b5;stroke-width:1.5}.external{fill:none;stroke:var(--link);stroke-width:1.8}
 </style></head><body>
 <main class="frame" tabindex="0" aria-label="Diagram. Scroll sideways on a small screen.">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" role="img" aria-labelledby="system-title system-desc">
 <title id="system-title">Where your agents run</title><desc id="system-desc">A laptop runs the Herdr desktop and local agents. It can control a separate coding VPS. A phone uses SSH to each host over the approved private network. Code, transcripts, and credentials stay on each host unless sent elsewhere. Model providers receive prompts. GitHub receives pushed code. Render hosts approved releases. These are separate hosted services.</desc>
 <defs>
+        <linearGradient id="agent-workflow-system-canvas" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#152237"/>
+          <stop offset="57%" stop-color="#0b111d"/>
+          <stop offset="100%" stop-color="#080d16"/>
+        </linearGradient>
         <pattern id="agent-workflow-system-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="0.75" fill="#e0e7f1"/>
-        </pattern><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#46566d"/></marker><marker id="arrow-link" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0759b8"/></marker></defs>
-<rect width="960" height="660" fill="#f6f8fc"/>
+          <circle cx="2" cy="2" r="0.75" fill="#293b53"/>
+        </pattern><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8197b5"/></marker><marker id="arrow-link" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#69b2ff"/></marker></defs>
+<rect width="960" height="660" fill="url(#agent-workflow-system-canvas)"/>
       <rect width="960" height="660" fill="url(#agent-workflow-system-grid)" aria-hidden="true"/>
 <text x="32" y="40" class="heading">Where your agents run</text>
-<rect x="24" y="64" width="912" height="288" rx="8" fill="#edf2f8" stroke="#46566d" stroke-dasharray="6 5"/>
+<rect x="24" y="64" width="912" height="288" rx="8" fill="#101927" stroke="#586d88" stroke-dasharray="6 5"/>
 <text x="40" y="86" class="small">YOUR APPROVED DEVICES / TAILSCALE REACHABILITY + SSH AUTHORIZATION</text>
 <path class="edge" d="M248 164H360" marker-end="url(#arrow)"/>
 <path class="edge" d="M148 128V112Q148 104 156 104H780Q788 104 788 112V128" marker-end="url(#arrow)"/>
@@ -30,19 +35,19 @@
 <text x="176" y="400" class="small">PROMPTS</text>
 <text x="496" y="400" class="small">CODE</text>
 <text x="816" y="400" class="small">RELEASE</text>
-<rect x="48" y="128" width="200" height="88" rx="6" fill="#ffffff" stroke="#0759b8" stroke-width="2"/>
+<rect x="48" y="128" width="200" height="88" rx="6" fill="#131d2b" stroke="#69b2ff" stroke-width="2"/>
 <text x="64" y="158" class="name">Laptop: Herdr app</text><text x="64" y="182" class="detail">Your projects and tabs</text><text x="64" y="202" class="detail">Control local or VPS agents</text>
-<rect x="360" y="128" width="200" height="88" rx="6" fill="#ffffff" stroke="#46566d"/>
+<rect x="360" y="128" width="200" height="88" rx="6" fill="#131d2b" stroke="#586d88"/>
 <text x="376" y="158" class="name">Laptop: core + agents</text><text x="376" y="182" class="detail">Repos, logs, credentials</text><text x="376" y="202" class="detail">Pauses when laptop sleeps</text>
-<rect x="688" y="128" width="224" height="88" rx="6" fill="#ffffff" stroke="#46566d" stroke-dasharray="5 4"/>
+<rect x="688" y="128" width="224" height="88" rx="6" fill="#131d2b" stroke="#586d88" stroke-dasharray="5 4"/>
 <text x="704" y="158" class="name">Optional coding VPS</text><text x="704" y="182" class="detail">Own core, repos, credentials</text><text x="704" y="202" class="detail">Keeps working while online</text>
-<rect x="360" y="256" width="200" height="72" rx="6" fill="#ffffff" stroke="#46566d" stroke-dasharray="5 4"/>
+<rect x="360" y="256" width="200" height="72" rx="6" fill="#131d2b" stroke="#586d88" stroke-dasharray="5 4"/>
 <text x="376" y="285" class="name">Optional phone</text><text x="376" y="309" class="detail">Control each approved host</text>
-<rect x="48" y="432" width="224" height="96" rx="6" fill="#ffffff" stroke="#0759b8"/>
+<rect x="48" y="432" width="224" height="96" rx="6" fill="#131d2b" stroke="#69b2ff"/>
 <text x="64" y="462" class="name">AI providers</text><text x="64" y="486" class="detail">Models process task context</text><text x="64" y="508" class="detail">Separate accounts and limits</text>
-<rect x="368" y="432" width="224" height="96" rx="6" fill="#ffffff" stroke="#0759b8"/>
+<rect x="368" y="432" width="224" height="96" rx="6" fill="#131d2b" stroke="#69b2ff"/>
 <text x="384" y="462" class="name">GitHub</text><text x="384" y="486" class="detail">Commits, PRs, and CI</text><text x="384" y="508" class="detail">No automatic live disk sync</text>
-<rect x="688" y="432" width="224" height="96" rx="6" fill="#ffffff" stroke="#0759b8"/>
+<rect x="688" y="432" width="224" height="96" rx="6" fill="#131d2b" stroke="#69b2ff"/>
 <text x="704" y="462" class="name">Render</text><text x="704" y="486" class="detail">Finished app and database</text><text x="704" y="508" class="detail">Release after approval</text>
 <text x="32" y="570" class="detail">Private networking limits reachability. It does not sandbox an authorized agent.</text>
 <text x="32" y="596" class="detail">Tailscale uses hosted coordination and may use encrypted relays.</text>
