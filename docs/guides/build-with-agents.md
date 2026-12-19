@@ -572,61 +572,55 @@ For a UI, use Impeccable to make mockups before agents build many pages. Then us
 3. Try each preview. Name the direction and the step when you give feedback. Ask for another round if none fits.
 4. Approve one revised direction. Link it from the plan. After the frontend connects to the API, test the same steps against the approved preview.
 
-These examples compare two concepts for each app. Each concept has three full pages with sample data. Open a preview, then select the image to see it at full size.
+Each app below has three design concepts. Each image shows three connected screens with sample data. Select an image for a closer look. [Skip to the plan](#plan-before-building)
 
 #### Shopping alerts
 
-Compare how a shopper finds a price drop, checks other sellers, and edits the alert.
+Compare what each design puts first. The market journal leads with a saved item. The release desk leads with dates. The alert inbox leads with price changes.
 
-<details>
-<summary>Market journal · 3 pages</summary>
+**Market journal**
 
-[![A photo-led watchlist, price and seller detail, and alert settings.](assets/impeccable-shopping-market.jpg)](assets/impeccable-shopping-market.jpg)
+[![Market journal. A photo-led watchlist, price and seller detail, and alert settings.](assets/impeccable-shopping-market.jpg)](assets/impeccable-shopping-market.jpg)
 
-</details>
+**Release desk**
 
-<details>
-<summary>Release desk · 3 pages</summary>
+[![Release desk. A release calendar and watchlist, a price history, and alert settings.](assets/impeccable-shopping-release.jpg)](assets/impeccable-shopping-release.jpg)
 
-[![A release calendar and watchlist, a price history, and alert settings.](assets/impeccable-shopping-release.jpg)](assets/impeccable-shopping-release.jpg)
+**Alert inbox**
 
-</details>
+[![Alert inbox. Recent alerts, a comparison of sellers, and price and delivery rules.](assets/impeccable-shopping-inbox.jpg)](assets/impeccable-shopping-inbox.jpg)
 
 #### Personal workout
 
-Compare how a person plans the week, logs a set, and reads progress between sessions.
+Compare a guide for the next session, a console for logging sets, and a diary for reviewing recent workouts.
 
-<details>
-<summary>Session guide · 3 pages</summary>
+**Session guide**
 
-[![The week plan, a set entry form, and a progress report.](assets/impeccable-workout-field.jpg)](assets/impeccable-workout-field.jpg)
+[![Session guide. The week plan, a set entry form, and a progress report.](assets/impeccable-workout-field.jpg)](assets/impeccable-workout-field.jpg)
 
-</details>
+**Training console**
 
-<details>
-<summary>Training console · 3 pages</summary>
+[![Training console. The training calendar, a session log with five exercises, and recent working sets.](assets/impeccable-workout-split.jpg)](assets/impeccable-workout-split.jpg)
 
-[![The training calendar, a session log with all five exercises, and recent working sets.](assets/impeccable-workout-split.jpg)](assets/impeccable-workout-split.jpg)
+**Training diary**
 
-</details>
+[![Training diary. The week’s notes, a set entry with notes, and a progress journal.](assets/impeccable-workout-diary.jpg)](assets/impeccable-workout-diary.jpg)
 
 #### Personal finance
 
-Compare two views of the same sample accounts. Each includes net worth, allocation by asset type, and a record of where the balances came from.
+The three views use the same sample balances. Compare what each shows first and how it leads to holdings and account sources.
 
-<details>
-<summary>Monthly statement · 3 pages</summary>
+**Monthly statement**
 
-[![A net worth statement, holdings by type, and linked or manual account balances.](assets/impeccable-finance-statement.jpg)](assets/impeccable-finance-statement.jpg)
+[![Monthly statement. A net worth statement, holdings by type, and linked or manual account balances.](assets/impeccable-finance-statement.jpg)](assets/impeccable-finance-statement.jpg)
 
-</details>
+**Portfolio desk**
 
-<details>
-<summary>Portfolio desk · 3 pages</summary>
+[![Portfolio desk. A net worth trend, allocation and position details, and a list of account sources.](assets/impeccable-finance-signal.jpg)](assets/impeccable-finance-signal.jpg)
 
-[![A net worth trend, allocation and position details, and a list of account sources.](assets/impeccable-finance-signal.jpg)](assets/impeccable-finance-signal.jpg)
+**Household balance map**
 
-</details>
+[![Household balance map. Assets and debts, details by asset type, and a source list with account access.](assets/impeccable-finance-map.jpg)](assets/impeccable-finance-map.jpg)
 
 Photo sources for the shopping and workout previews. [Running shoe](https://images.unsplash.com/photo-1542291026-7eec264c27ff) · [Concert](https://images.unsplash.com/photo-1506157786151-b8491531f063) · [Gym](https://images.unsplash.com/photo-1534438327276-14e5300c3a48)
 
