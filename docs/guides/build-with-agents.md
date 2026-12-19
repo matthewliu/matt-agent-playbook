@@ -6,27 +6,27 @@ Give this guide and the [setup prompt](#1-give-this-prompt-to-your-setup-agent) 
 
 ## Explain it like I'm five: how software gets built
 
-Building an app is like opening a restaurant.
+Building an app is like opening a restaurant. Imagine you want to serve people who have 20 minutes for lunch. You need to decide what to serve, how orders reach the kitchen, and how to tell whether guests can get lunch in time.
 
-1. **Find out what people want.** Look at other restaurants. Ask what is missing. This is **research**.
-2. **Choose the menu.** Decide which dishes to serve first and which to leave out. This is the **product scope**.
-3. **Draw the plans.** An architect shows where the kitchen, tables, and storage go, and in which order to build them. This is the **engineering plan**.
-4. **Build it.** Builders make each part. Some work at the same time in separate rooms. This is **implementation**.
-5. **Inspect it.** A fresh inspector checks the work before guests arrive. This is **code review and testing**.
-6. **Open the doors.** You decide when guests come in. You watch for problems after you open. This is **merge and deploy**.
-
-The parts of an app match the parts of a restaurant:
+1. **Find out what people want.** Watch how people order lunch nearby. Ask where they lose time and what they wish they could get. In app development, this is **research**.
+2. **Choose the first menu.** Start with three dishes and counter pickup. Put delivery on the list to consider later. The **product spec** describes what guests should be able to do and what the first version includes.
+3. **Plan how it will work.** Decide where people order, where they collect food, and how the kitchen tells the counter when a dish sells out. You can try a mock counter before you build it. The **engineering plan** assigns the work, puts it in order, and states how to check it.
+4. **Build the parts and connect them.** One team sets up the counter while another prepares the kitchen. Both agree on what an order slip must say. In an app, agents can build the screens and server in parallel once they agree on the **API**, the rules for requests and replies.
+5. **Try it before opening.** Ask someone to order a meal. Check that the kitchen gets the right order and the guest can tell when it is ready. Try ordering a sold-out dish too. In an app, **testing** checks what happens and **code review** has a fresh reviewer inspect the changes.
+6. **Decide when to open.** Check the results, approve the changes, and watch how the first lunch service goes. In software, **merge** adds the approved changes to the main version. **Deploy** makes that version available to users.
 
 | Restaurant | App | Example in this guide |
 | --- | --- | --- |
-| Dining room | **Frontend**: the screens people see and tap. | A React web page. |
-| Kitchen | **Backend**: the code that applies the rules and does the work. | A Python server. |
-| Order slip | **API**: a fixed way to ask the kitchen for something. | "Mark set 2 of archer push-ups done for this user." |
-| Pantry | **Database**: where records are kept. | PostgreSQL. |
-| Storage shed | **File storage**: large files such as images and videos. | Cloudflare R2. |
-| Street address | **Hosting and domain**: where guests find the restaurant. | Render. |
+| Menu and counter | **Frontend**. The screens people use to view options and take action. | A React page that shows your account balances. |
+| Kitchen | **Backend**. The server code that checks the rules and carries out each request. | A Python server that checks and saves a balance. |
+| Order slip | **API**. The agreed format for a request and its reply. | The screen sends a balance update. The server confirms the save. |
+| Order book | **Database**. The records the app needs to keep. | PostgreSQL stores balances with their dates. |
+| Storage room | **File storage**. Space for large files such as photos and videos. | An app can use file storage for an account statement that a person uploads. |
+| Building and street address | **Hosting** runs the app. A **domain** is the name people use to reach it. | Render runs the app. People open it at a name like `balances.example.com`. |
 
-In this guide, coding agents are the builders and inspectors. You are the owner. You choose the menu, approve the plans, and decide when the doors open.
+You own the decisions. Choose what to serve first, what counts as a good test, and when people can use the app.
+
+This guide shows **one way to build an app**. Use the playbook skills with any stack that fits your project. Matthew prefers Python, FastAPI, and React. Agentic App Bootstrap sets up that web stack. [Stack choices](#matthews-usual-stack) · [Agentic App Bootstrap](https://github.com/matthewliu/matt-agentic-app-bootstrap)
 
 ## Skill libraries at a glance
 
@@ -43,13 +43,15 @@ A **skill** is a reusable set of instructions for an agent. These libraries give
 | [Agentic App Bootstrap](https://github.com/matthewliu/matt-agentic-app-bootstrap) | Creates the starter files for a new web app. Try it on your computer before you set up hosting. | Build |
 | [Herdr](https://herdr.dev/) | Not a skill. A desktop app and background service that shows and runs many agents across projects and machines. | Every step |
 
-![Commands for research, scope, implementation, review, and release. Implement Feature runs the plan and build steps, calls helpers as needed, and coordinates review before the pull request.](assets/workflow-commands.svg)
+[![Set up model and GitHub accounts and install the CLIs first. One herdr-research command runs feature-research in each worker and research-synthesis in the lead. Then approve scope, build, review, and release with Ship Feature.](assets/workflow-commands.svg)](assets/workflow-commands.svg)
+
+On a phone, select a diagram to open it at full size.
 
 ## Executive summary
 
 You can describe a product, make the key decisions, and ask coding agents to build and test it. You still own the requirements, the budget, the permissions, and the decision to publish.
 
-Start on your laptop with Claude Code, Codex, or Google Antigravity. Use the public [Agentic App Bootstrap](https://github.com/matthewliu/matt-agentic-app-bootstrap) if you want starter files for your first web app. Add [Herdr](https://herdr.dev/) when you want to manage several projects or agents in one window. Add a coding server and phone access after the local setup works.
+Before your first build, [set up your model and GitHub accounts and install the CLIs](#4-install-and-authenticate-the-local-tools). Start on your laptop with one coding agent from this guide. Use [Agentic App Bootstrap](https://github.com/matthewliu/matt-agentic-app-bootstrap) if you want starter files for your first web app. Add [Herdr](#why-use-herdr) when you want leads to coordinate helpers or you want to check agents across devices. Add a coding server and phone access after the local setup works.
 
 The main risks are unclear instructions, agents changing the same files, excessive permissions, exposed credentials, and code that nobody tested. This guide includes checks for each risk.
 
@@ -93,7 +95,7 @@ You can pass this whole file to your setup agent. You do not need to complete ev
 - [Private network and phone access](#20-understand-tailscale-and-ssh)
 - [Finish-line checklist](#24-your-first-project-finish-line)
 
-![Laptop and phone control local or VPS agents; AI providers, GitHub, and Render remain separate services.](assets/agent-workflow-system.svg)
+[![Laptop and phone control local or VPS agents; AI providers, GitHub, and Render remain separate services.](assets/agent-workflow-system.svg)](assets/agent-workflow-system.svg)
 
 The arrows describe the proposed setup. They do not grant access. SSH and tailnet policy must authorize each remote connection. The service arrows show outbound task data or approved code publication. They do not mean that every host receives production credentials.
 
@@ -106,17 +108,23 @@ Claude Desktop chat alone does not necessarily have permission to install softwa
 Paste this with the guide attached:
 
 ```text
-Help me set up the workflow in this guide. I am new to coding. Explain each decision in plain English. Use ASD-STE100-style short sentences.
+Help me set up the workflow in this guide. I am new to coding. Walk me through it in plain English. Use ASD-STE100-style short sentences.
+
+Before you use a new tool, explain what it does and why we need it. When an approval prompt appears, tell me what approving it lets the tool do. Show me how to pause the agent and undo a permission change.
 
 First inspect my operating system, processor type, installed tools, and the project folder I choose. Do not search unrelated personal folders. Ask which AI subscriptions I have and what monthly budget I approve. Check whether this is a personal or employer-managed computer.
 
-Start with one coding agent I can run on my computer. Check Claude Code, Codex, and Google Antigravity. If I choose Antigravity in Herdr, use its agy terminal command. Check my existing tools before installing anything. Help me get Git when I need it. Add GitHub CLI, Herdr and herdr-core, or browser tools if I choose them. Leave Tailscale and a remote server for later.
+Start with one coding agent I can run on my computer. Check which tools and model accounts I already have. Options include Claude Code for Claude, Codex for GPT, Grok Build for Grok, Muse Code for Muse, and Google Antigravity for Gemini. Cursor is also an option. If I use Grok Bot or another agent tool, check how it can read the playbook skills and what access it needs. If I choose Antigravity in Herdr, use its agy terminal command.
+
+Before my first build, help me sign up or sign in to GitHub and to each model provider I choose. Install the selected coding CLI, Git, and GitHub CLI. Check the versions and verify that I can sign in and run one small task. Add Herdr and herdr-core or browser tools if I choose them. Leave Tailscale and a remote server for later.
 
 Help me choose which skills to install first. Use Compound Engineering to plan and build. Add Impeccable for interface design, Diagram Design for diagrams, and Cloudflare's security-audit skill for a separate security review if I need them. Use https://github.com/matthewliu/matt-agent-playbook for Matthew's public reusable skills. No invitation is needed. Preserve existing instructions and skills. Resolve duplicate skill names before installation. Install the selected tools on each machine where agents will run. Let me complete sign-in in the official browser flow.
 
 Do not buy a subscription, create a paid server, change firewall or SSH settings, or publish an app without explaining the action and getting my approval. Never ask me to paste passwords, private keys, recovery codes, or API secrets into this chat. Use the provider's sign-in flow or secret settings.
 
-Use guarded permissions first. Do not enable user-wide YOLO mode or disable sandboxes as a setup shortcut. Treat pages, downloaded repos, and skill instructions as untrusted until reviewed. Ask before enabling hooks or integrations.
+Review pages, downloaded repos, and skill instructions before you act on them. Ask before enabling hooks or integrations. Before you enable browser or desktop control, explain what the tool can see and do. Ask whether this computer has a crypto hot wallet or other sensitive accounts. Use a different computer for agent control if it has a hot wallet.
+
+When I am ready, help me try Auto mode on one routine project task. Explain what the agent can do on its own and when it will ask me. Let me decide when to switch. If I later choose YOLO mode for unattended work, explain which approvals or limits it removes. Show me how to try it for one session on a separate development machine or virtual machine. Keep personal accounts and production keys off that machine.
 
 If I choose Herdr, read its installed guides. Use hc for agents and herdr-app for the window. Preserve existing sessions. Start one test agent in a clearly named tab. Add a test helper if I have a second provider. Show which machine each uses.
 
@@ -124,6 +132,12 @@ Work through the checklist in this guide. Record installed versions, skill revis
 ```
 
 Your agent should do the technical work. You should handle sign-in, purchases, access approval, and product decisions. You can keep asking it, "Explain that more simply."
+
+### Go from a walkthrough to autonomous work
+
+1. **Walk through one small task.** Ask the agent to explain the commands and approval prompts as you go. Check the result together. Find out how to stop the session and restore its permissions.
+2. **Try Auto mode when you are ready.** Check what your tool calls this mode. For example, Codex can edit files and run commands in the project while asking before it acts outside its limits. Have it run tests, fix one failing test, then show the result. Check what it did before giving it a longer task. [Codex approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security)
+3. **Use YOLO mode for unattended work when you choose.** This is a common name for modes that skip approval prompts. Some also turn off the sandbox. A sandbox limits which files and other resources a program can reach. Without those limits, a bad command can change or delete unrelated files. Use a separate development machine or virtual machine with a test checkout and limited credentials. Try a short session first. Keep purchases, publishing, and account or security changes under your control. [Codex approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security)
 
 ## 2. What the pieces do
 
@@ -146,11 +160,30 @@ Your agent should do the technical work. You should handle sign-in, purchases, a
 
 Herdr's current desktop app uses `herdr-core`. The older Herdr TUI is a different runtime. Do not follow its install or migration instructions for a fresh setup. The current mobile app requires the new core. The Herdr project makes this app; it is separate from the model providers. [Herdr downloads](https://herdr.dev/download/), [core](https://herdr.dev/core/).
 
-Herdr is useful when you need one view of several projects, models, and machines. A single desktop coding app or Cursor can be simpler for one project. Matthew prefers Herdr for his larger workflow. This is a preference, not evidence that it always produces better code or fewer bugs.
+### Why use Herdr
+
+- **Talk to a small group of leads.** A lead can start specialized helpers and send them assignments through Herdr's agent-to-agent messaging. Helpers can send their results back with `hc send`. On a larger project, you might talk directly to one to three leads while they coordinate five to twenty helpers across research, design, implementation, tests, and review. Start with one agent. Add helpers when the work can run in parallel and your budget supports it. [Herdr Core](https://herdr.dev/core/)
+- **Keep working across devices.** A lead on your laptop can hand work to an agent on a connected machine. You can code locally, then check progress, give feedback, or send the next task from Herdr on your phone. If the laptop is shut down, the work can continue on an always-on cloud server or home computer. For example, start a test run before a flight and review the result from your phone in a rideshare when you have a connection. [Herdr mobile](https://herdr.dev/mobile/) · [Remote handoff](#22-plan-locally-then-hand-off-when-you-leave)
+- **Choose a window you enjoy using.** Change the layout, colors, and controls. Add a board if you like to see tasks in columns. Try a game-style layout if it makes agent activity easier to read. [Browse layout examples](#gallery-examples)
 
 ## 3. Start small and approve a budget
 
-This guide uses a small **calisthenics coach** as its example app. Matthew built one for his own training. It shows today's workout, a demo for each exercise, and numbered set slots. You tap a slot to mark that set done. It also tracks progress up skill ladders, for example from knee push-ups to one-arm push-ups. Build your own version, or another small app, with fake users. Avoid payments, trading, medical records, or access to your main email account for the first exercise.
+### Pick a first app
+
+Choose one thing you want the app to do. Use sample data until you can test and explain the result.
+
+| Idea | Small first version | What you can add later |
+| --- | --- | --- |
+| Personal habits tracker | Add a habit. Mark it complete today. View your week. | Reminders and a progress chart. |
+| Personal health tracker | Log meals, estimated calories, and workouts. View a sample blood panel. | Upload meal photos, exercise plans, lab results, and other records from your doctors or hospitals. |
+| Shopping bot | Save a concert, shoe, or clothing item. Test a release alert and a price-drop alert with sample listings. | Use approved retailer feeds for real alerts. Open the seller's checkout and confirm the purchase yourself. |
+| Social media analytics tool | Import a sample report and compare how posts performed. Write one draft. | Connect an account you manage. Review new posts before you schedule them. |
+| Personal finance tracker | Enter sample account and credit card balances. Show net worth and your mix of stocks, bonds, and cash. | Connect banks, credit cards, and brokerages for read-only balances. Add property values and crypto balances. Track net worth and investment performance over time. |
+| Podcast and video transcriber | Transcribe one clip you can use. Generate a summary with timestamps. | Search longer episodes, compare themes, and jump to key moments. |
+
+Use fake accounts and sample records for the first exercise.
+
+For the finance tracker, start by entering sample numbers yourself. Subtract debts, such as credit card balances, from assets to get net worth. Add read-only connections after the basic calculations work. To track property, enter an estimate and update it when it changes. To track crypto, enter a public wallet address or enter a balance by hand. Keep signing keys and recovery phrases out of the app.
 
 Start with one lead agent. Add a second model when you want an independent research report or code review. Use Google Antigravity for Gemini, Muse Code for Muse, and Grok Build for Grok. In Herdr, use the Antigravity terminal command, `agy`. Google lists Gemini 4 Hydrogen for the free plan and Gemini 4 Neon and Carbon for eligible paid plans. Check which models and limits your account includes before paying. [Google's models and plans](https://antigravity.google/pricing/)
 
@@ -177,7 +210,13 @@ Use multiple models to seek different evidence and challenge assumptions. Agreem
 
 Ask the setup agent to inspect first. It should not reinstall working tools, install two competing copies, or overwrite your existing settings. Use official downloads. A random package with a familiar name is not enough.
 
-Install what your first project needs on your laptop. One coding agent is enough to start. Repeat the relevant installs and sign-ins on the server if you add one later.
+Set up your accounts and command-line tools (CLIs) before you develop your first app. One coding agent is enough to start.
+
+1. Create or sign in to an account for each model provider you plan to use. [Create a GitHub account](https://github.com/signup) if you need one.
+2. Install the CLI for the coding tool you choose. Sign in to it with the provider's official flow.
+3. Install Git and the GitHub CLI. Run `gh auth login` and check the connection with `gh auth status`.
+
+Repeat the relevant installs and sign-ins on the server if you add one later.
 
 | Tool | Why you need it | Installation and sign-in check |
 | --- | --- | --- |
@@ -201,7 +240,7 @@ Ask the agent to make one harmless model call per chosen CLI. A successful insta
 
 ## 5. Set up browser access and prove it works
 
-Install current Google Chrome in a separate development profile. Keep banking, wallets, personal email, and password-manager sessions out of that profile. Browser control can act with the access of the signed-in browser.
+Start with a local test app and a separate browser session. Use Playwright or your agent's built-in browser. Add the official Chrome extension if you need an agent to use a tab where you are already signed in. Review [the access you grant](#how-matthew-decides-what-to-grant) first.
 
 ### Claude
 
@@ -215,19 +254,17 @@ Check the current desktop app's browser or Computer Use settings. Follow its off
 
 Herdr's UI has changed. The new core-based app and the old Herdr UI do not expose the same browser commands. In Matthew's checked desktop build, the command list does not expose the old `browser open` interface. Do not paste an old Herdr browser command into the new app and assume it works.
 
-Have the setup agent read `herdr-app --skill` and list `herdr-app commands`. If that installed version or an approved mod supports a browser preview, use its documented command and verify the page opened. Otherwise open the preview in Chrome with the supported extension. This is a valid setup, not a reason to install the old runtime.
+Have the setup agent read `herdr-app --skill` and list `herdr-app commands`. If that installed version or an approved mod supports a browser preview, use its documented command. Verify that the page opens. You can also use a test browser or Chrome with a supported extension.
 
 For each UI review:
 
 1. Ask the agent to start the development server and report its URL.
 2. Open that URL in the supported browser. `localhost` means the machine where the browser runs. A server on the VPS may need an approved private port forward.
-3. For a new interface, ask for three or four clickable directions on a dev server. Decide whether to compare the journey, the visual treatment, or both. Comment on the options and approve a revision before detailed implementation.
+3. For a new interface, ask for three to five clickable directions on a dev server. Decide whether to compare the journey, the visual treatment, or both. Comment on the options and approve a revision before detailed implementation.
 4. Have the browser agent click controls, fill forms with dummy data, reload, and verify the saved result.
 5. Test desktop and phone layouts at 1440 px and 390 px. Check keyboard access, errors, empty pages, and loading states.
 6. Identify the element, the problem, and the change you want. Send a page annotation, a written note, or [a screenshot or recording](#give-feedback-with-a-screenshot-or-recording).
 7. Ask the agent to revise the page. Have it test the new build and show the result.
-
-Do not claim browser control is working until an agent has actually clicked and verified a harmless test. Current Chrome extensions and their native bridges can have broad account access. Grant the intended development profile and sites only.
 
 ### Permissions for browser, files, and desktop control
 
@@ -241,6 +278,24 @@ Do not claim browser control is working until an agent has actually clicked and 
 Browser site access, project read or write access, and desktop control are separate grants. In the core-based Herdr app, Herdr Core runs terminal commands. On Mac, grant terminal permissions to **Herdr Core.app** when macOS names it in the prompt. Run `hc --skill` to check the behavior of your installed version. A remote terminal uses that machine's tools and file permissions.
 
 For a harmless desktop test, open a blank document in a local text editor. Ask the agent to type a short test sentence and read it back. Save it to the test project only if you also want to check file access. [ChatGPT Computer Use](https://learn.chatgpt.com/docs/computer-use), [Apple folder permissions](https://support.apple.com/en-us/149699), [Windows file access](https://support.microsoft.com/en-us/windows/privacy/windows-file-system-access-and-privacy), [Windows UAC](https://learn.microsoft.com/en-us/windows/security/identity-protection/user-account-control/how-user-account-control-works).
+
+### How Matthew decides what to grant
+
+Matthew grants browser or desktop control on machines he uses for development. It helps him test interfaces and see where a workflow breaks. He decides which accounts and files those machines can reach.
+
+**Keep agent control off computers that hold crypto hot wallets.** A hot wallet keeps signing keys on an internet-connected device. Use a separate computer or a hosted development workspace. Keep wallet software, recovery phrases, private keys, and signed-in crypto exchange accounts out of that environment. Desktop or terminal access can reach beyond a Chrome profile. Keep the wallet on a different device. [Investor.gov wallet guide](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/crypto-asset-custody-basics-retail-investors-investor-bulletin-0)
+
+| Option | What the agent can reach | How to limit access |
+| --- | --- | --- |
+| Playwright or an agent's test browser | The test app in a fresh session. | Start with a local URL and sample data. Keep real sign-ins out of the session. |
+| Claude in Chrome or the ChatGPT Chrome extension | Approved Chrome sites. The agent can use existing sign-ins in that profile. | Use a development profile. Approve each site you need. Keep your personal email, banking, and password manager out of the profile. [Claude permissions](https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide) · [ChatGPT browser controls](https://help.openai.com/en/articles/20001277-using-the-built-in-browser-in-the-chatgpt-desktop-app) |
+| Herdr and Herdr Core | Terminal commands and files on the machine where the agent runs, subject to that agent's permissions. Browser and desktop access come from tools you connect separately. | Limit the session to the project folder. Check the target machine before you start a remote agent. [Herdr Core](https://herdr.dev/core/) |
+| Desktop control, including OpenAI Skydive on eligible Macs | A supported tool can see what is on the screen and click or type in apps. Skydive can also use audio. | Use a dedicated development device or virtual machine. Approve only the access you need. Close unrelated apps and turn off notifications before sharing the screen. [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| SkyDeck.ai Pods | A hosted Linux development workspace and the data you put in it. | Use an approved pod with scoped repository access. Check the provider's retention and budget settings. Keep production keys and personal data off the pod. [SkyDeck Pods](https://docs.skydeck.ai/genstudio-workspace/pods/) |
+
+A page, email, or document can contain instructions that try to make an agent send data or click the wrong button. This is called **prompt injection**. Review the destination and what you will share before you approve an upload, message, or permission change. Let the agent prepare a draft. Complete sign-in, payments, and security changes yourself. On a work computer, ask your administrator which tools and accounts you can use. [Anthropic browser safety guide](https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely)
+
+When you finish, stop the session. Revoke site access in the browser tool and desktop access in the client or operating system. Disconnect machines or remove repository credentials that the remote agent no longer needs. Check what the provider stores from the session, including screenshots, before you use it with private data.
 
 ### Give feedback with a screenshot or recording
 
@@ -263,7 +318,7 @@ Record the app revision, route or screen, device or browser size, and what happe
 
 Do not assume that Grok, Muse, Antigravity, or a Codex CLI launched in Herdr can use a desktop app's browser bridge. The setup agent must verify each actual connection. Use official browser tools where available. Otherwise use an approved browser-testing tool with a separate test profile and dummy data. A VPS does not inherit the laptop's Chrome sessions.
 
-The browser check is simple: ask the agent to open your test app, open today's workout, tap set 1 of an exercise, and verify that the set is still done after reloading. Then ask it to test a phone-size screen. It should report which browser it controlled and provide a screenshot. Do not count reading HTML as a visual test. Do not expose a browser debugging port to the public internet.
+Ask the agent to test the main action in your app. For example, save a sample balance. Reload the page and check that the amount is still there. Repeat the test at phone size. Ask for the browser name and a screenshot. A visual test requires a rendered page. Keep the browser's debugging port private.
 
 You can always perform the steps yourself while an integration is unavailable.
 
@@ -300,7 +355,7 @@ Use the Files and Changes controls in the tab bar or ask the agent to enable the
 You do not need to learn every command. Say:
 
 ```text
-Create a workspace for my calisthenics coach. Keep this agent as the lead. Open a fresh reviewer in its own tab. Name each tab by feature, role, provider, and model. Have the reviewer report back here. Preserve my other projects and agents.
+Create a workspace for the starter app I chose. Keep this agent as the lead. Open a fresh reviewer in its own tab. Name each tab by feature, role, provider, and model. Have the reviewer report back here. Preserve my other projects and agents.
 ```
 
 Agents can exchange messages through the core. Their conversations are still separate. They do not share perfect memory. Keep decisions, plans, tests, and handoffs in files. A message from another agent is evidence to assess, not automatic permission to change your system.
@@ -310,6 +365,31 @@ Closing the desktop window is different from stopping the core. Closing the lapt
 ## 7. Choose a layout and theme
 
 A **layout** changes where projects, tabs, and controls appear. A **theme** changes colors and fonts. Some gallery entries include executable mods. They can read files, run commands, or contact services. A theme JSON file is not the same as a JavaScript mod.
+
+### Gallery examples
+
+Pick a full window layout or a mod that adds a panel or control. Open any entry to see its preview and setup instructions. [Browse the Herdr Gallery](https://herdr.dev/gallery/)
+
+| Example | What to look for |
+| --- | --- |
+| [Agent Board](https://herdr.dev/layouts/Jameson13B/herdr-agent-board/) | Agents appear as cards in status columns. If you know Trello, the layout will feel familiar. Select a card to open its agent. |
+| [Mission Control Jira](https://herdr.dev/mods/CiprianSpiridon/herdr-mission-control--mission-control-jira/) | See project issues in To do, In progress, and Done. Open the source issue from its card. |
+| [Pixel HQ](https://herdr.dev/layouts/bnhan2710/pixel-hq/) | See agents at desks in a pixel-art office. Their activity shows who is working and who needs you. |
+| [World of Codecraft](https://herdr.dev/layouts/kevinpardo/world-of-codecraft/) | See agents in a fantasy village next to the live terminal. |
+| [Herdr Sim](https://herdr.dev/layouts/wobsoriano/herdr-sim/) | Open an iOS simulator or Android emulator beside your agents. |
+
+<p>
+  <a href="https://herdr.dev/layouts/Jameson13B/herdr-agent-board/"><img src="https://assets.herdr.dev/previews/ad59d7da4cc3aaf0d0aafe830f0d32fba4be5df622928348c565b680912cf66c.png" width="330" alt="Agent Board. Four Kanban columns show which agents are idle, working, need attention, or finished."></a>
+  <a href="https://herdr.dev/mods/CiprianSpiridon/herdr-mission-control--mission-control-jira/"><img src="https://assets.herdr.dev/previews/b8abf3812cf52c779a097f2e3cd808295ab4271f7f28ac6047820ce0a422fd9a.png" width="330" alt="Mission Control Jira. Jira issues in To do, In progress, and Done columns in a Herdr window."></a>
+  <a href="https://herdr.dev/layouts/wobsoriano/herdr-sim/"><img src="https://assets.herdr.dev/previews/8a579a501598de71da634a72d3efe291abf96e697617b6bf5048b7525a883da0.png" width="330" alt="Herdr Sim. A live phone simulator is open beside the agent terminals."></a>
+</p>
+
+<p>
+  <a href="https://herdr.dev/layouts/bnhan2710/pixel-hq/"><img src="https://raw.githubusercontent.com/bnhan2710/pixel-hq/a9132ba015dbce6395c325535cbd1c0c8b44835d/screenshot.png" width="330" alt="Pixel HQ. Agents at pixel-art desks beside four terminal panes."></a>
+  <a href="https://herdr.dev/layouts/kevinpardo/world-of-codecraft/"><img src="https://assets.herdr.dev/previews/d65652f7b7c3f28d49956f1a7994586ac3fd59a90242447ccae0e7df03637485.png" width="330" alt="World of Codecraft. A fantasy village and quest list above a live coding terminal."></a>
+</p>
+
+### Set up a layout
 
 Matthew currently uses **Agent Deck** in dark mode. His recommended starting look is Agent Deck with the default palette. He has also saved the Glass palette on the stock layout. These are separate choices: the layout arranges the window; the palette changes its colors. Agent Deck is different from the gallery entry named Agent Traffic Control.
 
@@ -430,7 +510,7 @@ For repo instructions, add the real build, test, and lint commands. Explain the 
 
 ## 11. Use this development sequence
 
-![Open Herdr, create a workspace and repository, and choose a lead. Approve the research or product spec. Implement Feature uses optional helpers, then runs review and checks before a GitHub pull request.](assets/idea-to-release.svg)
+[![Open Herdr, create a workspace and repository, and choose a lead. Approve the research or product spec. Implement Feature uses optional helpers, then runs review and checks before a GitHub pull request.](assets/idea-to-release.svg)](assets/idea-to-release.svg)
 
 When you approve a research decision or product spec, tell the lead if it can begin the build. It passes the exact approved file to `/implement-feature`. You can say, "I approve this spec. Start implementation and open the PR for manual merge."
 
@@ -443,19 +523,21 @@ When you approve a research decision or product spec, tell the lead if it can be
 | Independent review | What did the builders miss? | Verified findings about the exact change. |
 | PR and release | Is this ready to combine and publish? | The reviewed PR, passing checks, and the merge and closeout status. |
 
-Research identifies possible ingredients. The product spec selects the meal. The engineering plan gives the cooking steps and their order. You still choose what you want to serve.
+In the restaurant example, research tells you what people want for lunch. The product spec sets the first menu and pickup experience. The engineering plan assigns the work and states how to test the first service.
 
 ### Research with independent models
+
+Run `/herdr-research` once for an independent panel. Each worker uses `/feature-research` to write its own report. The lead verifies the reports and uses `/research-synthesis` to produce one recommendation. Call `/feature-research` directly for a solo report, or `/research-synthesis` to compare reports you already have.
 
 Useful prompts include: "Could this idea work?", "Which existing tools should we use?", "What does this public GitHub project do?", and "What can we learn from a competitor's public product?" Respect licenses, private data, and intellectual property. Do not copy proprietary code or evade access controls.
 
 Say:
 
 ```text
-Use /herdr-research calisthenics-coach. Research options for a simple calisthenics coaching app for me and my friends. Use Standard depth. First ask only questions that change the decision. Keep this agent as lead. Start fresh available models in separate visible tabs. Give every worker the same full question, constraints, and sources. Save the reports in this project's docs/work/calisthenics-coach/research folder. Verify the evidence, compare disagreements, and recommend the best option. Do not implement yet.
+Use /herdr-research shopping-alerts. Compare approved data feeds for release and price-drop alerts. Use Standard depth. First ask only questions that change the decision. Keep this agent as lead. Start fresh available models in separate visible tabs. Give every worker the same full question, constraints, and sources. Save the reports in this project's docs/work/shopping-alerts/research folder. Verify the evidence, compare disagreements, and recommend the best option. Do not implement yet.
 ```
 
-![Example panel with five providers. Herdr Research gives the same brief to each available worker. The lead verifies the reports and writes one cited recommendation.](assets/herdr-research-fanout.svg)
+[![Example panel with five providers. Herdr Research gives the same brief to each available worker. The lead verifies the reports and writes one cited recommendation.](assets/herdr-research-fanout.svg)](assets/herdr-research-fanout.svg)
 
 Matthew's usual roster is Claude in Claude Code, GPT in Codex, Grok in Grok Build, Muse in Muse Code, and Gemini in Antigravity. Each model runs in its own CLI. Two available models can still be useful. Record actual model identities and missing coverage. Each worker independently researches the full question. The lead coordinates and verifies material claims. It is not another independent vote.
 
@@ -463,13 +545,13 @@ The lead must defend its recommendation. It can reject the majority if a stronge
 
 #### Example: the models disagree (made-up)
 
-This example is invented to show the pattern. The question was: "Where should the calisthenics coach store its exercise demo videos?"
+Suppose you build the podcast and video transcriber. You ask, "Where should the app store short clips that users upload?"
 
 | Worker | Recommendation | What the lead found |
 | --- | --- | --- |
 | Claude | Cloudflare R2 for the clips, Cloudflare Stream for long videos. | Sources check out. Accepted. |
 | Codex | Cloudflare R2 only. Short clips do not need streaming. | Correct for clips under one minute. Accepted. |
-| Grok | Embed YouTube videos. It is free. | Rejected. Embeds show ads, need a connection at the gym, and can disappear when the creator removes them. |
+| Grok | Embed YouTube videos. It is free. | Rejected. An embed does not give the app the uploaded file it needs to make a transcript. |
 | Muse | Save the files on the Render server disk. | Rejected. By default, a Render service's filesystem is temporary. A deploy can delete the files. |
 | Gemini | Amazon S3. | Valid. It costs more for downloads than R2 for this use. Kept as the alternative. |
 
@@ -479,36 +561,74 @@ Read at least the executive summary, comparison, recommendation, security limits
 
 ### Product spec and design
 
-Use `/product-spec` when the intended users, behavior, or priorities are still unclear. The interview should settle what is in this version, what is excluded, and what success means. If that is already clear, proceed to planning.
+Use `/product-spec` when the users, behavior, or priorities are unclear. Agree on the scope and what success looks like. For an interface, ask whether to compare user journeys, visual treatments, or both. Go to planning when these decisions are clear.
 
 For a UI, use Impeccable to make mockups before agents build many pages. Then use it again to clean up the finished pages.
 
-![Impeccable before code: context, direction cards, and a locked direction. After the build: audit, critique, polish, and delight.](assets/impeccable-loop.svg)
+[![Impeccable before code: context, direction cards, and a locked direction. After the build: audit, critique, polish, and delight.](assets/impeccable-loop.svg)](assets/impeccable-loop.svg)
 
-An example for the calisthenics coach, based on Impeccable 4.8.2:
+1. Run `/impeccable init`. Describe your users, the action they need to take, and the tone. Impeccable saves the context in `PRODUCT.md`.
+2. Ask for three or four different design directions for the same task. Ask for a clickable preview of each direction on a development server.
+3. Try each preview. Name the direction and the step when you give feedback. Ask for another round if none fits.
+4. Approve one revised direction. Link it from the plan. After the frontend connects to the API, test the same steps against the approved preview.
 
-1. Run `/impeccable init`. It asks about your users, brand, and tone. It saves the answers in `PRODUCT.md`.
-2. Ask for a screen, for example `/impeccable design the Today screen`. Impeccable "rolls" design directions, like dealing cards. The roll keeps each run from landing on the same default look. A decision page in the browser shows the cards:
-   - **The roll**: the direction that the dice put first.
-   - **Challengers**: directions from other design worlds. Impeccable rates each challenger against the roll. A weaker challenger can still lend one strength to the roll.
-   - **Impeccable's pick**: its own top choice, when that differs from the roll.
-   - **The category standard**: the usual look for this type of app, done well. Choose it when a familiar look is what you want.
-3. If no card fits, re-roll. Ask for plain (a new hand), safer (more familiar), or bolder (less familiar). You can add a one-line steer, such as "warmer and less corporate."
-4. Lock one card. If image generation is available, the card has a mockup image. If not, it has an HTML sketch of the first screen. The locked card guides the build.
-5. Review the locked direction at desktop and phone sizes before agents build the pages.
+These examples compare two concepts for each app. Each concept has three full pages with sample data. Open a preview, then select the image to see it at full size.
 
-This is a real roll for the calisthenics coach Today screen:
+#### Shopping alerts
 
-![The Impeccable decision page for the calisthenics coach: Route Topo is the roll, Gym Floor Blue is Impeccable's pick, Transit Diagram and Streaming Wall are challengers, and the category standard is on the right. Safer hand, Re-roll, and Bolder hand are at the bottom.](assets/impeccable-picker.jpg)
+Compare how a shopper finds a price drop, checks other sellers, and edits the alert.
 
-- **The roll** dealt Route Topo. Each skill ladder is drawn as a climbing route, and each exercise is a pitch.
-- **Impeccable's pick** was Gym Floor Blue: dark cards and one blue for every action. Its risk line says it is the familiar choice.
-- **Two challengers** were competitive: Transit Diagram, where each ladder is a colored metro line, and Streaming Wall, where demos are poster tiles.
-- **Four challengers** were declined. Two still improved the roll: every ladder step shows its demo at the same scale, and hairline rules separate set rows.
-- **The category standard** is the usual white workout list with a blue button.
-- **The bar at the bottom** takes a one-line steer and offers a safer hand, a re-roll, or a bolder hand.
+<details>
+<summary>Market journal · 3 pages</summary>
 
-Each card shows a sketch of the phone screen because this run had no image generation. With image generation, each card shows a full mockup image. Click **Build this** on the card you want.
+[![A photo-led watchlist, price and seller detail, and alert settings.](assets/impeccable-shopping-market.jpg)](assets/impeccable-shopping-market.jpg)
+
+</details>
+
+<details>
+<summary>Release desk · 3 pages</summary>
+
+[![A release calendar and watchlist, a price history, and alert settings.](assets/impeccable-shopping-release.jpg)](assets/impeccable-shopping-release.jpg)
+
+</details>
+
+#### Personal workout
+
+Compare how a person plans the week, logs a set, and reads progress between sessions.
+
+<details>
+<summary>Session guide · 3 pages</summary>
+
+[![The week plan, a set entry form, and a progress report.](assets/impeccable-workout-field.jpg)](assets/impeccable-workout-field.jpg)
+
+</details>
+
+<details>
+<summary>Training console · 3 pages</summary>
+
+[![The training calendar, a session log with all five exercises, and recent working sets.](assets/impeccable-workout-split.jpg)](assets/impeccable-workout-split.jpg)
+
+</details>
+
+#### Personal finance
+
+Compare two views of the same sample accounts. Each includes net worth, allocation by asset type, and a record of where the balances came from.
+
+<details>
+<summary>Monthly statement · 3 pages</summary>
+
+[![A net worth statement, holdings by type, and linked or manual account balances.](assets/impeccable-finance-statement.jpg)](assets/impeccable-finance-statement.jpg)
+
+</details>
+
+<details>
+<summary>Portfolio desk · 3 pages</summary>
+
+[![A net worth trend, allocation and position details, and a list of account sources.](assets/impeccable-finance-signal.jpg)](assets/impeccable-finance-signal.jpg)
+
+</details>
+
+Photo sources for the shopping and workout previews. [Running shoe](https://images.unsplash.com/photo-1542291026-7eec264c27ff) · [Concert](https://images.unsplash.com/photo-1506157786151-b8491531f063) · [Gym](https://images.unsplash.com/photo-1534438327276-14e5300c3a48)
 
 After the pages work, use Impeccable to clean them up:
 
@@ -535,7 +655,7 @@ Read the plan. For a risky change, ask a fresh agent to find missing requirement
 
 ## 12. Build with one to five agents
 
-Use [`/implement-feature`](../../skills/implement-feature/SKILL.md) for coordinated planning, implementation, and review. The lead uses one CE plan for work that ships together. For an unsettled interface, the frontend worker hosts clickable alternatives while the lead plans the backend. Try the options, give feedback by variant and step, and approve one revised version. The lead links that version and its checks in the plan. After integration, run the same journey against the real API and compare it with the approved version.
+Use [`/implement-feature`](../../skills/implement-feature/SKILL.md) for coordinated planning, implementation, and review. The lead uses one CE plan for work that ships together. For an unsettled interface, the frontend worker hosts three to five clickable alternatives on a development server. The lead can plan the backend in parallel. Try the options, give feedback by variant and step, and approve one revised version. The lead links that version and its checks in the plan. After integration, run the same journey against the real API and compare it with the approved version.
 
 You can use the Herdr research and review skills with the providers you already have. A missing CLI or login reduces panel coverage. With no usable worker, the skill reports the solo research or alternate review path. Ask the lead to keep the worker tabs if you need the conversations for follow-up.
 
@@ -569,16 +689,16 @@ An agent can start helpers and receive reports even when they use different mode
 
 You do not need to become a programmer first. You do need enough understanding to ask whether the app does what you intended.
 
-| Concept | Example in the calisthenics coach |
+| Concept | Plain meaning |
 | --- | --- |
-| Client or frontend | The page or mobile screen the person uses. It shows today's exercises and the set slots. |
+| Client or frontend | The page or mobile screen the person uses. For example, it shows your account balances. |
 | Server or backend | Code that checks identity, enforces rules, and saves data. It runs on your host. |
-| API | A defined way for programs to request actions or data. A screen can call an API to record a completed set. An agent can later call the same API. |
+| API | A defined way for programs to request actions or data. A screen can call an API to save a balance. An agent can later call the same API. |
 | Request and response | The client sends a small data package, often JSON. The server returns a result or an error. |
 | Database | Persistent storage for structured records. A process's RAM and temporary files are not a reliable database. |
-| Data model | The important entities and their relationships: a User has a Plan; a Plan has Sessions; a Session has Exercises; each completed set is a Set log. |
-| Schema | The exact allowed structure: a set log needs an exercise ID, a set number, and a date. A database schema also defines tables, fields, and constraints. |
-| Model in application code | A representation of data such as a `SetLog`. This use of "model" differs from an AI model. |
+| Data model | The main records and how they relate. A user can track several accounts. Each account can have balances for several dates. |
+| Schema | The required structure of the data. A balance needs an account, an amount, a currency, and a date. |
+| Model in application code | A representation of data such as a `AccountBalance`. This use of "model" differs from an AI model. |
 | Migration | A controlled change to the database schema. It may affect existing records. |
 | Separation of concerns | Keep presentation, business rules, storage, and external integrations in clear parts. |
 | MVC | Model-view-controller: one way to separate data, presentation, and request handling. Modern stacks can use different names for similar responsibilities. |
@@ -586,23 +706,25 @@ You do not need to become a programmer first. You do need enough understanding t
 
 The frontend can do calculations and immediate input checks. The backend must still check permissions and validate important data. Anyone can modify a browser request. Hiding a button does not secure an API.
 
-Ask Diagram Design to show which data moves between the client, API, and database. Ask it to label who owns each record and which actions trigger writes. In the calisthenics coach, one user must not be able to fetch another user's workout logs by changing an ID.
+Ask Diagram Design to show which data moves between the client, API, and database. Ask it to label who owns each record and which actions trigger writes. A finance tracker must check that you own an account record before it returns or changes a balance.
 
 ### APIs, CLIs, and MCP use the same application rules
 
-If you use FastAPI, it can describe request and response schemas and publish an OpenAPI specification. That gives a CLI or another client a documented contract. A **CLI** can turn a task such as recording a completed set into a command. An **MCP server** exposes selected tools through Model Context Protocol so a compatible agent can call them.
+If you use FastAPI, it can describe request and response schemas and publish an OpenAPI specification. That gives a CLI or another client a documented contract. A **CLI** can turn a task such as saving a balance into a command. An **MCP server** exposes selected tools through Model Context Protocol so a compatible agent can call them.
 
 These interfaces should share the same application rules or call the same authorized API. They should not implement three different versions of the business logic. Stable operation names and typed payloads make integration easier. FastAPI does not automatically create a safe CLI or MCP server. Each still needs authentication, per-user authorization, validation, error handling, and tests. Do not expose every API operation as an agent tool by default. [FastAPI features](https://fastapi.tiangolo.com/features/).
 
-To use Matthew's web app setup, give your coding agent the [public Agentic App Bootstrap](https://github.com/matthewliu/matt-agentic-app-bootstrap) and ask it to follow the local setup in the README. The bootstrap creates starter files for the web app, the API, and tools that let agents use the API. Try the app on your computer before you set up GitHub or hosting.
+To use Matthew's web app setup, give your coding agent the [public Agentic App Bootstrap](https://github.com/matthewliu/matt-agentic-app-bootstrap) and ask it to follow the local setup in the README. The bootstrap creates starter files for the web app, the API, and tools that let agents use the API. Try the app on your computer before you create its GitHub repository or configure hosting.
 
 ### Matthew's usual stack
 
-This is Matthew's preference, not a requirement. You do not have to use Python or FastAPI. He uses them because he knows them well and can build fast with them. Agents can build in most mainstream languages. Choose the stack that fits your product, your skills, and your host.
+A **stack** is the set of languages, frameworks, and services an app uses. Matthew prefers Python with FastAPI for the server and React for web interfaces, including on phones. Agentic App Bootstrap gives you starter files for that web stack, with React as an option. When a project needs a native phone app, Matthew often starts with React Native.
+
+Choose the stack that fits your product and team. You can use the same skills to research, plan, build, and review an app in another stack. Give the agent your project's build and test commands so it can adapt the examples.
 
 - **Python** for backend code. Matthew values its development speed and library support. Rust, Go, and TypeScript can also fit. Choose based on the product, team, hosting, and dependencies.
 - **FastAPI** for a documented, API-first backend. Typed request models can make later agent integrations easier. They do not supply authorization automatically.
-- **PostgreSQL** is Matthew's preferred database. Use it for the main records, such as users, workout plans, and set logs. Keep development, preview, and production data separate.
+- **PostgreSQL** is Matthew's preferred database. Use it for the main records, such as users, accounts, and balances. Keep development, preview, and production data separate.
 - **Cloudflare** for static files such as images and videos. Matthew prefers [Cloudflare R2](https://developers.cloudflare.com/r2/) to store files. [Cloudflare Images](https://developers.cloudflare.com/images/) and [Cloudflare Stream](https://developers.cloudflare.com/stream/) can resize images and stream video. Alternatives include [Amazon S3](https://aws.amazon.com/s3/), Google Cloud Storage, and your host's own storage. Keep large files in file storage, not in the database. Save each file's address in the database.
 - **React** for browser interfaces. JavaScript and TypeScript are useful for interaction, animations, and browser behavior. A full JavaScript stack is a valid alternative.
 - **React Native with React Native Web**, often using Expo, when a shared mobile and web codebase is justified. Some features still need platform-specific code, testing, and store releases. Discuss this before assuming a native app.
@@ -625,7 +747,7 @@ The activation command above is for a POSIX shell. Ask the agent for the correct
 
 ## 14. Use GitHub without losing your work
 
-![GitHub holds main and a feature branch. A pull request collects reviews from AI reviewers, Matthew, and a friend before the merge. On the laptop or VPS, each worktree folder holds one branch.](assets/github-flow.svg)
+[![GitHub holds main and a feature branch. A pull request collects reviews from AI reviewers, Matthew, and a friend before the merge. On the laptop or VPS, each worktree folder holds one branch.](assets/github-flow.svg)](assets/github-flow.svg)
 
 **Git** tracks code versions on a computer. **GitHub** stores repositories online and adds collaboration, review, and automation. A **repository**, or repo, is the project's tracked files and history. Private repos still need careful credential handling.
 
@@ -651,19 +773,19 @@ Your app should live in your own repo. Matthew is happy to help and can be invit
 
 After `/ce-work`, use **Herdr code review**, not Herdr research, to examine the implementation. Keep CE's required checks. If the workflow must review before publication, have an outer lead use CE's supported `mode:return-to-caller`, then own review and delivery. Do not silently bypass CE's review requirements.
 
-![Example panel with five providers. Herdr Code Review gives the same completed change to each available reviewer. The lead verifies the findings and retests accepted fixes.](assets/herdr-code-review-fanout.svg)
+[![Example panel with five providers. Herdr Code Review gives the same completed change to each available reviewer. The lead verifies the findings and retests accepted fixes.](assets/herdr-code-review-fanout.svg)](assets/herdr-code-review-fanout.svg)
 
 The personal defaults can start `/herdr-code-review` automatically after CE work. Fresh models receive the same change, requirements, and test evidence. They report independently. The lead verifies findings, applies accepted fixes within its authority, and tests the changed result. It does not count the builder's own confidence as an independent review.
 
 #### Example: the reviewers disagree (made-up)
 
-This example is invented to show the pattern. The change was "tap a set slot to mark it done."
+Suppose the shopping app adds a button to save a price alert.
 
 | Reviewer | Finding | What the lead did |
 | --- | --- | --- |
-| Codex | Any signed-in user can mark another user's set by changing the ID in the request. | Wrote a test that tries it. The test failed. Fixed the server check. Accepted. |
-| Claude | The slot turns blue before the server saves. A failed save leaves the wrong state. | Accepted. The slot now changes only after the save succeeds. |
-| Gemini | A fast double tap can save the same set twice. | Grok said this cannot happen. The lead wrote a double-tap test. It saved twice. Accepted. |
+| Codex | A signed-in user can change another user's price alert. | Wrote a test that tries it. The test failed. Fixed the server check. Accepted. |
+| Claude | The alert appears active before the server saves it. A failed save leaves the wrong state. | Accepted. The screen now updates after the save succeeds. |
+| Gemini | A double tap can create duplicate alerts. | Grok said this cannot happen. The lead wrote a double-tap test. It saved twice. Accepted. |
 | Grok | Move the app to a different database. | Rejected. Out of scope for this change. |
 | Muse | Rename a variable. | Skipped. Style only. |
 
@@ -733,7 +855,7 @@ Matthew prefers ordinary product settings in a typed configuration module, a ver
 
 | Kind of value | Example | Usual place |
 | --- | --- | --- |
-| Product rule | Maximum saved workout plans on a free account. | A documented configuration module or database. |
+| Product rule | Maximum number of price alerts on a free account. | A documented configuration module or database. |
 | User preference | A user's chosen display units. | The user's database record. |
 | Deployment setting | The server's port or environment name. | Host settings or environment variables. |
 | Secret | A provider API key or database password. | Secret manager, provider settings, or a protected local `.env`. |
@@ -848,7 +970,7 @@ Keep the server's SSH key separate from laptop keys where possible. Do not mount
 
 **SSH** is an encrypted connection to another computer. It can provide terminal access and control. **Tailscale** builds a private network among your approved devices. That network is called a **tailnet**. A mesh network lets devices reach one another without putting every service on a public address.
 
-![The laptop, phone, and VPS join one tailnet and connect through encrypted tunnels. Tailscale's coordination server shares keys only. A relay carries traffic when a direct path is blocked. GitHub, AI providers, and Render stay on the public internet.](assets/tailscale-mesh.svg)
+[![The laptop, phone, and VPS join one tailnet and connect through encrypted tunnels. Tailscale's coordination service helps devices connect. A relay carries traffic when a direct path is blocked. GitHub, AI providers, and Render stay on the public internet.](assets/tailscale-mesh.svg)](assets/tailscale-mesh.svg)
 
 Tailscale provides encryption and access policy. Its normal service also uses a hosted account and coordination service. Some connections use encrypted relays when a direct connection is unavailable. It does not make your provider accounts or model calls self-hosted. Ask the agent to explain the actual path. [How Tailscale works](https://tailscale.com/how-it-works).
 
@@ -933,6 +1055,7 @@ You are ready to use this workflow when you can observe these results:
 - [ ] The machine for each agent is clear.
 - [ ] Skills are discoverable. Personal instructions use your identity and paths.
 - [ ] Browser control completes a dummy task, or the manual fallback is documented.
+- [ ] Any browser, file, or desktop access you chose has a recorded scope and a way to remove it.
 - [ ] Research is saved with sources. You have read the recommendation and limits.
 - [ ] The scope is approved. The plan has observable acceptance checks.
 - [ ] Each builder has its own branch and worktree. Combined tests pass.

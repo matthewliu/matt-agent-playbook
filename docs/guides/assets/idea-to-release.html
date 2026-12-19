@@ -4,42 +4,52 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Typical Herdr workflow</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&amp;family=IBM+Plex+Mono&amp;display=swap">
   <style>
     :root {
-      --paper: #f5f5f5;
-      --paper-2: #ececec;
-      --ink: #2d3142;
-      --muted: #4f5d75;
-      --accent: #2e5aa8;
-      --accent-tint: #e7edf7;
+      --paper: #131d2b;
+      --paper-2: #101927;
+      --ink: #eff4fb;
+      --muted: #aebcd0;
+      --accent: #69b2ff;
+      --accent-tint: #142a43;
     }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, sans-serif; }
+    body { margin: 0; color-scheme: dark; background: var(--paper); color: var(--ink); font-family: "Archivo", Arial, sans-serif; }
     .frame { max-width: 960px; margin: auto; overflow-x: auto; }
-    svg { display: block; width: 100%; min-width: 960px; }
+    .frame:focus-visible { outline: 2px solid #69b2ff; outline-offset: -2px; }
+    svg { display: block; width: 100%; min-width: 840px; height: auto; }
     .paper { fill: var(--paper); }
-    .start { fill: var(--paper-2); stroke: var(--muted); }
-    .step { fill: var(--paper); stroke: var(--muted); }
+    .start { fill: var(--paper-2); stroke: #586d88; }
+    .step { fill: var(--paper); stroke: #586d88; }
     .decision { fill: var(--paper-2); stroke: var(--ink); }
     .primary { fill: var(--accent-tint); stroke: var(--accent); stroke-width: 2; }
-    .line { fill: none; stroke: var(--muted); stroke-width: 2; }
+    .line { fill: none; stroke: #8197b5; stroke-width: 2; }
     .optional { stroke-dasharray: 6 4; }
-    .name { fill: var(--ink); font: 700 22px Arial, sans-serif; }
-    .side-name { fill: var(--ink); font: 700 18px Arial, sans-serif; }
-    .detail { fill: var(--muted); font: 16px Arial, sans-serif; }
-    .command { fill: var(--muted); font: 15px ui-monospace, monospace; }
-    .provider { fill: var(--ink); font: 14px Arial, sans-serif; }
+    .name { fill: var(--ink); font: 700 22px "Archivo", Arial, sans-serif; }
+    .side-name { fill: var(--ink); font: 700 18px "Archivo", Arial, sans-serif; }
+    .detail { fill: var(--muted); font: 16px "Archivo", Arial, sans-serif; }
+    .command { fill: var(--muted); font: 15px "IBM Plex Mono", ui-monospace, monospace; }
+    .provider { fill: var(--ink); font: 14px "Archivo", Arial, sans-serif; }
     .mark { color: var(--ink); }
-    .choice { fill: var(--ink); font: 700 13px Arial, sans-serif; letter-spacing: 1px; }
+    .choice { fill: var(--ink); font: 700 13px "Archivo", Arial, sans-serif; letter-spacing: 1px; }
   </style>
 </head>
 <body>
-  <main class="frame">
+  <main class="frame" tabindex="0" aria-label="Diagram. Scroll sideways on a small screen.">
     <svg xmlns="http://www.w3.org/2000/svg" width="960" height="704" viewBox="0 0 960 704" role="img" aria-labelledby="idea-to-release-title idea-to-release-desc">
       <title id="idea-to-release-title">Typical Herdr workflow</title>
       <desc id="idea-to-release-desc">In Herdr, choose a lead to research a feature with available Claude Code, Codex, Grok Build, Muse Code, and Gemini workers, implement approved requirements with optional frontend and setup helpers, and open a GitHub pull request after independent review, a security audit, and checks.</desc>
       <defs>
+        <linearGradient id="idea-to-release-canvas" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#152237"/>
+          <stop offset="57%" stop-color="#0b111d"/>
+          <stop offset="100%" stop-color="#080d16"/>
+        </linearGradient>
+        <pattern id="idea-to-release-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="0.75" fill="#293b53"/>
+        </pattern>
         <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0 0L10 5L0 10Z" fill="#4f5d75"/>
+          <path d="M0 0L10 5L0 10Z" fill="#8197b5"/>
         </marker>
         <!-- Provider marks from Lobe Icons static SVG 1.107.0.
           MIT License
@@ -70,7 +80,8 @@
         <symbol id="mark-muse" viewBox="0 0 24 24"><path fill="currentColor" d="M5.91 3.869C6.777 3.869 7.396 4.546 7.396 5.607 7.396 6.669 7.225 7.626 6.941 9.659 6.738 11.084 6.389 13.258 6.243 14.162 6.523 13.628 7.178 12.378 7.294 12.144 8.666 9.375 10.096 6.901 10.508 6.246 11.054 5.372 11.535 5.021 12.278 5.021 12.664 5.022 13.124 5.217 13.352 5.477 13.66 5.829 13.725 6.398 13.714 7.019 13.698 7.97 13.574 9.486 13.405 11.177 13.33 11.929 13.185 13.466 13.087 14.496 13.965 12.925 15.591 10.035 16.246 9.025 16.817 8.146 17.392 7.579 18.164 7.579 18.83 7.579 19.651 8.05 19.603 9.302 19.531 11.149 19.264 15.174 19.143 16.979 19.96 15.79 21.033 14.029 21.436 13.367 21.842 12.698 22.26 12.157 22.894 12.139 23.544 12.12 23.979 12.562 23.999 13.244 24.019 13.927 23.612 14.694 23.072 15.565 22.486 16.511 21.831 17.523 21.033 18.468 20.236 19.413 19.502 20.131 18.384 20.131 17.382 20.131 16.677 19.465 16.628 18.246 16.602 17.607 16.723 16.234 16.814 15.16 16.92 13.917 17.048 12.717 17.137 11.923 16.256 13.535 14.402 16.912 13.568 18.23 12.752 19.52 12.355 19.974 11.493 19.975 10.631 19.975 10.253 19.354 10.241 18.42 10.227 17.407 10.988 11.324 11.246 9.297 10.828 10.191 9.801 12.385 9.157 13.69 8.534 14.953 7.489 17.135 6.73 18.393 6.184 19.298 5.57 19.975 4.66 19.975 3.75 19.975 3.236 19.363 3.236 18.379 3.236 17.395 3.521 15.756 3.827 13.723 3.98 12.739 4.155 11.667 4.352 10.53 4.496 9.708 4.746 8.26 4.9 7.371 4.2 8.461 2.941 10.423 2.558 11.014 2.131 11.671 1.749 12.15 1.115 12.15 0.416 12.15 0 11.605 0 10.971 0 10.337 0.322 9.848 0.846 8.988 1.518 7.883 2.726 6.377 3.388 5.586 4.168 4.654 4.947 3.869 5.91 3.869Z"/></symbol>
         <symbol id="mark-gemini" viewBox="0 0 24 24"><path fill="currentColor" d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"/></symbol>
       </defs>
-      <rect width="960" height="704" class="paper"/>
+      <rect width="960" height="704" fill="url(#idea-to-release-canvas)"/>
+      <rect width="960" height="704" fill="url(#idea-to-release-grid)" aria-hidden="true"/>
       <g aria-hidden="true">
         <path class="line" d="M480 104V128" marker-end="url(#next)"/>
         <path class="line" d="M480 244V268" marker-end="url(#next)"/>
