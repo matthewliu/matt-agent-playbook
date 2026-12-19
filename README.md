@@ -74,6 +74,10 @@ This updates your account's global `AGENTS.md` and `CLAUDE.md` and saves backups
 
 Ask your coding agent to follow the current instructions for its tool. Start with [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin#install) for planning, implementation, and review. Add [Impeccable Design](https://github.com/pbakaus/impeccable#installation) for UI work. Use the tool-specific install when the publisher provides one. For skills that support a file-based install, follow your tool's import instructions and include the whole skill folder. For example, Muse Code accepts `muse skills install <skill-folder>`. Use a supported coding tool for any steps that require a missing plugin or hook.
 
+### Let your agent set it up
+
+Give this README and the beginner guide to a coding agent with terminal access on the machine where you plan to work. Ask it to summarize the setup, check your tools, run the installers you choose, and verify that the skills load. You can follow the guide yourself or let the agent run the commands. Complete sign-in and approve access when the tool asks. [Beginner guide and setup prompt](docs/guides/build-with-agents.md#1-give-this-prompt-to-your-setup-agent)
+
 ### Setup prompt for your agent
 
 > Check this project and which coding tool and machine this session uses. Install the playbook skills here. Follow the official instructions above to install Compound Engineering and Impeccable Design for this tool. Keep my existing skills. Ask me to complete any sign-in or hook approval. Reload skills as needed. Show where you found `implement-feature`, `ce-plan`, and `impeccable`. Try a read-only planning or design task to verify the relevant skills load. Tell me which step needs a different tool if any pack is unavailable.

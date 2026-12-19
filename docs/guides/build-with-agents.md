@@ -376,6 +376,13 @@ Pick a full window layout or a mod that adds a panel or control. Open any entry 
 | [Mission Control Jira](https://herdr.dev/mods/CiprianSpiridon/herdr-mission-control--mission-control-jira/) | See project issues in To do, In progress, and Done. Open the source issue from its card. |
 | [Pixel HQ](https://herdr.dev/layouts/bnhan2710/pixel-hq/) | See agents at desks in a pixel-art office. Their activity shows who is working and who needs you. |
 | [World of Codecraft](https://herdr.dev/layouts/kevinpardo/world-of-codecraft/) | See agents in a fantasy village next to the live terminal. |
+| [Herdr Sim](https://herdr.dev/layouts/wobsoriano/herdr-sim/) | Open an iOS simulator or Android emulator beside your agents. |
+
+<p>
+  <a href="https://herdr.dev/layouts/Jameson13B/herdr-agent-board/"><img src="https://assets.herdr.dev/previews/ad59d7da4cc3aaf0d0aafe830f0d32fba4be5df622928348c565b680912cf66c.png" width="330" alt="Agent Board. Four Kanban columns show which agents are idle, working, need attention, or finished."></a>
+  <a href="https://herdr.dev/mods/CiprianSpiridon/herdr-mission-control--mission-control-jira/"><img src="https://assets.herdr.dev/previews/b8abf3812cf52c779a097f2e3cd808295ab4271f7f28ac6047820ce0a422fd9a.png" width="330" alt="Mission Control Jira. Jira issues in To do, In progress, and Done columns in a Herdr window."></a>
+  <a href="https://herdr.dev/layouts/wobsoriano/herdr-sim/"><img src="https://assets.herdr.dev/previews/8a579a501598de71da634a72d3efe291abf96e697617b6bf5048b7525a883da0.png" width="330" alt="Herdr Sim. A live phone simulator is open beside the agent terminals."></a>
+</p>
 
 <p>
   <a href="https://herdr.dev/layouts/bnhan2710/pixel-hq/"><img src="https://raw.githubusercontent.com/bnhan2710/pixel-hq/a9132ba015dbce6395c325535cbd1c0c8b44835d/screenshot.png" width="330" alt="Pixel HQ. Agents at pixel-art desks beside four terminal panes."></a>
@@ -565,23 +572,63 @@ For a UI, use Impeccable to make mockups before agents build many pages. Then us
 3. Try each preview. Name the direction and the step when you give feedback. Ask for another round if none fits.
 4. Approve one revised direction. Link it from the plan. After the frontend connects to the API, test the same steps against the approved preview.
 
+These examples compare two concepts for each app. Each concept has three full pages with sample data. Open a preview, then select the image to see it at full size.
+
 #### Shopping alerts
 
-Try a watchlist that puts price changes first, a release board that puts dates first, or one screen that puts the next drop first.
+Compare how a shopper finds a price drop, checks other sellers, and edits the alert.
 
-[![Shopping alerts design directions. A light watchlist has price rows. A dark release board has a calendar. A blue drop screen puts the next release first.](assets/impeccable-shopping-directions.png)](assets/impeccable-shopping-directions.png)
+<details>
+<summary>Market journal · 3 pages</summary>
+
+[![A photo-led watchlist, price and seller detail, and alert settings.](assets/impeccable-shopping-market.jpg)](assets/impeccable-shopping-market.jpg)
+
+</details>
+
+<details>
+<summary>Release desk · 3 pages</summary>
+
+[![A release calendar and watchlist, a price history, and alert settings.](assets/impeccable-shopping-release.jpg)](assets/impeccable-shopping-release.jpg)
+
+</details>
 
 #### Personal workout
 
-Try a guided screen for the next exercise, a planner for the week, or a journal that shows what you finished.
+Compare how a person plans the week, logs a set, and reads progress between sessions.
 
-[![Personal workout design directions. A green session screen shows the next exercise. A dark week planner shows sessions by day. A paper-style journal shows completed workouts.](assets/impeccable-workout-directions.png)](assets/impeccable-workout-directions.png)
+<details>
+<summary>Session guide · 3 pages</summary>
+
+[![The week plan, a set entry form, and a progress report.](assets/impeccable-workout-field.jpg)](assets/impeccable-workout-field.jpg)
+
+</details>
+
+<details>
+<summary>Training console · 3 pages</summary>
+
+[![The training calendar, a session log with all five exercises, and recent working sets.](assets/impeccable-workout-split.jpg)](assets/impeccable-workout-split.jpg)
+
+</details>
 
 #### Personal finance
 
-Compare a net worth overview, a portfolio mix, and a balance sheet. Each uses the same sample total and the same split across stocks, bonds, and cash.
+Compare two views of the same sample accounts. Each includes net worth, allocation by asset type, and a record of where the balances came from.
 
-[![Personal finance design directions. A net worth overview shows a trend. A dark portfolio shows the mix of stocks, bonds, and cash. A balance sheet lists balances by asset type.](assets/impeccable-finance-directions.png)](assets/impeccable-finance-directions.png)
+<details>
+<summary>Monthly statement · 3 pages</summary>
+
+[![A net worth statement, holdings by type, and linked or manual account balances.](assets/impeccable-finance-statement.jpg)](assets/impeccable-finance-statement.jpg)
+
+</details>
+
+<details>
+<summary>Portfolio desk · 3 pages</summary>
+
+[![A net worth trend, allocation and position details, and a list of account sources.](assets/impeccable-finance-signal.jpg)](assets/impeccable-finance-signal.jpg)
+
+</details>
+
+Photo sources for the shopping and workout previews. [Running shoe](https://images.unsplash.com/photo-1542291026-7eec264c27ff) · [Concert](https://images.unsplash.com/photo-1506157786151-b8491531f063) · [Gym](https://images.unsplash.com/photo-1534438327276-14e5300c3a48)
 
 After the pages work, use Impeccable to clean them up:
 
