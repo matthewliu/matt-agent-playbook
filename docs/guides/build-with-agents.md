@@ -41,6 +41,7 @@ A **skill** is a reusable set of instructions for an agent. These libraries give
 | [Cloudflare security audit](https://github.com/cloudflare/security-audit-skill) | Source and dependency security review. It does not certify the result as safe. | Review |
 | [Cloudflare Skills](https://github.com/cloudflare/skills#installing) | Build and deploy on Cloudflare Workers, the Agents SDK, and the wider Cloudflare platform. Its plugin also adds the Cloudflare MCP server. | Build, deploy |
 | [Agentic App Bootstrap](https://github.com/matthewliu/matt-agentic-app-bootstrap) | Creates the starter files for a new web app. Try it on your computer before you set up hosting. | Build |
+| [Agentic App Recipes](https://github.com/matthewliu/matt-agentic-app-recipes) | Adds features and a theme to a Bootstrap app: sign-in with an email code, email, Stripe, AI chat, error reporting, analytics, ready-made pages, and 20 themes. | Build |
 | [Herdr](https://herdr.dev/) | Not a skill. A desktop app and background service that shows and runs many agents across projects and machines. | Every step |
 
 [![Set up model and GitHub accounts and install the CLIs first. One herdr-research command runs feature-research in each worker and research-synthesis in the lead. Then approve scope, build, review, and release with Ship Feature.](assets/workflow-commands.svg)](assets/workflow-commands.svg)
@@ -709,6 +710,8 @@ If you use FastAPI, it can describe request and response schemas and publish an 
 These interfaces should share the same application rules or call the same authorized API. They should not implement three different versions of the business logic. Stable operation names and typed payloads make integration easier. FastAPI does not automatically create a safe CLI or MCP server. Each still needs authentication, per-user authorization, validation, error handling, and tests. Do not expose every API operation as an agent tool by default. [FastAPI features](https://fastapi.tiangolo.com/features/).
 
 To use Matthew's web app setup, give your coding agent the [public Agentic App Bootstrap](https://github.com/matthewliu/matt-agentic-app-bootstrap) and ask it to follow the local setup in the README. The bootstrap creates starter files for the web app, the API, and tools that let agents use the API. Try the app on your computer before you create its GitHub repository or configure hosting.
+
+To add a feature or a theme, give the agent the [Agentic App Recipes](https://github.com/matthewliu/matt-agentic-app-recipes) catalog and name the recipe. The catalog lists the accounts and costs for each recipe.
 
 ### Matthew's usual stack
 
