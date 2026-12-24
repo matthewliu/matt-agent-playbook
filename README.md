@@ -6,7 +6,8 @@ Build your first app with a coding agent. The playbook shows you what to ask the
 
 1. Pick one supported coding tool below. Open a session with access to your project.
 2. Give your agent the [setup prompt below](#setup-prompt-for-your-agent). Use the [step-by-step guide](docs/guides/build-with-agents.md) to choose a small first project and set it up.
-3. If you want a ready-made starting point for a new web app, use the public [Agentic App Bootstrap](https://github.com/matthewliu/matt-agentic-app-bootstrap). It creates a React web app and a Python server. It also gives agents an API, a way to use the app from code. Follow its [beginner guide](https://github.com/matthewliu/matt-agentic-app-bootstrap/blob/main/docs/beginner-guide.md). Use test data and try the app on your computer before you set up hosting.
+3. If you want a ready-made starting point for a new web app, use the public [Agentic App Bootstrap](https://github.com/matthewliu/matt-agentic-app-bootstrap). It creates an app that runs on the web, iOS, and Android, and a Python server. It also gives agents an API, a way to use the app from code. Follow its [beginner guide](https://github.com/matthewliu/matt-agentic-app-bootstrap/blob/main/docs/beginner-guide.md). Use test data and try the app on your computer before you set up hosting.
+4. To add a feature or a theme to that app, give your agent the [Agentic App Recipes](https://github.com/matthewliu/matt-agentic-app-recipes) catalog and name the recipe. Examples: sign-in with an email code, Stripe Checkout, AI chat, error reporting, and 20 themes.
 
 Start with one agent. [Herdr](https://herdr.dev/) is optional. It gives the lead and independent research or review agents one workspace.
 
