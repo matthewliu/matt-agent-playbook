@@ -36,6 +36,7 @@ A **skill** is a reusable set of instructions for an agent. These libraries give
 | --- | --- | --- |
 | [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin) | Plans, builds, reviews, and ships code. Commands include `/ce-brainstorm`, `/ce-plan`, `/ce-work`, `/ce-code-review`, and `/ce-commit-push-pr`. | Plan, build, review |
 | [Impeccable](https://github.com/pbakaus/impeccable) | Design. Makes mockup directions for you to choose from before code. After the build, `audit`, `polish`, and `delight` clean up the interface. | Scope, build, review |
+| [Refero](https://doc.refero.design/skill/overview) | Design research. Finds styles, screens, and flows from real products before you design. The skill works alone. Its MCP server needs a paid Refero plan. Use it for references, and use Impeccable for mockups and polish. | Scope |
 | [Matthew's public skills](https://github.com/matthewliu/matt-agent-playbook) | `/herdr-research`, `/herdr-code-review`, `/feature-research`, `/research-synthesis`, `/product-spec`, `/architecture-review`, `/security-audit`, and his engineering preferences. No invitation is needed. | Research, scope, review |
 | [Diagram Design](https://github.com/cathrynlavery/diagram-design) | System diagrams, data flows, data models, and charts. | Plan, documentation |
 | [Cloudflare security audit](https://github.com/cloudflare/security-audit-skill) | Source and dependency security review. It does not certify the result as safe. | Review |
