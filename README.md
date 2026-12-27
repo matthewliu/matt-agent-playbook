@@ -73,7 +73,7 @@ This updates your account's global `AGENTS.md` and `CLAUDE.md` and saves backups
 
 ## Install the companion skills
 
-Ask your coding agent to follow the current instructions for its tool. Start with [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin#install) for planning, implementation, and review. Add [Impeccable Design](https://github.com/pbakaus/impeccable#installation) for UI work. Use the tool-specific install when the publisher provides one. For skills that support a file-based install, follow your tool's import instructions and include the whole skill folder. For example, Muse Code accepts `muse skills install <skill-folder>`. Use a supported coding tool for any steps that require a missing plugin or hook.
+Ask your coding agent to follow the current instructions for its tool. Start with [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin#install) for planning, implementation, and review. Add [Impeccable Design](https://github.com/pbakaus/impeccable#installation) for UI work. Add [Refero](https://doc.refero.design/skill/overview) to find design references from real products. The `refero-design` skill works alone. Its [MCP server](https://doc.refero.design/mcp/getting-started) searches real styles, screens, and flows, and needs a paid Refero plan. The skill calls itself the default design skill. Tell your agent to use Refero for research and Impeccable for mockups and polish. Use the tool-specific install when the publisher provides one. For skills that support a file-based install, follow your tool's import instructions and include the whole skill folder. For example, Muse Code accepts `muse skills install <skill-folder>`. Use a supported coding tool for any steps that require a missing plugin or hook.
 
 ### Let your agent set it up
 
@@ -86,6 +86,7 @@ Give this README and the beginner guide to a coding agent with terminal access o
 ### Other sources
 
 - [Diagram Design](https://github.com/cathrynlavery/diagram-design)
+- [Refero](https://github.com/referodesign/refero_skill)
 - [Cloudflare security audit](https://github.com/cloudflare/security-audit-skill)
 - [Herdr](https://herdr.dev/)
 
