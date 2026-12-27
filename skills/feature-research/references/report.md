@@ -7,7 +7,7 @@ Keep decisions, models, diagrams, evidence, and handoff details in this one repo
 ```markdown
 # Research: <Feature name> - <Authoring model label>
 
-> <date> · Model: <model label; exact model ID when available; mark user-provided labels> · Depth: <Quick|Standard|Deep> · Constraints: <...>
+> <date> · Model: <model label; exact model ID when available; mark user-provided labels> · Depth: <Quick|Standard|Deep> · Constraints: <...> · Work folder: <only when the repo overrides docs/work: the folder and the file that sets it>
 
 ## Executive summary
 

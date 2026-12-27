@@ -82,6 +82,8 @@ The default path for each independent report is:
 
 `<output-root>/docs/work/<feature-slug>/research/<feature-slug>-<actual-model-slug>.md`
 
+If the target repo names another work folder, `feature-research` uses it in place of `docs/work`. Give workers the resolved folder as a path relative to the output root.
+
 Use the actual authoring model under `feature-research` rules. Preserve prior reports. A collision uses the next unused run suffix. Give each worker its output root before research starts. Resolve its filename when model identity is known. A temporary file is a draft, not a completed report.
 
 Use the report storage helper from `feature-research` when that installed version provides it. Require its write and check results. Otherwise follow that skill's exclusive-write and read-back rules. In both cases, the lead must verify the file on disk, its real path inside the agreed durable output root, its model and feature metadata, and its SHA-256 digest. Read the report before accepting it. The file must contain findings, sources, limits, and the required prose review. A completion message or pasted answer is insufficient.
