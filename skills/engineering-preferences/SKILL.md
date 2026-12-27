@@ -58,7 +58,11 @@ Security boundaries (auth, data access, API edges) stay explicit. Call them out 
 
 Build a clear API before a UI or an integration on top of it. Assume a human and another program will both call it. Prefer documented, predictable, typed payloads.
 
-For a web UI, put fonts, colors, spacing, radii, shadows, and motion in one token source so the visual language can change in one place. Use DESIGN.md and PRODUCT.md. If they are missing, prompt the user to create them with you. Mobile-responsive with desktop layout is the default.
+Design UI to be portable across web, iOS, and Android. Put fonts, colors, spacing, radii, shadows, and motion in one token source in code, documented in DESIGN.md, so the visual language can change in one place. Use one spacing scale. Do not add one-off style values outside the tokens. Use DESIGN.md and PRODUCT.md. If they are missing, prompt the user to create them with you. Mobile-responsive with desktop layout is the default.
+
+For a UI change, use Impeccable as the main design skill and Refero for real product references. Before the pull request, pass the `ui-design-gate` checks: Impeccable critique, audit, and polish, a clean Impeccable detector run on web UI, and mobile and desktop screenshots from a real browser or device in the pull request.
+
+Do not add interface copy, explanatory lines, taglines, or disclaimers that the user did not request.
 
 Ask before assuming a native client. React Native with React Native Web is the usual cross-platform starting point.
 

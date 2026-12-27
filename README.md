@@ -69,6 +69,7 @@ This updates your account's global `AGENTS.md` and `CLAUDE.md` and saves backups
 - `product-spec`: clarify product requirements before planning.
 - `architecture-review`: examine design boundaries, migrations, and failure modes.
 - `security-audit`: review security findings and report coverage limits.
+- [`ui-design-gate`](skills/ui-design-gate/SKILL.md) grounds a new UI surface or a redesign in real product references, builds it with Impeccable, and requires a detector and screenshot gate before the pull request. It works on web, iOS, and Android. [Inspiration sources](skills/ui-design-gate/references/inspiration-sources.md) lists Refero, Aura, Awesome DESIGN.md, Recent, landing.love, Awwwards, Codrops, 60fps, Spotted in Prod, Mobbin, Growth.Design, and six official design systems.
 - `engineering-preferences`: plain English, readable PRs, scope, tests, and approval boundaries.
 
 ## Install the companion skills
@@ -87,6 +88,7 @@ Give this README and the beginner guide to a coding agent with terminal access o
 
 - [Diagram Design](https://github.com/cathrynlavery/diagram-design)
 - [Refero](https://github.com/referodesign/refero_skill)
+- [Emil Kowalski's skills](https://github.com/emilkowalski/skills) for motion and interaction polish
 - [Cloudflare security audit](https://github.com/cloudflare/security-audit-skill)
 - [Herdr](https://herdr.dev/)
 
