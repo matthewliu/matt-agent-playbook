@@ -1,6 +1,6 @@
 # Frontend and prototype approval
 
-Start one frontend worker for a meaningful UI change. Give it the confirmed feature behavior, affected routes, visual context, and intended file scope. Give it a separate worktree when it will write in parallel with the backend. Have it check the app, component library, tokens, `DESIGN.md`, and `PRODUCT.md`. Follow Impeccable's workflow for new visual work or for an established design system. Use the existing components and design tokens. Follow the voice in `PRODUCT.md` for interface copy. Use existing application code as evidence when a design document is missing. Ask before creating a product vision document.
+Start one frontend worker for a meaningful UI change. Give it the confirmed feature behavior, affected routes, visual context, and intended file scope. Give it a separate worktree when it will write in parallel with the backend. Have it check the app, component library, tokens, `DESIGN.md`, and `PRODUCT.md`. Follow Impeccable's workflow for new visual work or for an established design system. Use the existing components and design tokens. Follow the voice in `PRODUCT.md` for interface copy. Use existing application code as evidence when a design document is missing. Ask before creating a product vision document. Follow [`ui-design-gate`](../../ui-design-gate/SKILL.md) for reference grounding and the pull request gate.
 
 ## Compare clickable alternatives
 
