@@ -34,7 +34,8 @@ Your durable report output root is <absolute-output-root>.
 Your feature slug is <feature-slug>.
 Identify your actual runtime model and version. Do not infer it from the CLI.
 Follow feature-research model naming and report storage rules.
-Save one research report under docs/work/<feature-slug>/research/ in that output root.
+Your work folder is <work-folder>, relative to the output root. The default is docs/work.
+Save one research report under <work-folder>/<feature-slug>/research/ in that output root.
 Preserve prior reports and use the next unused run suffix when needed.
 A temporary draft does not satisfy this task.
 Use diagram-design with its default style for any required diagrams,

@@ -91,7 +91,7 @@ Start every relevant lane at once. Ask each lane to use ASD-STE100-style plain E
 
 - Narrow lookups: read the local checkout, or use a GitHub read tool (code search, file contents, commits, pull requests).
 - Broad questions such as how something works or where it would integrate: hand a read-only investigation to a coding agent. Brief: "Investigate only. No commits, branches, or PRs. Answer: <questions>. Return a report citing file paths and line ranges, existing patterns, integration points, and constraints."
-- Check the relevant `docs/work/<feature-slug>/specs/`, legacy `specs/`, `docs/plans/`, `docs/solutions/`, ADRs, and READMEs for prior decisions.
+- Check the relevant `<work-root>/<feature-slug>/specs/`, legacy `specs/`, `docs/plans/`, `docs/solutions/`, ADRs, and READMEs for prior decisions.
 
 **Lane B: vendor docs and the web**
 
@@ -124,7 +124,7 @@ Cross-check the lanes. Where sources conflict, the newer primary source wins, an
 
 Use the repo that the feature belongs to as the target repo. Do not select a repo just because it contains this skill or was read as a source. If more than one target repo is possible, ask the user which one to use.
 
-Use `<repo-root>/docs/work/<feature-slug>/research/<feature-slug>-<model-slug>.md` as the final report path. Resolve `<repo-root>` from the target checkout or worktree, even when the current directory is nested. Do not write into another worktree or the main checkout by default. Reuse the feature's existing folder under `docs/work/`. Otherwise, use a lowercase kebab-case name for `<feature-slug>`. Resolve symlinks before checking that the default report path stays inside the target repo. Validate an explicit durable destination separately. It can be outside the repo, but it must not be temporary storage.
+Use `<work-root>/<feature-slug>/research/<feature-slug>-<model-slug>.md` as the final report path. The default `<work-root>` is `<repo-root>/docs/work`. If the target repo's `AGENTS.md` or `CLAUDE.md` names another folder for feature work, use that folder as `<work-root>`. Resolve a relative folder from `<repo-root>`. Record the override and the file that sets it in the report header. An explicit destination from the user takes priority over both folders. Resolve `<repo-root>` from the target checkout or worktree, even when the current directory is nested. Do not write into another worktree or the main checkout by default. Reuse the feature's existing folder under `<work-root>`. Otherwise, use a lowercase kebab-case name for `<feature-slug>`. Resolve symlinks before checking that the report path stays inside the target repo. This check applies to the default folder and to a folder that the repo names. Validate an explicit durable destination separately. It can be outside the repo, but it must not be temporary storage.
 
 Use the model that writes the final report as the authoring model. Prefer its display name and version from session or runtime metadata. If only the exact model ID is available, use that ID as the label. Reuse an earlier report's model label when its exact model ID matches. If no model identity is available, ask the user for a label and mark it as user-provided in the header. Do not infer the model from the host or invent a version. Form `<model-slug>` by lowercasing the label and replacing spaces and other punctuation with hyphens. Keep version dots. Remove leading and trailing hyphens. Do not include path separators. For example, a front-end redesign report written by Opus 5.5 is `front-end-redesign-opus-5.5.md`.
 
@@ -156,7 +156,7 @@ Check that the executive summary matches the detailed findings. Check diagram la
 
 Check that the document contains no Mermaid block. For each diagram, check that its `.html` source and its exported `.svg` exist next to the document, and that the embedded image link resolves. Export the `.svg` with the `diagram-design` export helper. Do not install an exporter for this check. If the helper cannot run, keep and link the `.html` source, and state that the `.svg` export is missing.
 
-After review, create the destination folder and save the edited report at the final path. Apply the rule against overwriting earlier reports. Only reviewed reports belong in `docs/work/<feature-slug>/research/`.
+After review, create the destination folder and save the edited report at the final path. Apply the rule against overwriting earlier reports. Only reviewed reports belong in `<work-root>/<feature-slug>/research/`.
 
 Read back the saved report from its durable path. Confirm that the review edits and all material findings are present. Send that one reviewed file to the user with a summary of 10 lines or fewer: the recommendation, the main findings, confidence, and the biggest open question.
 
@@ -164,4 +164,4 @@ If the user plans to build next, offer to feed the report into the product-spec 
 
 ## Done when
 
-Every research question has an answer or a stated gap. Every claim has a source and a date. One reviewed report is saved under the target repo's `docs/work/<feature-slug>/research/` or an explicit durable destination. A temporary draft does not satisfy this requirement. The filename and header identify the feature and authoring model. `/ce-noslop` edit mode has run on the saved report and delivery summary. Its edits have been applied. The edited report and summary have been checked against the research findings. The reviewed report has been delivered with its actual path.
+Every research question has an answer or a stated gap. Every claim has a source and a date. One reviewed report is saved under the target repo's `<work-root>/<feature-slug>/research/` or an explicit durable destination. A temporary draft does not satisfy this requirement. The filename and header identify the feature and authoring model. `/ce-noslop` edit mode has run on the saved report and delivery summary. Its edits have been applied. The edited report and summary have been checked against the research findings. The reviewed report has been delivered with its actual path.

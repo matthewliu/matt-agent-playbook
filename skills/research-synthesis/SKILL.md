@@ -41,9 +41,9 @@ Read private repos in place or through an authorized GitHub read tool. Do not cl
 
 Use the target repo, feature slug, question, and report paths already supplied. Read relevant project instructions and existing product, design, and decision documents. Do not select this skill's repo as the target just because it is open. Ask only when the target, feature, or decision remains ambiguous.
 
-Resolve the target checkout or worktree's repo root, even from a nested working directory. Do not switch to another checkout for output. Reuse the matching folder under `docs/work/`. Require `<feature-slug>` to match `^[a-z0-9]+(-[a-z0-9]+)*$`. Reject path separators, `.` and `..`. Ask for a valid slug if needed. Resolve symlinks before checking path boundaries.
+Resolve the target checkout or worktree's repo root, even from a nested working directory. Do not switch to another checkout for output. Use the work folder that `feature-research` resolves as `<work-root>`: `<repo-root>/docs/work/` by default, or the folder that the repo's `AGENTS.md` or `CLAUDE.md` names. Reuse the matching feature folder there. Require `<feature-slug>` to match `^[a-z0-9]+(-[a-z0-9]+)*$`. Reject path separators, `.` and `..`. Ask for a valid slug if needed. Resolve symlinks before checking path boundaries.
 
-Start in `<repo-root>/docs/work/<feature-slug>/research/`. Enumerate all candidate documents, including nested files. `rg --files --hidden --no-ignore <research-folder>` is one way to do this. Read documents with the appropriate reader for their format. Also inspect supplied paths and attachments. Search other named or clearly relevant repo documentation folders when needed. Keep that search bounded to the feature. Do not collect unrelated features merely because they mention the same tool.
+Start in `<work-root>/<feature-slug>/research/`. Enumerate all candidate documents, including nested files. `rg --files --hidden --no-ignore <research-folder>` is one way to do this. Read documents with the appropriate reader for their format. Also inspect supplied paths and attachments. Search other named or clearly relevant repo documentation folders when needed. Keep that search bounded to the feature. Do not collect unrelated features merely because they mention the same tool.
 
 Automatically discovered paths must stay inside the target repo after symlink resolution. Do not read a symlink that escapes it. An explicitly supplied outside path is a separate, authorized input. List skipped paths without exposing their contents.
 
@@ -117,7 +117,7 @@ Check that the document contains no Mermaid block. For each diagram, check that 
 
 Save the reviewed report at:
 
-`<repo-root>/docs/work/<feature-slug>/research/<feature-slug>-synthesis-<model-slug>.md`
+`<work-root>/<feature-slug>/research/<feature-slug>-synthesis-<model-slug>.md`
 
 Mark the report header with `Artifact: research-synthesis`. Include the feature, authoring model, exact model ID when available, and date. Keep input authors separate from the synthesis author.
 
