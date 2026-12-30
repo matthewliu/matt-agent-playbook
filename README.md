@@ -69,6 +69,8 @@ This updates your account's global `AGENTS.md` and `CLAUDE.md` and saves backups
 - `product-spec`: clarify product requirements before planning.
 - `architecture-review`: examine design boundaries, migrations, and failure modes.
 - `security-audit`: review security findings and report coverage limits.
+- `simplify-audit`: find code that can go or can be simpler, challenge each finding, and rank fix groups. It reports only.
+- `herdr-simplify-audit`: fresh models run the same simplify audit; other models challenge the findings, and the lead verifies them.
 - [`ui-design-gate`](skills/ui-design-gate/SKILL.md) grounds a new UI surface or a redesign in real product references, builds it with Impeccable, and requires a detector and screenshot gate before the pull request. It works on web, iOS, and Android. [Inspiration sources](skills/ui-design-gate/references/inspiration-sources.md) lists Refero, Aura, Awesome DESIGN.md, Recent, landing.love, Awwwards, Codrops, 60fps, Spotted in Prod, Mobbin, Growth.Design, and six official design systems.
 - `engineering-preferences`: plain English, readable PRs, scope, tests, and approval boundaries.
 
