@@ -58,7 +58,7 @@ Before the first command, tell the user that commands run in their checkout and 
 
 ## 1. Scope
 
-Check the user's personal preference for multi-model audits. If it requires a choice between this skill and `herdr-simplify-audit`, ask once unless the choice is already clear.
+If the user asked for a simplify audit without naming a skill, and Herdr is available on the machine, use `herdr-simplify-audit` instead. `engineering-preferences` defines when Herdr is available. Run this skill when Herdr is not available, when the user invoked `/simplify-audit` or asked for one agent, or when `herdr-simplify-audit` called it.
 
 Check that `/ce-noslop` is available. If it is not, stop and report that before any audit work.
 
@@ -81,6 +81,7 @@ Record the facts that fix pull requests later compare against:
 - Test and lint results, under the command rules. A failing baseline is a fact to report, not a finding to fix.
 - Lines of code per language with `cloc` or `tokei`, limited to the inventory. If neither is installed, count the lines in the inventory files and label the row "lines, no language split".
 - CI wall time for the last 10 runs on the default branch, when a forge read tool is available.
+- In `code` or `both` mode, the inactive work records: run checklist category J once. Record the archive folder and where its path came from. Each inactive record becomes an `archive` finding that goes to the defense with the other findings.
 
 If the inventory is too large to read in full, ask the user to narrow the scope or to accept a smaller set. An accepted smaller set becomes the inventory. Record what it leaves out and why.
 
@@ -145,6 +146,7 @@ Group findings into fix groups. Each group has one theme and fits in one pull re
 - **Simplification**: observable behavior stays the same. Name the tests that guard it. If no test guards it, the group starts with a test that records the current behavior.
 - **Removal**: name the checks that prove nothing used the code: the build, the test suite, and the entry points that the defense checked.
 - **Test purge**: the proposed test trims and deletes, as one group.
+- **Archive**: inactive work records move to the archive folder, with any citation updates. No code changes. Name each record and its evidence.
 - **Visual change**: the look changes on purpose, such as a near-match value moving to its token. State the exact visual difference. All other behavior stays the same. The fix pull request carries before-and-after screenshots.
 
 Mark a group for the user's approval when it touches authentication, authorization, billing, migrations, data deletion, a public API or file format, a security check, or an unverified consumer. Test purge and visual change groups always need approval. Never propose to edit or delete an applied migration.

@@ -1,6 +1,6 @@
 # Simplify audit checklist
 
-Every finder uses the complete checklist. Do not assign one category to one agent. A finding needs evidence from the code, not a matching name or a guess.
+Every finder uses the complete checklist. Do not assign one category to one agent. Category J is the one exception: the lead checks work records once, from repository facts. A finding needs evidence from the code, not a matching name or a guess.
 
 ## Categories
 
@@ -89,6 +89,27 @@ These are not findings:
 ### I. Bugs found on the way
 
 Record a real defect as a bug with its trigger, consequence, and evidence. Do not count it as a simplification. Do not fix it.
+
+### J. Inactive work records
+
+Old research reports, specs, plans, and reviews stay in the working folders after the work ends. Future agents then read them as current context. This category finds records to move to the archive folder. It never deletes a record.
+
+The lead runs this check once, in the baseline step. It works from repository facts, not from a full read of every record. Finders do not repeat it.
+
+- Records to check: each feature folder under `<work-root>`, legacy folders such as `docs/plans`, `docs/specs`, and `docs/research`, and any record folder that `AGENTS.md` or `CLAUDE.md` names. Leave out this run's own output folder and the archive folder.
+- The archive folder: use the folder that the repo's `AGENTS.md` or `CLAUDE.md` names, such as `specs/archive/`. Otherwise use `docs/archive/`. Keep each record at `<archive folder>/<record-folder-name>/` with its inner paths, so its relative links stay valid.
+- A record is active when any of these is true:
+  - An open pull request or a branch with a live worktree names it or changes it.
+  - An active task list, such as `TASKS.md`, names it.
+  - Code, tests, configuration, `AGENTS.md`, `README.md`, or another active record cites its path.
+  - It has a commit in the last 7 days.
+  - Its own status line says that the work is in progress or waiting.
+- A record is inactive when none of those is true and its work is finished, merged, or dropped. Give the evidence for each fact.
+- A record that is only partly clear is a decision for the user. List it with the facts found. Do not propose to move it.
+- An active contract, a runbook, or a record that something cites stays at its path. Propose the move only together with the change that updates every citation.
+- Check the audience of the archive folder. A record must not move into a folder that a public site or mirror publishes.
+
+Each inactive record is one finding of kind `archive`. Its win is the files and lines that leave the working folders. Its risk is low unless something cites it.
 
 ## Always excluded
 

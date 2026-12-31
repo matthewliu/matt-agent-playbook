@@ -9,9 +9,15 @@ Keep the current agent as lead. Start fresh agents in separate Herdr terminals. 
 
 Load `simplify-audit` before launch. Follow its ground rules, snapshot and command rules, checklist, risk table, and report structures. Use the [shared Herdr worker procedure](../herdr-research/references/worker-lifecycle.md) for connection checks, tab names, permissions, partial rosters, and closeout. Use role `review` for finders and defenders. Workers do not launch more agents.
 
+## When Herdr is not available
+
+Check Herdr first with the shared launch reference. Herdr is available when the `hc` command, or the legacy `herdr` command, is installed and its connection check answers. If Herdr is not available, do not start a panel. Run `simplify-audit` with one agent in this session on the same scope and mode. Tell the user that one agent ran the audit and why. Do not install, start, or restart Herdr.
+
 ## Do not split the checklist
 
 Give every finder the same inventory and the same checklist for the mode. Do not assign one category, such as tests or design checks, to one model. When two models find the same problem on their own, that agreement is evidence. A split gives each finding one source and nothing to compare it with.
+
+The lead runs checklist category J, inactive work records, once in the baseline step. It sends the resulting `archive` findings to the defenders with the merged findings. Finders do not repeat it.
 
 ## Invocation
 

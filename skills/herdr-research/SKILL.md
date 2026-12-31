@@ -13,7 +13,11 @@ Do not divide the research question among models. Do not assign separate product
 
 The lead owns scope, launches, progress, report checks, and synthesis. It does not take a parallel research assignment. Checking a material claim against its original source is part of the lead's job.
 
-When personal global instructions require a research choice, ask once before dispatch. An explicit invocation of this skill or a request for multiple models already selects this workflow. Do not ask again. Workers must not launch more research agents.
+## When Herdr is not available
+
+Check Herdr first with the launch reference. Herdr is available when the `hc` command, or the legacy `herdr` command, is installed and its connection check answers. If Herdr is not available, do not start a panel. Run `feature-research` with one agent in this session on the same question. Tell the user that one agent did the research and why. Do not install, start, or restart Herdr.
+
+Do not ask which research version to use. A research request selects this workflow when Herdr is available, unless the user asks for one agent. Workers must not launch more research agents.
 
 ## Invocation
 

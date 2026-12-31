@@ -11,6 +11,10 @@ This skill replaces `cloud-agent-pr-review`. It keeps that workflow's review cri
 
 Use the [shared Herdr worker procedure](../herdr-research/references/worker-lifecycle.md) for connection verification, naming, permissions, partial rosters, and closeout. Use role `review` for workers. Run research through its own skill.
 
+## When Herdr is not available
+
+Check Herdr first with the shared launch reference. Herdr is available when the `hc` command, or the legacy `herdr` command, is installed and its connection check answers. If Herdr is not available, do not start a panel. Run this skill with one reviewer instead. Give one fresh reviewer the same brief and [review method](references/review-method.md). Use a fresh subagent when the host has one. Otherwise the lead reviews, and an implementing lead records the result as a self-review. The lead still runs both security checks in the review method. Record it as a single-agent review and tell the user why. Do not install, start, or restart Herdr.
+
 ## Automatic review after CE work
 
 When personal global instructions require this review after `/ce-work`, the completed implementation is the review target. Start the review without asking for another instruction. Honor an explicit skip. Reuse a completed review only for the exact reviewed source state. Never start a panel from inside a reviewer. Verify accepted fixes before delivery. Use another full pass only when the changed scope or risk requires it.

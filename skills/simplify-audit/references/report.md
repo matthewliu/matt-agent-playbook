@@ -49,7 +49,7 @@ Recommended first pull requests:
 
 ### F-001 <short title>
 
-- Category and kind: <category>, <removal, simplification, or test trim or delete>
+- Category and kind: <category>, <removal, simplification, test trim or delete, or archive>
 - Locations: `<path:line>`, ...
 - Evidence: <the code and why it is not needed or can be simpler>
 - Proposed change: <one or two sentences>
