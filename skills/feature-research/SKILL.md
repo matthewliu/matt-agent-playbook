@@ -35,7 +35,7 @@ Use the current year in search queries. Record a date for every claim.
 
 ## 1. Interview
 
-Check the user's personal research preference before starting. If it requires a choice between inline research and `herdr-research`, ask once unless that choice is already clear. A worker dispatched by `herdr-research` must not ask again or launch another panel. This skill alone does not enable a personal Herdr default.
+If the user asked for research without naming a skill, and Herdr is available on the machine, use `herdr-research` instead. `engineering-preferences` defines when Herdr is available. Run this skill when Herdr is not available, when the user invoked `/feature-research` or asked for one agent, or when `herdr-research` called it. A worker dispatched by `herdr-research` must not launch another panel.
 
 
 The goal is a scope with no ambiguity left. When in doubt, be thorough and correct rather than brief.

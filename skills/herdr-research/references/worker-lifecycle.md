@@ -16,9 +16,15 @@ Name the tab at launch. Rename it after confirming the model. Read back the titl
 
 For core workers, set `task=<feature-slug>`, `role=<role>`, and `run=<run-id>` with `hc label`. Use the run record for the rest of the identity. If the desktop is unavailable, record the intended title and report that visible placement could not be checked.
 
+The desktop app (`herdr-app`) runs only where a person has the Herdr window, usually the Mac. On another machine, such as a VPS, `hc` can name a terminal but cannot title its tab. The app then shows each agent's own window title. When the lead's machine has no `herdr-app`:
+
+1. Write the intended titles to `tab-titles.tsv` in the run folder. Use one line per worker: `<full terminal address><TAB><title>`. Update a line when the observed model is known.
+2. A lead on a machine with `herdr-app` applies the titles. It finds each tab ID with `herdr-app ls`, then runs `herdr-app do tab.rename` with that ID and the title. It reads back each title.
+3. When a lead on another machine started this run, that lead applies the titles each time it checks progress. Otherwise, the run lead tells the user that the titles are not applied and names the file.
+
 ## Continue with available workers
 
-Use the authorized roster as candidates. Check which CLIs are installed on the selected host and inspect startup and model access. The lead handles routine trust and approval prompts for the exact assigned checkout. Verify live arguments and approval mode on each provider. If a CLI is missing, signed out, blocked by policy, or lacks the requested model, record that reason and start the ready workers. Keep startup independent of account setup, installations, or subscription changes.
+Use the authorized roster as candidates. Check which CLIs are installed on the selected host and inspect startup and model access. Before launch, the lead runs the pre-trust script from [launch and recovery](herdr-launch.md) for each assigned checkout. The lead handles any remaining routine trust and approval prompts for the exact assigned checkout. Verify live arguments and approval mode on each provider. If a CLI is missing, signed out, blocked by policy, or lacks the requested model, record that reason and start the ready workers. Keep startup independent of account setup, installations, or subscription changes.
 
 If a worker becomes unavailable, verify the actual state before retrying. A partial roster still gets the same full brief. Report accepted independent sessions and distinct model families separately. With one verified report, give a single-worker result. With zero, use the calling skill's solo research or alternate review path. A fresh same-family session can be independent. An implementing agent's own review is a self-review. Honor project publication gates that require a minimum or a particular reviewer.
 

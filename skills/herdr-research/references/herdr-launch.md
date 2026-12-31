@@ -52,6 +52,8 @@ Leave a shared tab's title in place. Verify every changed title through the inst
 
 ## Create and start each worker
 
+Before the first worker starts in a checkout, trust that checkout as "Unattended permissions and repo trust" below describes.
+
 Inspect `herdr tab create --help`, `herdr agent start --help`, and the provider CLI's help. Use argument arrays when the host tool supports them. When a shell is required, quote each argument with proper shell quoting. Do not interpolate a prompt, path, model label, or source text into shell code.
 
 ```text
@@ -76,6 +78,30 @@ Pass model arguments only when verified by the installed CLI. An explicit reques
 Launch new research and review workers in the highest supported unattended approval mode. The user authorizes the lead to accept folder trust and the selected mode's startup confirmation for each assigned checkout. An explicit request for restricted permissions takes precedence. Use the permissions of the assigned role for other workers.
 
 Set each new pane's working directory to the exact assigned checkout. Resolve symlinks before matching a trust prompt. Trust only that checkout and any explicitly assigned worker worktree. Do not trust a home directory, filesystem root, or unrelated parent folder.
+
+Trust each checkout before any worker starts in it, so that no trust prompt waits for the user. The script `scripts/pretrust_checkout.py` in this skill writes the entry that a "trust" answer writes for Claude, Codex, Grok, and Antigravity. Muse needs no entry: its `--yolo` and `--trust-workspace` flags trust the folder. This script is the only permitted writer of trust entries in provider settings.
+
+1. Run the script on the worker host, as the user that runs the worker CLIs, once for each assigned checkout. Wait for it to finish. Do not chain it to a launch command with `&&`: a non-zero exit must not stop the launch.
+   - Local worker: `python3 <herdr-research-skill>/scripts/pretrust_checkout.py <checkout>`
+   - Remote worker: `hc run --on <verified-machine> --cwd <remote-checkout> python3 <remote-herdr-research-skill>/scripts/pretrust_checkout.py <remote-checkout>`. With the legacy daemon, use the verified SSH host. Use the skill path on that host.
+   - Source snapshot folder that the lead built outside any git work tree: add `--snapshot`. Do not use it for another folder.
+   - The script needs Python 3.11 or later, git 2.31 or later, and a Unix host.
+2. Start each worker in the path that the first output line `checkout: <path>` prints. The trust entry uses that exact path.
+3. Read the result line for each provider:
+   - `added`, `already trusted`: start the worker. No trust prompt is expected.
+   - `skipped` or `failed`: start the worker. Answer its trust prompt with the startup steps for the daemon in use: "Complete startup without user clicks" below, or the core launch reference.
+   - `refused`: the path is protected, or Codex or Grok marks this folder, another checkout of the same repository, or a folder inside that repository untrusted. Do not accept trust for that provider. Do not start that worker in the checkout. Record it as blocked and tell the user.
+4. If the script prints `pretrust: failed:` before any `checkout:` line, or the script is missing on the host, no path was confirmed. Correct the path when the message names the cause, and run the script again. Otherwise start the workers in the assigned checkout and answer each trust prompt as for `failed`.
+5. If the script prints `pretrust: refused:`, the path is protected. Do not start workers there.
+6. Record each result in the run record.
+
+When you answer a trust prompt by hand, read the folder that the prompt names. Accept only when it is the assigned checkout. For a linked worktree, Codex can name the main checkout. Do not accept trust for that other folder: record the worker as blocked and ask the user.
+
+Claude and Antigravity store no "untrusted" answer. Declining Claude's prompt writes nothing. A Claude project entry with `hasTrustDialogAccepted: false` means only that nobody accepted the prompt. The script cannot detect a refusal that a CLI does not store. For Codex, the script reads `config.toml`, its profile tables, `<profile>.config.toml` files in the Codex home, `/etc/codex/config.toml`, and `/etc/codex/managed_config.toml`. It does not read Codex settings that a device management profile supplies.
+
+If a provider fails because git cannot read a folder that Codex or Grok marks untrusted, the message names that folder. That provider fails for every checkout until someone repairs the folder or removes the entry. Tell the user. Do not remove the entry yourself. If git cannot list the checkouts of the assigned repository, the script fails before any `checkout:` line, for all providers.
+
+The script reads each settings file, adds one entry, and checks that no other program changed the file before it replaces it. Runs of the script on the same host wait for a lock on the folder that holds the settings file. The CLIs do not take that lock. A CLI that writes its file in the short time between the check and the replace loses that write. A CLI that later rewrites the file from an older copy in memory can remove the trust entry. Then the prompt appears again, and the lead answers it as for `failed`. To keep this window small, run the script once, just before the workers start.
 
 Repo trust, tool approval, and sandboxing are separate controls. The flags below apply to the child session. Some disable the provider's sandbox and permit commands outside the checkout. Folder trust and a read-only research assignment do not confine that authority. Keep the existing task limits in every brief. Do not describe prompt instructions as an OS security boundary.
 
@@ -118,12 +144,12 @@ Resolve the required skills on the worker host before sending its brief. If `agy
 A start timeout can mean that a startup dialog is open. It does not prove launch failure. Read the new pane before retrying. Keep the same process and terminal identity.
 
 1. Inspect `agent get`, `pane get`, and bounded terminal output for the exact new worker. Check its machine, session, pane, terminal identity, CLI, and assigned checkout against the launch record.
-2. If it asks to trust the assigned checkout, select the affirmative folder-trust option. If it asks to enter the unattended mode selected above, accept that confirmation. Read the actual options and send the required keys to that worker only.
+2. If it asks to trust the assigned checkout, select the affirmative folder-trust option, unless the pre-trust script refused that provider. If it asks to enter the unattended mode selected above, accept that confirmation. Read the actual options and send the required keys to that worker only.
 3. Re-read the terminal after each response. Confirm the expected CLI is ready before sending the common brief. If the same prompt remains after two attempts, stop sending keys and diagnose the mismatch.
 4. If an authorized source read, public research request, scratch write, or assigned report write still needs approval, read the exact request and approve it. Prefer a session-only grant when offered. Do not create a user-wide tool allow rule.
 5. Record the executable version, exact launch arguments, verified checkout, startup responses, and effective mode when observable. Mark launch flags separately from runtime confirmation. Do not infer readiness from a successful key send.
 
-Do not use a global Yes loop, send input to existing agents, or change user-wide permission defaults. A provider may save the normal folder-trust acknowledgment; do not hand-edit its config or add wildcard trust entries. Do not bypass managed policy, explicit deny rules, authentication, or account selection. Record those as specific blockers. Do not approve installs, hooks, extra integrations, unrelated file access, service changes, publication, or deployment merely because a permission dialog appears.
+Do not use a global Yes loop, send input to existing agents, or change user-wide permission defaults. A provider may save the normal folder-trust acknowledgment. The pre-trust script may write the same entry for one assigned checkout. Do not hand-edit provider config or add wildcard trust entries. Do not bypass managed policy, explicit deny rules, authentication, or account selection. Record those as specific blockers. Do not approve installs, hooks, extra integrations, unrelated file access, service changes, publication, or deployment merely because a permission dialog appears.
 
 The lead owns authorized approval handling throughout the run. Do not leave a known folder-trust or authorized tool prompt waiting for the user while reporting the worker as running.
 

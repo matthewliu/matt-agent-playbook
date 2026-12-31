@@ -16,6 +16,8 @@ Use the verified caller terminal to find its exact tab in `herdr-app ls`. Apply 
 
 Read the provider arguments, repo trust, and Gemini selection sections in [the shared reference](herdr-launch.md). Those task and permission limits still apply. Recheck the provider help on the selected host. Use Antigravity `agy`, not the separate `gemini` CLI, for the default Gemini worker. Codex must use `--no-daemon`. Do not change existing agents or enable unreviewed repo hooks.
 
+Before any worker starts in a checkout, run the pre-trust script on the worker host as "Unattended permissions and repo trust" in the shared reference describes. Use the path that it prints as the worker's checkout. Follow its result for each provider.
+
 Use one interactive core terminal per worker. Set the exact checkout. For a headless `hc run` launch, use `--outlive-parent` so the worker survives the lead. Use a short unique core `--name` from `a-z`, `0-9`, `-`, and `_`, with 1-32 characters. Record the human-readable desktop label separately.
 
 When the verified workspace exists in the open desktop, create the worker through `herdr-app do tab.new` with its full name. Pass the verified space ID, the checkout on that space's machine, the provider argument array, and `--focus false`. The app creates the visible tab and its terminal together. Do not omit `--name`: an unnamed tab appears as a number. Do not infer the space from the focused tab. For example, with placeholders:
@@ -43,7 +45,7 @@ Before the first task, check `hc get --json <address>` and read `foreground.argv
 
 An automatic approval check can reject bypass flags. Do not retry the rejected action with renamed flags or a config override. In that case, Muse can use `--trust-workspace --approval-judge on --workspace <checkout>`, and Antigravity can use `--mode auto --model <selected-gemini-model>`. These modes can still ask about commands. The lead must watch the exact worker and handle only the assigned checkout's trust and authorized tool prompts. If no lead can attend, report the worker as blocked instead of leaving prompts for the user. A rejected bypass is not a successful unattended launch.
 
-Handle the assigned checkout's trust prompt and the authorized unattended startup confirmation as described in the shared reference. Use `hc keys <address> <keys...>` only after matching the actual prompt to that worker. Do not use a global Yes loop, approve hooks, or bypass an unrelated permission decision. Stop after two unsuccessful responses and diagnose. Authentication or managed-policy blocks remain blocks.
+After launch, read each worker screen for two separate prompts: a folder-trust prompt and an unattended-mode confirmation. Accept a folder-trust prompt only for the assigned checkout and only when the pre-trust script did not refuse that provider. Accept the confirmation for the selected unattended mode. Use `hc keys <address> <keys...>` only after matching the actual prompt to that worker. Do not use a global Yes loop, approve hooks, or bypass an unrelated permission decision. Stop after two unsuccessful responses and diagnose. Authentication or managed-policy blocks remain blocks.
 
 ## Send and collect
 
